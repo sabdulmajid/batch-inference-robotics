@@ -9,6 +9,7 @@
   <meta name="description" content="Inspect recorded robot policy attempts, locate operator interventions and curate local LeRobot episodes.">
   <title>Rollout Inspector · Physical robot results</title>
   <link rel="stylesheet" href="field.css">
+  <link rel="stylesheet" href="gpu.css">
 </head>
 <body>
 <a href="#content" class="skip">Skip to results</a>
@@ -24,9 +25,9 @@
 <main class="wrap" id="content" tabindex="-1">
   <noscript>Enable JavaScript to explore reports and open local inspections.</noscript>
   <div id="results">
-    <div class="row intro"><h1>Physical robot results</h1><span>100 recorded attempts · 3 datasets</span></div>
+    <div class="row intro"><h1>Physical robot results</h1><span id="scope">100 recorded attempts · 3 datasets</span></div>
     <nav id="panels" aria-label="Evaluation">
-      <a href="#yam">YAM interventions</a><a href="#folding">Armnet folding</a>
+      <a href="#gpu">GPU captions</a><a href="#yam">YAM interventions</a><a href="#folding">Armnet folding</a>
       <a href="#arena">RoboArena pairs</a><a href="#media">CPU preparation</a>
     </nav>
     <div id="panel" class="stack">Loading verified reports…</div>

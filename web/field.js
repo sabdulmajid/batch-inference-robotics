@@ -1,3 +1,4 @@
+import {gpu} from './gpu.js';
 import {installCuration} from './curation.js';
 import {sha256} from './bundle.js';
 
@@ -224,20 +225,42 @@ function media(m, source) {
   references('FIELD_MEDIA','field-media');
 }
 
+function captions(result, source, outcomes, hardware) {
+  const run = (hardware.paired || hardware.pilot).candidate;
+  if (run.export_sha256 !== result.export_sha256 || run.episodes.length !== result.episodes.length)
+    throw Error('The measurement and the video results differ.');
+  dispose = gpu(panel, result, source, outcomes);
+  const count = result.episodes.length;
+  byId('scope').textContent = count+' annotated recording'+(count === 1 ? '' : 's')+' · '+run.devices.length+' RTX 3090 GPUs';
+  panel.append(note('Full annotation run · '+run.native_inputs+' model calls · '+run.captions+
+    ' captions · '+run.subprocess_seconds.toFixed(1)+' s including model loading · ',
+    link('GPU measurements', './data/field-hardware.json')));
+  references('ROBOT_HARDWARE','field-captions');
+  const outcomesFile = link('Download dataset labels', './data/field-outcomes.json');
+  outcomesFile.download = 'field-outcomes.json';
+  const raw = link('Download labels (JSONL)', './data/field-labels.jsonl');
+  raw.download = 'field-labels.jsonl';
+  panel.lastElementChild.append(raw, outcomesFile);
+  panel.append(note('Video from ArmnetBench v0.1. ', link('Recording terms', './data/NOTICE.txt'),
+    ' · ', link('Apache 2.0', './data/LICENSE-ArmnetBench.txt'),
+    ' · ', link('FLORA research license', './data/LICENSE-NVIDIA.txt')));
+}
+
 async function route() {
   dispose(); dispose=()=>{};
   const id=++revision, local=location.hash==='#inspect';
   byId('error').hidden=true;
   byId('results').hidden=local; byId('inspect').hidden=!local;
-  const key=['folding','arena','media','inspect'].includes(location.hash.slice(1))?location.hash.slice(1):'yam';
+  const key=['gpu','folding','arena','media','inspect'].includes(location.hash.slice(1))?location.hash.slice(1):'yam';
   for(const a of document.querySelectorAll('nav a')) {
     if(a.id==='results-link'?!local:a.hash==='#'+key) a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
   }
   if(local) return;
+  byId('scope').textContent = key === 'gpu' ? '' : '100 recorded attempts · 3 datasets';
   panel.replaceChildren('Loading reports…');
   const [render,...names] = {yam:[yam,'field-results','camera'],folding:[folding,'field-results'],
-    arena:[arena,'field-arena'],media:[media,'field-media','recordings']}[key];
+    arena:[arena,'field-arena'],gpu:[captions,'field-captions','recordings','field-outcomes','field-hardware'],media:[media,'field-media','recordings']}[key];
   try {
     const results=await Promise.all(names.map(load));
     if(id!==revision) return;

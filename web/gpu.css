@@ -1,0 +1,23 @@
+.gpu-review .kicker { margin-bottom: .3rem }
+.gpu-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1.5rem }
+.gpu-column { min-width: 0; display: flex; flex-direction: column; gap: .7rem }
+.gpu-cameras { display: flex; gap: .35rem; flex-wrap: wrap }
+.gpu-cameras button { font-size: .925rem; padding: .45rem .7rem }
+.gpu-cameras button[aria-pressed=true] { background: var(--blue); border-color: var(--blue); color: white }
+.gpu-player:empty { display: none }
+.gpu-player video { display: block; background: var(--ink); border-radius: .5rem; width: 100%; aspect-ratio: 426 / 240 }
+.gpu-review .row a { font-size: .92rem }
+.gpu-labels { overflow-y: auto; position: relative; max-height: 24rem; margin: 0; padding: .4rem; list-style: none }
+.gpu-labels li + li { margin-top: .5rem }
+.gpu-labels button { display: block; width: 100%; text-align: left; padding: .8rem .9rem; border-color: var(--line); overflow-wrap: anywhere }
+.gpu-labels strong { display: block; font-size: .9rem; margin-bottom: .25rem; color: var(--blue) }
+.gpu-labels button[aria-current] { color: var(--ink); background: var(--soft); border-color: var(--blue); box-shadow: inset 3px 0 var(--blue) }
+@media(max-width:760px) {
+  .gpu-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem }
+  .gpu-cameras button { flex: 1 1 auto; padding-inline: .4rem }
+  .gpu-labels { max-height: 38vh }
+}
+
+.gpu-task { padding-block: .9rem; border-block: 1px solid var(--line) }
+.gpu-outcome { white-space: nowrap; font-size: .95rem }
+.gpu-repeat { font-size: .86rem; margin-top: .55rem; color: var(--blue); font-weight: 600 }

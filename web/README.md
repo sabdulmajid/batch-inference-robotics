@@ -2,7 +2,7 @@
 
 The public site compares recorded physical attempts. It also opens local
 LeRobot inspections and video review bundles. The static build includes
-the measured reports and source file references. It excludes recordings,
+the measured reports, FLORA captions and source references. It excludes
 old examples, test fixtures, private data and inference code.
 
 From the repository root or a fresh directory from `bir resources`, run
@@ -15,6 +15,12 @@ python -m http.server 8080 --bind 127.0.0.1 --directory .local/public
 Choose a new destination for each build. Visit <http://127.0.0.1:8080/>.
 For a hosted site, use HTTPS. The browser needs a secure context for SHA-256.
 
+- **GPU captions** lets you seek to a predicted action and switch cameras.
+  For local playback, download the selected source file in the viewer and
+  open it in the same tab. You can also [prepare the recordings](../docs/FIELD_MEDIA.md#reproduce-from-the-repository-root)
+  and build with `--media .local/field-media/media`. This bundles only
+  the original, hash-verified MP4s for the published annotations. See the
+  [recording terms](../THIRD_PARTY_NOTICES.md#armnetbench-recordings).
 - **Field results** shows the frozen samples and provides JSON downloads.
   Source media links go to Hugging Face. Choose the matching local MP4
   on the YAM timeline to seek to the scored interval.
