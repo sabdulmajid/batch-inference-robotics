@@ -15,6 +15,7 @@ from threading import Event, Thread
 from time import monotonic
 
 from bir.cli import atomic_json
+from bir.manifest import file_sha256
 from bir.resource_ledger import reject_restarted_execution
 
 
@@ -104,6 +105,8 @@ def main():
     elapsed = monotonic() - start
     if args.output.is_file():
         report = json.loads(args.output.read_text())
+        if process.returncode == 0:
+            report["summary_sha256"] = file_sha256(args.run_dir / "summary.json")
         report.update(subprocess_seconds=elapsed, subprocess_exit=process.returncode,
                       allocated_gpu_seconds=elapsed * len(report["gpu_memory"]))
         atomic_json(args.output, report)

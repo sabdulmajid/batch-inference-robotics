@@ -1,0 +1,265 @@
+"""Verify a fresh three-camera ArmnetBench annotation and its unedited export.
+
+The optional GPU receipts time fresh annotation processes through shutdown.
+JSONL export, verification and queue time fall outside that boundary.
+"""
+import argparse
+from collections import defaultdict
+from hashlib import sha256
+import json
+import math
+from pathlib import Path
+import re
+
+from bir.assets import asset_path
+from bir.manifest import canonical_json, file_sha256
+from bir.native import MODEL_REVISIONS, UPSTREAM_COMMIT, _json_digest
+from bir.workflow import digest, read_database, records
+
+if __package__:
+    from .field_media import MANIFEST, PIN
+else:
+    from field_media import MANIFEST, PIN
+
+
+ROLES = ["main", "left_wrist", "right_wrist"]
+STAGES = ("segment", "caption")
+MODELS = ("tempseg", "captioner")
+SAMPLE = ["transfer_cube/act/000003", "open_lamp_door/act/000003", "insert_candle/act/000004"]
+LOCK = json.loads(asset_path("configs/native-models.json").read_text())
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def seconds(value):
+    require(type(value) in (float, int) and math.isfinite(value) and value > 0, "Invalid timing")
+    return value
+
+
+def cameras():
+    require(file_sha256(MANIFEST) == PIN, "Changed field media pin")
+    return {e["id"]: {k: e["cameras"]["top" if k == "main" else k]["sha256"] for k in ROLES}
+            for e in json.loads(MANIFEST.read_text())["episodes"]}
+
+
+def traces(path, sources):
+    """Recompute each tensor metadata digest and bind it to a stage and ordinal."""
+    result = defaultdict(list)
+    order = ("native_request_start", "generation_start", "generation_end", "native_request_end")
+    step = 0
+    with path.open() as stream:
+        for line in stream:
+            if not line.startswith(("BIR_RUNTIME ", "FLORA_RUNTIME ")):
+                continue
+            event = json.loads(line.split(" ", 1)[1])
+            name = event["event"]
+            if name not in order:
+                continue
+            require(name == order[step], "Incomplete or nested request")
+            if step in (0, 3):
+                key = (event["episode_id"], event["stage"])
+                require(key[0] in sources and event["source_sha256"] == sources[key[0]]
+                        and key[1] in STAGES and event["request_ordinal"] == len(result[key]),
+                        "Wrong source, stage or request ordinal")
+                if step == 0:
+                    active = key
+                else:
+                    require(key == active and event["status"] == "complete", "Request failed")
+                    result[key].append(identity)
+            elif step == 1:
+                tensors = event["input_tensors"]
+                require("input_ids" in tensors and len(tensors) > 1 and
+                        all(re.fullmatch("[0-9a-f]{64}", t["sha256"]) for t in tensors.values())
+                        and _json_digest(tensors) == event["input_tensor_digest"], "Invalid tensor digest")
+                identity = [event["input_tensor_digest"], event["input_tokens"], event["output_limit"]]
+            else:
+                require(event["complete"] is True and event["generated_tokens"] > 0 and
+                        [event["input_tokens"], event["output_limit"]] == identity[1:], "Generation failed")
+            step = (step + 1) % len(order)
+    require(not step and set(result) == {(e, stage) for e in sources for stage in STAGES},
+            "Missing native requests")
+    return result
+
+
+def placement(engine):
+    placement_info = engine["placement"]["captioner"]
+    require(engine["mode"] == "placement_adapted_native" and engine["request_batch_size"] == 1
+            and placement_info["feasibility"] == "passed" and placement_info["policy"] == "placement_only",
+            "Wrong placement policy")
+    audit = engine["model_verification"]
+    adapter = audit["tempseg"]["ADAPTER_VALUE_VERIFICATION.json"]
+    require(adapter["all_saved_values_exact_before_and_after_placement"] is True
+            and adapter["merged"] is False and adapter["adapter_sha256"] == LOCK["tempseg"]["adapter_sha256"],
+            "Unverified adapter")
+    weights = {}
+    for kind in MODELS:
+        gdn = audit[kind]["gdn" if kind == "captioner" else "GDN_VALUE_VERIFICATION.json"]
+        require(all(gdn[key] is True for key in ("all_runtime_fp32", "all_values_equal_saved_checkpoint",
+                                                "checked_after_final_device_placement")), "Unverified GDN")
+        r = engine["residency"][kind]
+        devices = r["parameter_bytes_by_device"]
+        require(r["all_parameters_and_nonempty_buffers_on_cuda"] is True and devices
+                and all(re.fullmatch(r"cuda:\d+", k) for k in set(devices) | set(r["buffer_devices"]))
+                and all(type(b) is int and b > 0 for b in devices.values())
+                and all(re.fullmatch(r"(cuda:)?\d+", v) for v in r["device_map"].values())
+                and set(r["parameter_dtypes"]) == {"torch.bfloat16", "torch.float32"},
+                "Missing native CUDA residency")
+        weights[kind] = devices
+    require(sum(weights["captioner"].values()) == placement_info["native_weight_bytes_estimate"]
+            and set(weights["captioner"]) == {"cuda:0", "cuda:1", "cuda:2"}
+            and set(weights["tempseg"]) == {"cuda:0"}, "Unexpected three-GPU placement")
+    return weights
+
+
+def episode(identity, segment, caption, requests, streaming):
+    name, hashes = identity["id"], identity["source_sha256"]
+    engine = caption["engine"]
+    body = {k: v for k, v in segment.items() if k != "stage_digest"}
+    require(segment["stage_digest"] == _json_digest(body)
+            and segment["instruction_sha256"] == sha256(identity["instruction"].encode()).hexdigest()
+            and segment["yam32"] is False, "Segmentation checkpoint mismatch")
+    require(segment["source_commit"] == engine["source_commit"] == UPSTREAM_COMMIT
+            and segment["input_sha256"] == caption["input_sha256"] == hashes
+            and segment["profile"] == caption["profile"] == "YAM" and caption["camera_roles"] == ROLES
+            and segment["model_revisions"] == caption["model_revisions"]
+            and {k: v["revision"] for k, v in caption["model_revisions"].items()} == MODEL_REVISIONS,
+            "Native source, camera or model mismatch")
+    require(segment["engine"]["residency"]["tempseg"] == engine["residency"]["tempseg"]
+            and engine["model_load_counts"] == dict.fromkeys(MODELS, 1), "Unexpected model lifecycle")
+    pipeline = caption["pipeline"]
+    windows, plans = pipeline["temporal_windows"], pipeline["caption_inputs"]
+    rows = caption["segments"]
+    require(windows == segment["temporal_audit"] and len(windows) == len(requests[name, "segment"])
+            and len(rows) == len(plans) == len(segment["segments"]) == len(requests[name, "caption"]),
+            "Generation count differs from annotation")
+    duration = seconds(caption["duration_s"])
+    require(duration == segment["duration_s"], "Source clock changed")
+    intervals, texts = [], []
+    for row, target, plan in zip(rows, segment["segments"], plans, strict=True):
+        interval = [row["start_s"], row["end_s"]]
+        require(interval == [target["start_s"], target["end_s"]] and 0 <= interval[0] < interval[1] <= duration + .001
+                and row["status"] == "complete" and row["caption"].strip() and plan["camera_layout"] == "YAM",
+                "Invalid interval or incomplete label")
+        intervals.append(interval)
+        texts.append(row["caption"])
+    inputs = [requests[name, stage] for stage in STAGES]
+    report = dict(id=name, duration_s=duration, source_sha256=hashes, captions=len(texts),
+                  temporal_windows=len(windows), native_inputs=len(windows) + len(texts),
+                  native_inputs_sha256=digest(inputs), intervals_sha256=digest(intervals),
+                  captions_sha256=digest(texts), pipeline_sha256=digest(pipeline),
+                  parameter_bytes_by_device=placement(engine),
+                  placement_sha256=digest(engine["residency"]),
+                  stage_elapsed_s={k: seconds(engine["stage_elapsed_s"][k]) for k in MODELS})
+    stats = engine.get("robot_stream")
+    if streaming:
+        require(stats and stats == segment["engine"]["robot_stream"] and stats["hits"] > 0
+                and stats["hits"] + stats["fallbacks"] == len(windows), "Missing stream evidence")
+        report["stream"] = {k: int(stats[k]) for k in ("hits", "fallbacks", "planned_windows")}
+    else:
+        require(stats is None, "Baseline used stream")
+    return report
+
+
+def verify(directory, export, condition, gpu_report=None):
+    def read(name):
+        return json.loads((directory / name).read_text())
+
+    metadata, summary = read("run-metadata.json"), read("summary.json")
+    contract = metadata["contract"]
+    require(digest(contract) == metadata["contract_sha256"] == summary["contract_sha256"]
+            and contract["native_model_lock"] == LOCK
+            and contract["condition"] == summary["condition"] == condition and contract["batch_size"] == 1,
+            "Unexpected native contract")
+    frozen = read("workflow-inputs.json")["identities"]
+    known = cameras()
+    sources = {i["id"]: i["source_sha256"] for i in frozen}
+    require(sources and list(sources) == SAMPLE[:len(frozen)] and len(sources) == len(frozen)
+            and all(known[i["id"]] == i["source_sha256"] and i["profile"] == "yam"
+                    and i["yam32"] is False and i["instruction"] == "" for i in frozen), "Unexpected workload")
+    identities = [dict(f, contract=contract) for f in frozen]
+    expected = {digest(i): i for i in identities}
+    keys = {(rid, stage) for rid in expected for stage in STAGES}
+    requests, attempts = read_database(directory)
+    require({r["request_id"]: json.loads(r["identity_json"]) for r in requests} == expected
+            and summary["complete"] is True and summary["fresh_stage_attempts"] == len(keys)
+            and summary["resumed_stages"] == 0 and not (directory / "precomputed.json").exists(),
+            "Expected a complete fresh run")
+    for rows, field in [(attempts, "state"), (summary["attempts"], "state"), (summary["records"], "status")]:
+        require(len(rows) == len(keys) and {(r["request_id"], r["stage"]) for r in rows} == keys
+                and all(r[field] == "complete" and r.get("number", r.get("attempt")) == 1 for r in rows),
+                "Incomplete or repeated stage")
+    require(all(r["fresh_execution"] is True and r["id"] == expected[r["request_id"]]["id"]
+                for r in summary["records"]) and [(r["request_id"], r["stage"]) for r in summary["records"]]
+            == [(rid, stage) for stage in STAGES for rid in expected], "Stale or reordered stage")
+    labels = records(directory)
+    require(labels and all(r["inference_status"] == "complete" and not r["review_revision"] for r in labels)
+            and export.read_bytes() == "".join(canonical_json(r) + "\n" for r in labels).encode(),
+            "Incomplete, edited or mismatched export")
+    log = traces(directory / "inference.log", sources)
+    payloads = {(r["request_id"], r["stage"]): json.loads(r["payload_json"]) for r in attempts}
+    episodes = []
+    for rid, identity in expected.items():
+        caption = payloads[rid, "caption"]
+        require(read(f"annotations/{rid}.caption.json") == caption, "Serialized caption differs from database")
+        episodes.append(episode(identity, payloads[rid, "segment"], caption, log, condition == "robot-stream"))
+    require(len({r["placement_sha256"] for r in episodes}) == 1, "Placement changed across episodes")
+    result = dict(condition=condition, episodes=episodes, export_sha256=file_sha256(export),
+                  shared_contract_sha256=digest({k: v for k, v in contract.items() if k != "condition"}),
+                  workload_sha256=digest(frozen), cli_workflow_s=seconds(summary["total_cli_workflow_s"]),
+                  captions=len(labels), native_inputs=sum(e["native_inputs"] for e in episodes))
+    if gpu_report:
+        gpu = json.loads(gpu_report.read_text())
+        wall = seconds(gpu["subprocess_seconds"])
+        require(gpu["schema"] == "bir.field.gpu.v1" and gpu["condition"] == condition
+                and gpu.get("summary_sha256") == file_sha256(directory / "summary.json")
+                and gpu["subprocess_exit"] == gpu["cli_exit"] == 0
+                and wall >= seconds(gpu["cli_seconds"]) >= result["cli_workflow_s"]
+                and [d["device"] for d in gpu["gpu_memory"]] == [0, 1, 2]
+                and all("3090" in d["model"] and 0 < d["peak_allocated_bytes"] <= d["peak_reserved_bytes"]
+                        for d in gpu["gpu_memory"]) and gpu["allocated_gpu_seconds"] == 3 * wall,
+                "GPU receipt does not describe a completed three-card run")
+        result.update(subprocess_seconds=wall, gpu_capacity_seconds=3 * wall,
+                      gpu_report_sha256=file_sha256(gpu_report))
+    return result
+
+
+def compare(candidate, baseline):
+    require(all(candidate[k] == baseline[k] for k in ("workload_sha256", "shared_contract_sha256")),
+            "Workload, order, engine or runtime changed")
+    fields = ("native_inputs_sha256", "intervals_sha256", "captions_sha256", "pipeline_sha256", "placement_sha256")
+    matches = {k.removesuffix("_sha256"): all(a[k] == b[k] for a, b in
+               zip(candidate["episodes"], baseline["episodes"], strict=True)) for k in fields}
+    result = dict(matches=matches, compatible=all(matches.values()))
+    if result["compatible"] and "subprocess_seconds" in baseline and "subprocess_seconds" in candidate:
+        result["baseline_over_candidate_time"] = baseline["subprocess_seconds"] / candidate["subprocess_seconds"]
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for flag in ("run-dir", "export", "baseline-dir", "baseline-export", "output"):
+        parser.add_argument("--" + flag, type=Path, required=not flag.startswith("baseline"))
+    parser.add_argument("--gpu-report", type=Path, help="Candidate field_gpu_run.py receipt")
+    parser.add_argument("--baseline-gpu-report", type=Path, help="Baseline field_gpu_run.py receipt")
+    args = parser.parse_args()
+    if bool(args.baseline_dir) != bool(args.baseline_export):
+        parser.error("Supply both baseline arguments together")
+    if bool(args.baseline_gpu_report) != bool(args.baseline_dir and args.gpu_report):
+        parser.error("Use matching GPU report options for paired runs")
+    report = dict(schema="bir.field.native.v1", manifest_sha256=PIN, flora_revision=UPSTREAM_COMMIT,
+                  model_revisions=MODEL_REVISIONS,
+                  candidate=verify(args.run_dir, args.export, "robot-stream", args.gpu_report))
+    if args.baseline_dir:
+        report["baseline"] = verify(args.baseline_dir, args.baseline_export, "optimized", args.baseline_gpu_report)
+        report["comparison"] = compare(report["candidate"], report["baseline"])
+    with args.output.open("x") as stream:
+        stream.write(json.dumps(report, indent=2, allow_nan=False) + "\n")
+    if args.baseline_dir and not report["comparison"]["compatible"]:
+        raise SystemExit("Native comparison differs. See the saved report.")
+
+
+if __name__ == "__main__":
+    main()
