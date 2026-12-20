@@ -1,3 +1,3 @@
 """Offline FLORA engine. Heavy model imports are deferred until native use."""
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"

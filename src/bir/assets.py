@@ -20,7 +20,7 @@ def extract_resources(output):
         root=Path(__file__).resolve().parents[2]
         patterns=['configs/*.json','configs/*.yaml','configs/*.txt','configs/rl/*',
                   'examples/precomputed-homer41.json','examples/rl/lift-iql-smoke/*','examples/rl/*.json','examples/rl/*.hdf5','examples/rl/*.md',
-                  'scripts/rl_cpu_smoke.py','scripts/prepare_rollout_example.py',
+                  'manifests/field-*.json','scripts/field_*.py','scripts/rl_cpu_smoke.py','scripts/prepare_rollout_example.py',
                   'web/*.html','web/*.js','web/*.css','web/*.md','web/examples/*',
                   'docs/*.md','docs/images/*','reports/*.json','LICENSE*','README.md']
         files={p for pattern in patterns for p in root.glob(pattern) if p.is_file()}

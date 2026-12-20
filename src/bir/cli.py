@@ -137,6 +137,8 @@ def build_parser():
     ledger.add_argument("--ledger", type=Path, required=True)
     ledger.add_argument("--coordinator", required=True)
     from .rollout_cli import add_commands
+    from . import field_data
+    field_data.register(commands)
     add_commands(commands)
     return parser
 
@@ -245,7 +247,9 @@ def main(argv=None):
                 raise ValueError("Batch sizes above one require GPU compatibility and memory measurements")
             if not math.isfinite(args.captioner_headroom_gib) or args.captioner_headroom_gib <= 0:
                 raise ValueError("Captioner headroom must be finite and positive")
-        if args.command == "source-check":
+        if hasattr(args, "field_handler"):
+            result, code = args.field_handler(args), 0
+        elif args.command == "source-check":
             result, code = verify_source(args.source), 0
         elif args.command == "inspect":
             result, code = _inspect(args, started)
