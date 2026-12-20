@@ -1,5 +1,20 @@
 # Project status
 
+## Version 0.5.0 · Recorded rollout walkthrough
+
+- The [README](../README.md#end-to-end-demo) follows a recorded YAM
+  operator takeover. The [CPU script](../scripts/field_demo.py) checked
+  189,312 rows. We replayed the browser download and verified the same
+  two episodes in LeRobot. All 8,184 selected rows matched the source.
+- The [three-camera check](FIELD_MEDIA.md#prepare-a-gpu-annotation-run)
+  matched 43 initial windows and 2,752 images at the processor input.
+  The test used no model weights. Both the new native stream and the
+  [CUDA loader](FIELD_DATA.md#check-the-selection-on-cuda) await GPU tests.
+- Local validation passed 314 Python tests and 35 web tests. The installed
+  wheel reproduced the curated selection and Parquet subset byte for byte.
+- This update used local CPU only. GPU activity remains paused at 16 of 16
+  submissions and 18.563889 of 24 allocated GPU-hours. No jobs were submitted.
+
 ## Physical robot evaluation
 
 Version 0.4.0 covers [100 recorded physical attempts](FIELD_PROTOCOL.md).
@@ -12,7 +27,7 @@ archived evidence. The [release overview](../README.md) lists measured limits.
 - [Paired outcomes](FIELD_ARENA.md) show eight decisive preferences among
   ten pairs with two failures.
 - [Streaming CPU preparation](FIELD_MEDIA.md) measured 1.63× on 12 recordings.
-  The annotation CLI keeps its existing native processing path.
+  The 0.4.0 benchmark excluded model execution.
 - [LeRobot inspection and curation](FIELD_DATA.md) checked 189,312 rows.
   The CPU reader preserved 8,184 selected rows. No policy training ran.
 

@@ -64,7 +64,10 @@ establish live detection accuracy or review time saved.
 
 Open [the takeover timeline](https://flora-rollout-review.aymanftw.chatgpt.site/#yam).
 Select episode 36. Expand **Check this episode against the source video**.
-Download the original egocentric recording from its source and select it locally.
+If you ran the [walkthrough](../README.md#end-to-end-demo) with `--video`,
+select `.local/field/yam/videos/observation.images.egocentric/chunk-000/file-002.mp4`.
+You can paste the path into the file picker. Otherwise download the original
+egocentric recording from its source and select it locally.
 The browser checks its [size and SHA-256](../manifests/field-camera.json).
 Use an AV1-capable browser. The first file in this panel is about 198 MB.
 

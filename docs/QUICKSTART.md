@@ -2,7 +2,9 @@
 
 For physical recordings, start with [LeRobot inspection](FIELD_DATA.md).
 For video bundles and CPU RL, see the [rollout guide](ROLLOUT_QUICKSTART.md).
-GPU work remains paused. These commands document earlier native execution.
+GPU work remains paused. See the separate [three-camera instructions](FIELD_MEDIA.md#prepare-a-gpu-annotation-run)
+for the experimental `robot-stream` mode. The native measurements below
+cover the earlier single-view workflow.
 
 Use this tool to turn short manipulation videos into timestamped FLORA captions.
 Check the video and correct labels before using them in research. A completed

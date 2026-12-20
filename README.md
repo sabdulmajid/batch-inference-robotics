@@ -6,14 +6,65 @@ Find the moments when a person took over, check recorded actions, and choose
 episodes for your training loader. Keep the original data and a reason for
 each decision.
 
-**Start with YAM episode 36.** A robot is putting screwdrivers into a rack.
-The review tool flags seconds 50–52. A person takes control at 52.975 s.
-Open the [timeline](https://flora-rollout-review.aymanftw.chatgpt.site/#yam)
-to compare the alert with the operator record. To see what happened, select
-the [matching source video](docs/FIELD_DATASETS.md#check-the-video-clock).
-The timing alone cannot explain the cause.
+## End-to-end demo
 
-[![YAM episode 36, review yield and operator takeover interval](docs/images/field-results.png)](https://flora-rollout-review.aymanftw.chatgpt.site/#yam)
+**When did a person take over?** In YAM episode 36, two robot arms put
+screwdrivers in a rack. The gap between commanded and measured positions
+flags **50–52 s** for review. The operator record shows a takeover at
+**52.975 s**. Compare the video with the record before deciding what to keep.
+
+[![Episode 36 on the robot timeline, camera playback, review decisions and LeRobot verification of 8,184 rows](docs/images/rollout-walkthrough.gif)](https://flora-rollout-review.aymanftw.chatgpt.site/#yam)
+
+[Open the timeline](https://flora-rollout-review.aymanftw.chatgpt.site/#yam) · [Still image](docs/images/field-results.png) · [Video by Kevin Patel](THIRD_PARTY_NOTICES.md#yam-video-excerpt) · [Verified output](reports/field-demo.json)
+
+Run this on CPU with Python 3.11–3.13 and curl. The script downloads
+20.5 MB of pinned data. Add `--video` to fetch the original camera file
+as well (198 MB). Use a new output directory for each run.
+
+```sh
+git clone https://github.com/sabdulmajid/batch-inference-robotics.git
+cd batch-inference-robotics
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install '.[field]'
+python scripts/field_demo.py --fetch --output .local/rollout-demo
+```
+
+1. **Inspect.** The script checks 189,312 rows in 66 episodes and locates
+   the takeover. With `--video`, [select the downloaded camera file](docs/FIELD_DATASETS.md#check-the-video-clock)
+   on the timeline. Episode time 52.975 s maps to 285.225 s in that file.
+2. **Select.** The script repeats the two example **keep** decisions for a
+   reader test. To make your own, open [Review dataset](https://flora-rollout-review.aymanftw.chatgpt.site/#inspect),
+   import `.local/rollout-demo/inspection.json` and [save your decisions](#choose-lerobot-episodes).
+3. **Load.** Episodes 36 and 52 give **8,184 rows** in
+   `.local/rollout-demo/selected.parquet`. This file is a subset. Use
+   `.local/rollout-demo/curated/selection.json` with the original dataset for the
+   [LeRobot reader](docs/FIELD_DATA.md#verify-a-selection-in-lerobot-on-cpu).
+   All [seven columns matched](reports/field-loader.json). The selection
+   tests data integrity and says nothing about task success.
+
+## GPU options
+
+The walkthrough runs on CPU. The following two options need separate
+environments. **Both await GPU validation.**
+
+- **Load the selected actions on an NVIDIA GPU.** With the
+  [LeRobot reader environment](docs/FIELD_DATA.md#check-the-selection-on-cuda)
+  and CUDA PyTorch, run the command below. It queues the next transfer
+  on a separate stream and checks action ranges and every row against the original.
+
+```sh
+PYTHONPATH=src .local/reader/bin/python scripts/field_loader.py \
+  --dataset .local/field/yam --selection .local/rollout-demo/curated/selection.json \
+  --device cuda --batch-size 1024
+```
+
+- **Generate FLORA labels from three cameras.** Follow the
+  [ArmnetBench GPU instructions](docs/FIELD_MEDIA.md#prepare-a-gpu-annotation-run).
+  The new `bir annotate --condition robot-stream` path prepares the next
+  video window while the GPU processes the current one. On CPU,
+  [all 2,752 image inputs matched](reports/field-stream-check.json).
+  The single camera in the walkthrough cannot supply the two wrist views.
 
 ## What worked on real recordings
 
@@ -29,16 +80,13 @@ analyses of recorded policy executions. We ran no new policies or GPU models.
 
 ## Choose LeRobot episodes
 
-Use Python 3.11–3.13. From the checkout, install the CPU tools in a fresh
-environment. Set `DATASET` to a local LeRobot v3.0 directory with metadata
-and Parquet files. The command checks clocks, episode boundaries, tasks,
+Use the environment above. Set `DATASET` to `.local/field/yam` for the
+walkthrough or to your own LeRobot v3.0 directory with metadata and
+Parquet files. The command checks clocks, episode boundaries, tasks,
 action dimensions and repeated commands.
 
 ```sh
-python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install '.[field]'
-DATASET=/path/to/dataset
+DATASET=.local/field/yam
 bir dataset-inspect --dataset "$DATASET" --verify-rows --output inspection.json
 ```
 
@@ -46,7 +94,7 @@ bir dataset-inspect --dataset "$DATASET" --verify-rows --output inspection.json
    Import `inspection.json`. Filter warnings and select an episode.
 2. Record **keep**, **exclude** or **review** with a reason. Download
    `choices.json`. Your data stays in the browser. Save the file before closing.
-3. Run the following command from the directory containing the download.
+3. Save the download as `choices.json` in the checkout, then run this command.
 
 ```sh
 bir curate --dataset "$DATASET" --selection choices.json --output curated
@@ -58,12 +106,6 @@ Without `--verify-rows`, decisions bind to metadata only. Check split membership
 before training. In the wider ArmnetBench inventory, **311 of 3,718**
 episode statistics counts differed from retained lengths. The inspector
 flags these counts and withholds unverified ranges.
-
-**No local dataset yet?** [Fetch the pinned 42 MB input subset](docs/FIELD_DATASETS.md#reproduce-on-cpu)
-or [verify a selection in LeRobot](docs/FIELD_DATA.md#verify-a-selection-in-lerobot-on-cpu).
-The LeRobot 0.7.1 Parquet reader and PyTorch CPU loader preserved
-[all 8,184 rows across seven columns](reports/field-loader.json) for YAM
-episodes 36 and 52. This checks loading and order. We did not train a policy.
 
 ## Video annotation and other workflows
 

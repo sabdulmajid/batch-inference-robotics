@@ -5,7 +5,7 @@ recursive-include examples/rl *.json *.md *.pth *.hdf5
 include scripts/rl_cpu_smoke.py scripts/prepare_rollout_example.py
 recursive-include web *.html *.js *.css *.md *.json *.mp4
 
-recursive-include docs *.md *.jpg *.png
+recursive-include docs *.md *.jpg *.png *.gif
 recursive-include reports *.json
 include LICENSE* THIRD_PARTY_NOTICES.md README.md
 include manifests/field-*.json scripts/field_*.py

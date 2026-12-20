@@ -6,8 +6,8 @@ Each method produced the same 2,752 ordered RGB images and relative timestamps.
 The speed ratio of **1.63×** passed the [1.5× CPU target](FIELD_PROTOCOL.md).
 
 This measures the work up to the first set of TempSeg image inputs. The
-annotation CLI still uses its released execution paths. The test made zero
-model calls and establishes no change in inference speed or policy quality.
+benchmark made zero model calls. The new opt-in annotation path below uses
+the streaming reader. Its GPU throughput and model outputs remain unverified.
 
 | Method | Pass 1 | Pass 2 | Median | Peak resident memory |
 |---|---:|---:|---:|---:|
@@ -76,6 +76,54 @@ export PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_TH
 python -B scripts/field_media.py --root .local/field-media/media --download-only
 python -B scripts/field_media.py --root .local/field-media/media --output .local/field-media/repeat.json
 ```
+
+## Prepare a GPU annotation run
+
+First use the pinned FLORA checkout and the 32.91 MB download above.
+Use the [field environment](../README.md#end-to-end-demo) for these
+CPU checks. Start in the repository root. Choose unused output paths.
+
+```sh
+python scripts/field_media.py --root .local/field-media/media --download-only
+python scripts/field_stream_check.py --output .local/stream-check.json --manifest .local/robot.jsonl
+bir inspect --source third_party/Flora --manifest .local/robot.jsonl
+```
+
+The [CPU check](../reports/field-stream-check.json) ran the pinned TempSeg
+predictor up to the image processor. Test callbacks replaced processing
+and generation. All 43 initial windows matched the reference across 12
+recordings. We checked frame indices, timestamps and all 2,752 RGB images.
+No window required fallback. The command also creates a private manifest
+for one cube transfer recording with top, left wrist and right wrist views.
+It contains absolute paths and hashes. Generate it where the files reside.
+
+**GPU validation pending.** Only run the following commands when GPU
+work is authorized. Use the [native environment and model checks](QUICKSTART.md#prepare-the-native-environment-and-hardware)
+with this version of `bir`. The earlier three-card setup is a starting
+point. Camera geometry, window count and memory needs can differ.
+
+```sh
+bir annotate --source third_party/Flora --manifest .local/robot.jsonl \
+  --run-dir .local/robot-run --condition robot-stream
+bir status --run-dir .local/robot-run
+bir export --run-dir .local/robot-run --output .local/robot-labels.jsonl
+```
+
+This mode requires the three-camera `yam` profile, 16-second windows
+and batch size one. It preserves the native camera layout and source
+clocks. It stages TempSeg and Captioner separately and reuses each model
+across episodes. One CPU worker prepares the next TempSeg window while
+the model processes the current one. The producer has a 128 MiB RGB
+budget plus the active consumer window and decoder overhead. Unexpected
+or adaptive requests use native decoding. Captioner and fallback decoding
+use a 256 MiB decoded-frame cache.
+
+Repeat the same annotation command to resume. Check both stages and
+inspect `engine.residency` and `engine.robot_stream` in the saved annotation
+JSON. The stream counters report hits, fallbacks, wait time and peak
+producer RGB bytes. Compare with `--condition optimized` in a separate run
+directory on the same inputs before making any speed or fidelity claim.
+The single-view human review page cannot play a three-camera job.
 
 ## Measurement limits
 

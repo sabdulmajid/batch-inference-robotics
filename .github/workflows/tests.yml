@@ -41,4 +41,7 @@ jobs:
           python /tmp/bir-resources/scripts/field_site.py /tmp/bir-public
           test -f /tmp/bir-public/data/field-results.json
           test -f /tmp/bir-resources/scripts/field_loader.py
+          test -f /tmp/bir-resources/scripts/field_demo.py
+          test -f /tmp/bir-resources/scripts/field_stream_check.py
+          test -s /tmp/bir-resources/docs/images/rollout-walkthrough.gif
           test ! -e /tmp/bir-public/examples

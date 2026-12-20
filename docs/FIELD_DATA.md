@@ -86,22 +86,10 @@ empty selections. It makes no downloads. The full
 [LeRobotDataset reader](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/dataset_reader.py)
 also checks for cached media. We did not load video, train or run a policy.
 
-For the same test, start with the verified `.local/yam.json` from above.
-Keep these two IDs for the reader check only.
-
-```bash
-python - <<'PYTHON'
-import json
-from pathlib import Path
-r = json.loads(Path('.local/yam.json').read_text())
-choices = dict(schema='bir.selection.v1', dataset_id=r['dataset_id'], rows_id=r['rows_id'],
-               episodes=[dict(episode_index=i, decision='keep', reason='Check selected rows in LeRobot')
-                         for i in [52, 36]])
-with Path('.local/loader-choices.json').open('x') as out:
-    json.dump(choices, out)
-PYTHON
-bir curate --dataset .local/field/yam --selection .local/loader-choices.json --output .local/loader
-```
+Use the [README walkthrough](../README.md#end-to-end-demo) first.
+It creates `.local/rollout-demo/curated/selection.json`. To test your own
+choices instead, pass the selection file that `bir curate` produced and
+point `--dataset` at the same source directory that you reviewed.
 
 Use a separate Python 3.13 environment. LeRobot 0.7.1 needs Python 3.12+
 and PyAV 15 for its dataset extra. The project's field extra uses PyAV 16.
@@ -114,7 +102,7 @@ python3.13 -m venv .local/reader
     pyarrow==21.0.0 av==15.1.0 torch==2.11.0 torchvision==0.26.0 torchcodec==0.11.0 \
     numpy==2.5.4 pandas==3.1.2 fsspec==2026.2.0
 PYTHONPATH=src .local/reader/bin/python scripts/field_loader.py \
-    --dataset .local/field/yam --selection .local/loader/selection.json
+    --dataset .local/field/yam --selection .local/rollout-demo/curated/selection.json
 ```
 
 For other selections, use numeric Parquet columns compatible with LeRobot's
@@ -123,6 +111,35 @@ uses temporary disk space for the filtered Hugging Face dataset. Keep the
 snapshot unchanged during the check. LeRobot's helper is version specific.
 The check compares values exactly, so a change in numeric precision can
 cause a mismatch.
+
+## Check the selection on CUDA
+
+This optional path awaits hardware validation. Use the separate LeRobot
+environment above on a supported NVIDIA system. Install a CUDA build of
+PyTorch and matching torchvision there. The script stops if the requested
+GPU is unavailable. The CPU walkthrough needs neither CUDA nor FLORA.
+
+```bash
+PYTHONPATH=src .local/reader/bin/python scripts/field_loader.py \
+  --dataset .local/field/yam --selection .local/rollout-demo/curated/selection.json \
+  --device cuda --batch-size 1024
+```
+
+The [batch iterator](../src/bir/field_batches.py) keeps row order, data types
+and the last partial batch. It uses page-locked host memory and queues one
+transfer ahead on a separate CUDA stream. The consuming stream waits for
+the current batch. The iterator limits outstanding work to bound memory.
+To reuse it, call `iter_batches(rows, device="cuda", batch_size=1024)` on
+the filtered numeric dataset after applying `hf_transform_to_torch`.
+Consume tensors on the current stream. Close the iterator on early exit.
+
+The verification command checks tensor placement. It computes action
+minima and maxima by channel on the GPU. It copies values back to compare
+all columns with the original Parquet rows on CPU. Expect 8,184 checked
+rows, a device name, peak tensor allocation in bytes and per-channel bounds.
+The reported wall time includes the batch loop, CPU comparisons and return
+copies. It excludes initial dataset checks and construction. This is an
+integrity check. It gives no estimate of training throughput.
 
 ## What the report covers
 
