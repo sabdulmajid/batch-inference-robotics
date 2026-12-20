@@ -67,26 +67,62 @@ reason, counts, source identities and sorted `keep_indices`. Only explicit
 unmentioned stay out. Duplicate or unknown IDs and blank reasons fail.
 No rows or video files change. Check split membership before training.
 
-When you have kept episodes, use their original indices with
-[LeRobotDataset](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/lerobot_dataset.py)
-in your own LeRobot environment. Use a complete local snapshot of the **same
-revision**. The inspection download lacks the media required for training.
+## Verify a selection in LeRobot on CPU
 
-```python
+We selected YAM episodes 36 and 52 to test the reader. **All 8,184 rows**
+matched the original data across all seven columns. See the
+[CPU reader receipt](../reports/field-loader.json). Episode 36 contributed
+3,710 rows and episode 52 contributed 4,474. This verifies row filtering,
+order, values and conversion to CPU tensors. The selection makes no claim
+about demonstration quality.
+
+The [check](../scripts/field_loader.py) calls
+[LeRobot 0.7.1's Parquet reader](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/io_utils.py)
+with `episodes=selection["keep_indices"]`. It applies LeRobot's tensor
+transform and reads batches of 64 through PyTorch. An independent Parquet
+scan checks action, state if present, timestamp, frame, episode, global row
+and task IDs. The script repeats row verification and rejects stale or
+empty selections. It makes no downloads. The full
+[LeRobotDataset reader](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/dataset_reader.py)
+also checks for cached media. We did not load video, train or run a policy.
+
+For the same test, start with the verified `.local/yam.json` from above.
+Keep these two IDs for the reader check only.
+
+```bash
+python - <<'PYTHON'
 import json
 from pathlib import Path
-from lerobot.datasets.lerobot_dataset import LeRobotDataset
-
-selection = json.loads(Path(".local/curated/selection.json").read_text())
-if not selection["keep_indices"]:
-    raise ValueError("Choose episodes to keep before training")
-dataset = LeRobotDataset(
-    repo_id="knpt/yam_bimanual_tool_rack",
-    root=Path("complete-yam-snapshot"),
-    revision="f54bf2cc1c22d035007b0531b0708d295f659689",
-    episodes=selection["keep_indices"],
-)
+r = json.loads(Path('.local/yam.json').read_text())
+choices = dict(schema='bir.selection.v1', dataset_id=r['dataset_id'], rows_id=r['rows_id'],
+               episodes=[dict(episode_index=i, decision='keep', reason='Check selected rows in LeRobot')
+                         for i in [52, 36]])
+with Path('.local/loader-choices.json').open('x') as out:
+    json.dump(choices, out)
+PYTHON
+bir curate --dataset .local/field/yam --selection .local/loader-choices.json --output .local/loader
 ```
+
+Use a separate Python 3.13 environment. LeRobot 0.7.1 needs Python 3.12+
+and PyAV 15 for its dataset extra. The project's field extra uses PyAV 16.
+The tested CPU reader used macOS arm64, Python 3.13.7 and the versions below.
+The environment can reuse installed packages that match these requirements.
+
+```bash
+python3.13 -m venv .local/reader
+.local/reader/bin/python -m pip install 'lerobot[dataset]==0.7.1' datasets==4.8.0 \
+    pyarrow==21.0.0 av==15.1.0 torch==2.11.0 torchvision==0.26.0 torchcodec==0.11.0 \
+    numpy==2.5.4 pandas==3.1.2 fsspec==2026.2.0
+PYTHONPATH=src .local/reader/bin/python scripts/field_loader.py \
+    --dataset .local/field/yam --selection .local/loader/selection.json
+```
+
+For other selections, use numeric Parquet columns compatible with LeRobot's
+tensor transform. The script reads the source data for verification and
+uses temporary disk space for the filtered Hugging Face dataset. Keep the
+snapshot unchanged during the check. LeRobot's helper is version specific.
+The check compares values exactly, so a change in numeric precision can
+cause a mismatch.
 
 ## What the report covers
 

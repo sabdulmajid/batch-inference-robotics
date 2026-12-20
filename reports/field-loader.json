@@ -1,0 +1,22 @@
+{
+  "checked_rows": 8184,
+  "columns": [
+    "episode_index",
+    "frame_index",
+    "index",
+    "task_index",
+    "timestamp",
+    "action",
+    "observation.state"
+  ],
+  "dataset_id": "d692bf5006a63f4a1ddacc9fd2c49c945c700d940b27cf396320e9ec7b26b8d0",
+  "datasets": "4.8.0",
+  "keep_indices": [
+    36,
+    52
+  ],
+  "kept_episodes": 2,
+  "lerobot": "0.7.1",
+  "rows_id": "f7b51182bdd43c8e8d4b7991ad6bd57927237df6073c5500a11a257105bc8c33",
+  "torch": "2.11.0"
+}
