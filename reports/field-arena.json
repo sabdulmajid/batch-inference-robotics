@@ -1,0 +1,420 @@
+{
+  "schema": "bir.field.arena.v1",
+  "dataset": "RoboArena/DataDump_07-17-2026",
+  "revision": "7931db81f3f6a48a3245427f7213a4c461f92ccc",
+  "manifest_sha256": "550829b83bb49c5baba5fabc8bd064ca710b4a131cf2677230b4b50c48bdc864",
+  "skipped": 2,
+  "sessions": 15,
+  "attempts": 30,
+  "rows": [
+    {
+      "session_id": "00008df3-4cb6-45ce-a6de-1d98a755146a",
+      "preference": "tie",
+      "A": {
+        "policy": "paligemma_fast_droid",
+        "binary": 0,
+        "partial": 0.1
+      },
+      "B": {
+        "policy": "paligemma_fast_specialist_droid",
+        "binary": 0,
+        "partial": 0.1
+      }
+    },
+    {
+      "session_id": "0009450c-4094-40ed-963b-905c8cd452ec",
+      "preference": "B",
+      "A": {
+        "policy": "floppy_bagel_525k_temp1p0",
+        "binary": 0,
+        "partial": 0.33
+      },
+      "B": {
+        "policy": "paligemma_vq_droid",
+        "binary": 1,
+        "partial": 1.0
+      }
+    },
+    {
+      "session_id": "001abedf-36c5-4601-beb5-f2ee4a164edd",
+      "preference": "A",
+      "A": {
+        "policy": "paligemma_fast_specialist_droid",
+        "binary": 0,
+        "partial": 0.5
+      },
+      "B": {
+        "policy": "pi0_droid",
+        "binary": 0,
+        "partial": 0.1
+      }
+    },
+    {
+      "session_id": "001e18de-cdb1-48d8-aac1-d2e3ce096d01",
+      "preference": "A",
+      "A": {
+        "policy": "pi0_droid",
+        "binary": 0,
+        "partial": 0.1
+      },
+      "B": {
+        "policy": "paligemma_fast_specialist_droid",
+        "binary": 0,
+        "partial": 0.0
+      }
+    },
+    {
+      "session_id": "003a102d-9251-4321-a81e-4645c44b43bd",
+      "preference": "B",
+      "A": {
+        "policy": "paligemma_diffusion_droid",
+        "binary": 0,
+        "partial": 0.7
+      },
+      "B": {
+        "policy": "paligemma_vq_droid",
+        "binary": 0,
+        "partial": 0.8
+      }
+    },
+    {
+      "session_id": "0041cebb-de12-4959-a17f-c986b2f9dd6c",
+      "preference": "A",
+      "A": {
+        "policy": "paligemma_vq_droid",
+        "binary": 1,
+        "partial": 1.0
+      },
+      "B": {
+        "policy": "pi05_droid",
+        "binary": 0,
+        "partial": 0.1
+      }
+    },
+    {
+      "session_id": "00432039-22a4-40a6-9547-5a55125b25c1",
+      "preference": "A",
+      "A": {
+        "policy": "paligemma_fast_droid",
+        "binary": 1,
+        "partial": 1.0
+      },
+      "B": {
+        "policy": "paligemma_fast_specialist_droid",
+        "binary": 0,
+        "partial": 0.5
+      }
+    },
+    {
+      "session_id": "0052d90f-ac8e-4a2b-9f8e-5ca5beaf19eb",
+      "preference": "B",
+      "A": {
+        "policy": "pi0_droid",
+        "binary": 0,
+        "partial": 0.25
+      },
+      "B": {
+        "policy": "paligemma_diffusion_droid",
+        "binary": 1,
+        "partial": 1.0
+      }
+    },
+    {
+      "session_id": "0064e046-10e9-4a5c-affc-82f5288a0413",
+      "preference": "B",
+      "A": {
+        "policy": "pi0_droid",
+        "binary": 0,
+        "partial": 0.0
+      },
+      "B": {
+        "policy": "paligemma_fast_droid",
+        "binary": 0,
+        "partial": 0.12
+      }
+    },
+    {
+      "session_id": "00702974-f608-4a7e-982b-fd52d39c6c87",
+      "preference": "B",
+      "A": {
+        "policy": "paligemma_binning_droid",
+        "binary": 0,
+        "partial": 0.0
+      },
+      "B": {
+        "policy": "paligemma_fast_specialist_droid",
+        "binary": 0,
+        "partial": 0.25
+      }
+    },
+    {
+      "session_id": "007e0ab3-f702-4a3d-bbb3-5cca5e6d0ea6",
+      "preference": "A",
+      "A": {
+        "policy": "pi0_droid",
+        "binary": 0,
+        "partial": 0.55
+      },
+      "B": {
+        "policy": "dreaming_zebra",
+        "binary": 0,
+        "partial": 0.2
+      }
+    },
+    {
+      "session_id": "00864bf9-23a7-4087-add3-efb675885a92",
+      "preference": "B",
+      "A": {
+        "policy": "paligemma_vq_droid",
+        "binary": 0,
+        "partial": 0.1
+      },
+      "B": {
+        "policy": "pi0_droid",
+        "binary": 0,
+        "partial": 0.15
+      }
+    },
+    {
+      "session_id": "0088631c-7020-435c-8feb-4d0955d88077",
+      "preference": "B",
+      "A": {
+        "policy": "pi0_fast_droid",
+        "binary": 0,
+        "partial": 0.1
+      },
+      "B": {
+        "policy": "pi05_droid",
+        "binary": 0,
+        "partial": 0.3
+      }
+    },
+    {
+      "session_id": "00a7fccc-67dd-49d4-b770-4cf4742bade4",
+      "preference": "B",
+      "A": {
+        "policy": "pi0_droid",
+        "binary": 0,
+        "partial": 0.45
+      },
+      "B": {
+        "policy": "dreaming_zebra",
+        "binary": 1,
+        "partial": 1.0
+      }
+    },
+    {
+      "session_id": "00ad84e7-4d76-4426-a137-dc5a551b084d",
+      "preference": "tie",
+      "A": {
+        "policy": "paligemma_vq_droid",
+        "binary": 0,
+        "partial": 0.1
+      },
+      "B": {
+        "policy": "pi0_droid",
+        "binary": 0,
+        "partial": 0.1
+      }
+    }
+  ],
+  "preference_counts": {
+    "A": 5,
+    "B": 8,
+    "tie": 2
+  },
+  "binary_counts": {
+    "both": 0,
+    "one": 5,
+    "neither": 10
+  },
+  "binary_tied_decisive": 8,
+  "partial_vs_preference": {
+    "agree": 13,
+    "conflict": 0,
+    "tied_scores": 0,
+    "tied_preference": 2
+  },
+  "policies": [
+    {
+      "policy": "dreaming_zebra",
+      "mean_partial": 0.6,
+      "attempts": 2,
+      "wins": 1,
+      "losses": 1,
+      "ties": 0,
+      "successes": 1
+    },
+    {
+      "policy": "floppy_bagel_525k_temp1p0",
+      "mean_partial": 0.33,
+      "attempts": 1,
+      "wins": 0,
+      "losses": 1,
+      "ties": 0,
+      "successes": 0
+    },
+    {
+      "policy": "paligemma_binning_droid",
+      "mean_partial": 0.0,
+      "attempts": 1,
+      "wins": 0,
+      "losses": 1,
+      "ties": 0,
+      "successes": 0
+    },
+    {
+      "policy": "paligemma_diffusion_droid",
+      "mean_partial": 0.85,
+      "attempts": 2,
+      "wins": 1,
+      "losses": 1,
+      "ties": 0,
+      "successes": 1
+    },
+    {
+      "policy": "paligemma_fast_droid",
+      "mean_partial": 0.406667,
+      "attempts": 3,
+      "wins": 2,
+      "losses": 0,
+      "ties": 1,
+      "successes": 1
+    },
+    {
+      "policy": "paligemma_fast_specialist_droid",
+      "mean_partial": 0.27,
+      "attempts": 5,
+      "wins": 2,
+      "losses": 2,
+      "ties": 1,
+      "successes": 0
+    },
+    {
+      "policy": "paligemma_vq_droid",
+      "mean_partial": 0.6,
+      "attempts": 5,
+      "wins": 3,
+      "losses": 1,
+      "ties": 1,
+      "successes": 2
+    },
+    {
+      "policy": "pi05_droid",
+      "mean_partial": 0.2,
+      "attempts": 2,
+      "wins": 1,
+      "losses": 1,
+      "ties": 0,
+      "successes": 0
+    },
+    {
+      "policy": "pi0_droid",
+      "mean_partial": 0.2125,
+      "attempts": 8,
+      "wins": 3,
+      "losses": 4,
+      "ties": 1,
+      "successes": 0
+    },
+    {
+      "policy": "pi0_fast_droid",
+      "mean_partial": 0.1,
+      "attempts": 1,
+      "wins": 0,
+      "losses": 1,
+      "ties": 0,
+      "successes": 0
+    }
+  ],
+  "comparisons": [
+    {
+      "policy_a": "dreaming_zebra",
+      "policy_b": "pi0_droid",
+      "sessions": 2,
+      "a_wins": 1,
+      "b_wins": 1,
+      "ties": 0
+    },
+    {
+      "policy_a": "floppy_bagel_525k_temp1p0",
+      "policy_b": "paligemma_vq_droid",
+      "sessions": 1,
+      "a_wins": 0,
+      "b_wins": 1,
+      "ties": 0
+    },
+    {
+      "policy_a": "paligemma_binning_droid",
+      "policy_b": "paligemma_fast_specialist_droid",
+      "sessions": 1,
+      "a_wins": 0,
+      "b_wins": 1,
+      "ties": 0
+    },
+    {
+      "policy_a": "paligemma_diffusion_droid",
+      "policy_b": "paligemma_vq_droid",
+      "sessions": 1,
+      "a_wins": 0,
+      "b_wins": 1,
+      "ties": 0
+    },
+    {
+      "policy_a": "paligemma_diffusion_droid",
+      "policy_b": "pi0_droid",
+      "sessions": 1,
+      "a_wins": 1,
+      "b_wins": 0,
+      "ties": 0
+    },
+    {
+      "policy_a": "paligemma_fast_droid",
+      "policy_b": "paligemma_fast_specialist_droid",
+      "sessions": 2,
+      "a_wins": 1,
+      "b_wins": 0,
+      "ties": 1
+    },
+    {
+      "policy_a": "paligemma_fast_droid",
+      "policy_b": "pi0_droid",
+      "sessions": 1,
+      "a_wins": 1,
+      "b_wins": 0,
+      "ties": 0
+    },
+    {
+      "policy_a": "paligemma_fast_specialist_droid",
+      "policy_b": "pi0_droid",
+      "sessions": 2,
+      "a_wins": 1,
+      "b_wins": 1,
+      "ties": 0
+    },
+    {
+      "policy_a": "paligemma_vq_droid",
+      "policy_b": "pi05_droid",
+      "sessions": 1,
+      "a_wins": 1,
+      "b_wins": 0,
+      "ties": 0
+    },
+    {
+      "policy_a": "paligemma_vq_droid",
+      "policy_b": "pi0_droid",
+      "sessions": 2,
+      "a_wins": 0,
+      "b_wins": 1,
+      "ties": 1
+    },
+    {
+      "policy_a": "pi05_droid",
+      "policy_b": "pi0_fast_droid",
+      "sessions": 1,
+      "a_wins": 1,
+      "b_wins": 0,
+      "ties": 0
+    }
+  ]
+}
