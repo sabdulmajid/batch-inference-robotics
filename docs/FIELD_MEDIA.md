@@ -85,7 +85,7 @@ CPU checks. Start in the repository root. Choose unused output paths.
 
 ```sh
 python scripts/field_media.py --root .local/field-media/media --download-only
-python scripts/field_stream_check.py --output .local/stream-check.json --manifest .local/robot.jsonl
+python scripts/field_stream_check.py --local-reference --output .local/stream-check.json --manifest .local/robot.jsonl
 bir inspect --source third_party/Flora --manifest .local/robot.jsonl
 ```
 
@@ -93,7 +93,15 @@ The [CPU check](../reports/field-stream-check.json) ran the pinned TempSeg
 predictor up to the image processor. Test callbacks replaced processing
 and generation. All 43 initial windows matched the reference across 12
 recordings. We checked frame indices, timestamps and all 2,752 RGB images.
-No window required fallback. The command also creates a private manifest
+No window required fallback. A [second check on Linux](../reports/field-stream-linux.json)
+matched all 2,752 images against native decoding on that host. None of the
+12 full recording digests matched across the Mac and Linux machines.
+The pinned source bytes, window counts, distinct frame counts and durations
+were the same. This does not establish pixel identity across platforms.
+Use the same host for paired comparisons. Omit `--local-reference` to
+require the original Mac digest instead.
+
+The command also creates a private manifest
 for one cube transfer recording with top, left wrist and right wrist views.
 It contains absolute paths and hashes. Generate it where the files reside.
 

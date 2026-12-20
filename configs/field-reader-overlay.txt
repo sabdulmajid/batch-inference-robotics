@@ -1,0 +1,27 @@
+# Additional Linux packages for the offline numeric reader on the pinned native environment.
+# Install to a separate target directory. Keep this directory off the annotation path.
+lerobot==0.7.1
+datasets==4.8.0
+av==15.1.0
+fsspec==2026.2.0
+pandas==3.1.2
+python-dateutil==4.0.0
+tzdata==2026.6
+multiprocess==0.70.19
+dill==0.4.1
+draccus==0.11.6
+mergedeep==1.3.4
+typing-inspect==0.9.0
+mypy-extensions==1.2.0
+requests==2.34.2
+charset-normalizer==3.5.3
+urllib3==2.8.1
+xxhash==4.1.0
+cloudpickle==3.1.3
+einops==0.8.2
+toml==0.10.2
+termcolor==3.4.0
+gymnasium==1.4.0
+farama-notifications==0.0.6
+attrs==26.1.0
+jsonlines==4.0.0

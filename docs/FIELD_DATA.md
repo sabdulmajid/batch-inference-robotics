@@ -114,8 +114,13 @@ cause a mismatch.
 
 ## Check the selection on CUDA
 
-This optional path awaits hardware validation. Use the separate LeRobot
-environment above on a supported NVIDIA system. Install a CUDA build of
+[The CUDA run](../reports/field-cuda-loader.json) on one RTX 3090 matched
+all 8,184 rows across seven columns. GPU minima and maxima for all 14 action
+channels matched the independent CPU scan. The batch loop took 3.682 s
+including the checks. The largest batch had 1,024 rows. The final batch
+had 1,016. See the [exact Linux setup](ROBOT_HARDWARE.md#reproduce-the-hardware-checks)
+for the tested package versions. Alternatively use a separate LeRobot
+environment as above on a supported NVIDIA system. Install a CUDA build of
 PyTorch and matching torchvision there. The script stops if the requested
 GPU is unavailable. The CPU walkthrough needs neither CUDA nor FLORA.
 

@@ -1,5 +1,21 @@
 # Physical robot hardware validation
 
+## Reader and input checks
+
+- On an RTX 3090, LeRobot 0.7.1 and PyTorch 2.11.0+cu128 loaded
+  [8,184 YAM rows](../reports/field-cuda-loader.json) into eight CUDA
+  batches. All values matched independent CPU reads. All 14 per-channel
+  action ranges matched. The 3.682 s verification loop includes transfers
+  back to the CPU. It does not measure training speed.
+- On Linux x86-64 the first check against the Mac reference failed on
+  cube transfer 3. We retained that failure. The same-host test decoded
+  the source using both the pinned native camera path and the streamed
+  predictor. All 43 windows and 2,752 ordered images matched within each
+  platform. No full-recording image digest matched between platforms.
+  PyAV was 16.0.1 on both. The specific cause is unresolved. Compare the
+  [Linux](../reports/field-stream-linux.json) and
+  [Mac](../reports/field-stream-check.json) digests.
+
 ## Scope and decision rules
 
 Use the v0.5.0 inference code. Keep the original FLORA source, model revisions,
@@ -40,3 +56,68 @@ additional submissions for hardware validation only, with one active job.
 Keep the 24 GPU-hour total. Protect 1.5 GPU-hours and one submission for
 the fresh reproduction until the pilot establishes its cost. End after
 verification. No new paid compute or external inference.
+
+## Reproduce the hardware checks
+
+Start from the repository root. The [CPU walkthrough](../README.md#end-to-end-demo)
+provides the pinned YAM data and selection. Use the
+[separate reader environment](FIELD_DATA.md#check-the-selection-on-cuda) to
+run the CUDA check. Use the [media setup](FIELD_MEDIA.md#reproduce-from-the-repository-root)
+for the 36 original ArmnetBench files. In each command below, set
+`FLORA_SOURCE` to the clean pinned NVIDIA source directory.
+
+For the exact GPU reader setup, use the native Linux Python 3.12.12
+environment with PyTorch 2.11.0+cu128. Install the additional numeric
+reader dependencies on CPU in a **separate** directory. This reuses
+the existing CUDA libraries. Only the reader process sees the extra
+packages. Use the following commands with the YAM data from the CPU
+walkthrough. Run the second command only on allocated GPU hardware.
+
+```sh
+uv pip install --python "$(command -v python)" --target .local/numeric-reader \
+  --only-binary :all: --no-deps -r configs/field-reader-overlay.txt
+PYTHONPATH="src:.local/numeric-reader" python scripts/field_loader.py \
+  --dataset .local/field/yam --selection .local/rollout-demo/curated/selection.json \
+  --device cuda --batch-size 1024
+```
+
+Run the camera checks on CPU where you will mount the recordings. The manifest contains
+local paths. The original Mac digest check remains the default. The
+`--local-reference` option replays the native decoder on this host, checks
+every streamed image against it, and counts how many recordings match
+the published Mac digests. The mode never changes a pixel or relaxes an
+equality test within the host.
+
+```sh
+python scripts/field_stream_check.py --source "$FLORA_SOURCE" --local-reference \
+  --output .local/stream-linux.json --manifest .local/pilot.jsonl
+bir inspect --source "$FLORA_SOURCE" --manifest .local/pilot.jsonl
+```
+
+For the GPU commands use the [native setup](QUICKSTART.md#prepare-the-native-environment-and-hardware)
+in an authorized three-card allocation. Keep the native dependencies
+separate from LeRobot. The measurement wrapper starts a new process
+that calls `bir annotate`, records memory peaks, then exits. All run
+directories and output files must be new. These commands do not request
+hardware or download model files.
+
+```sh
+export PYTHONPATH="$PWD/src"
+D=.local/pilot
+mkdir "$D"
+python scripts/framework_smoke.py --output "$D/framework.json"
+python scripts/field_gpu_run.py --manifest .local/pilot.jsonl --source "$FLORA_SOURCE" \
+  --condition robot-stream --run-dir "$D/robot-stream" --output "$D/robot-stream.gpu.json"
+bir status --run-dir "$D/robot-stream"
+bir export --run-dir "$D/robot-stream" --output "$D/robot-stream.jsonl"
+python scripts/verify_workflow_resume.py --python "$(command -v python)" --code-root "$PWD" \
+  --source-root "$FLORA_SOURCE" --manifest .local/pilot.jsonl --condition robot-stream \
+  --state-dir "$D/robot-stream" --output-dir "$D/resume"
+python scripts/field_native_check.py --run-dir "$D/robot-stream" --export "$D/robot-stream.jsonl" \
+  --gpu-report "$D/robot-stream.gpu.json" --output "$D/verified.json"
+```
+
+Compare `summary.json` with the verified export. Resume runs on a separate
+copy with CUDA hidden. The checker rejects missing or reordered inputs,
+offloaded parameters, incomplete labels and new attempts on resume.
+Keep raw runs private. They contain source paths and operational details.

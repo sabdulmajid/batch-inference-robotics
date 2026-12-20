@@ -1,0 +1,104 @@
+{
+  "schema": "bir.field.stream-check.v1",
+  "boundary": "predictor_before_processor",
+  "flora_revision": "129a2ada74c526ee4692f3d1b111bea6ca19d5b7",
+  "manifest_sha256": "cfb4f871a5034fa9aa2c684a5c10777a619429e31aee7f1ff2d7943831b8e4ae",
+  "reference_sha256": "a1e05be0bcd4a663626f4ab0ffe823808e12d07f286a9b025c7781d60a66b962",
+  "adapter_sha256": "a201c411654928c749cc55eb9ecad55fc0a5a18dd9e839dce86daf18758b2d8b",
+  "model_calls": 0,
+  "episodes": 12,
+  "hits": 43,
+  "fallbacks": 0,
+  "slots": 2752,
+  "results": [
+    {
+      "id": "transfer_cube/act/000003",
+      "hits": 4,
+      "slots": 256,
+      "fallbacks": 0,
+      "mosaic_sha256": "023803c20cd9d0f364e0e08817e08410e7ea3bf9de8fd88831a7d03b91d57319"
+    },
+    {
+      "id": "transfer_cube/act/000004",
+      "hits": 4,
+      "slots": 256,
+      "fallbacks": 0,
+      "mosaic_sha256": "9a60d0e3aabd06f0f7de6c5186138b78cd20dec805a87f0f34440f7166ae9f14"
+    },
+    {
+      "id": "transfer_cube/act/000005",
+      "hits": 4,
+      "slots": 256,
+      "fallbacks": 0,
+      "mosaic_sha256": "6aeedaa38980a9b823daddddb4c3408dac068ae50a02730ceaadea2c41b05cc2"
+    },
+    {
+      "id": "fold_tea_towel/act/000003",
+      "hits": 5,
+      "slots": 320,
+      "fallbacks": 0,
+      "mosaic_sha256": "de65bba6de269b3d0e84c59177af8347017558919a6e67999b566a7a69177571"
+    },
+    {
+      "id": "fold_tea_towel/act/000004",
+      "hits": 5,
+      "slots": 320,
+      "fallbacks": 0,
+      "mosaic_sha256": "e4f07fc6b85d9dbf9e4f52ae1aeb024e60aafdcbcae24b4c235b9c4961f95ebe"
+    },
+    {
+      "id": "fold_tea_towel/act/000005",
+      "hits": 5,
+      "slots": 320,
+      "fallbacks": 0,
+      "mosaic_sha256": "e17967101fb54b624a35f5cfb184247354192546d0be0e8d4660494edb3ec1af"
+    },
+    {
+      "id": "insert_candle/act/000003",
+      "hits": 4,
+      "slots": 256,
+      "fallbacks": 0,
+      "mosaic_sha256": "425c5d635c849e68f0fdab8f2ec835a35007bcbcde277863086b343809db8562"
+    },
+    {
+      "id": "insert_candle/act/000004",
+      "hits": 2,
+      "slots": 128,
+      "fallbacks": 0,
+      "mosaic_sha256": "1d6c9da6eba5ad68f19c9de541bc34c6562ff11a10becfe020b063058a5f3fc7"
+    },
+    {
+      "id": "insert_candle/act/000005",
+      "hits": 4,
+      "slots": 256,
+      "fallbacks": 0,
+      "mosaic_sha256": "91e1ed339204d1f82dbf289e2f39b3cee2fe6f8d0aa16687c4cae75adfc7add3"
+    },
+    {
+      "id": "open_lamp_door/act/000003",
+      "hits": 2,
+      "slots": 128,
+      "fallbacks": 0,
+      "mosaic_sha256": "b0554a2aca1553d648acfc13193268d99e34c43b8411630360490e5a9cdd8e7e"
+    },
+    {
+      "id": "open_lamp_door/act/000004",
+      "hits": 2,
+      "slots": 128,
+      "fallbacks": 0,
+      "mosaic_sha256": "d70299a69fa30e06414fc8c817f689745538aa0a52c3edb0480463c66931096d"
+    },
+    {
+      "id": "open_lamp_door/act/000005",
+      "hits": 2,
+      "slots": 128,
+      "fallbacks": 0,
+      "mosaic_sha256": "2f57f9675d0448160fa37e67cbf19962594113fc68b04d00f4bf4219dd406a4a"
+    }
+  ],
+  "comparison": "same_host_native_cache",
+  "platform": "Linux",
+  "architecture": "x86_64",
+  "av": "16.0.1",
+  "published_mosaic_matches": 0
+}
