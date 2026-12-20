@@ -6,8 +6,8 @@ Each method produced the same 2,752 ordered RGB images and relative timestamps.
 The speed ratio of **1.63×** passed the [1.5× CPU target](FIELD_PROTOCOL.md).
 
 This measures the work up to the first set of TempSeg image inputs. The
-benchmark made zero model calls. The new opt-in annotation path below uses
-the streaming reader. Its GPU throughput and model outputs remain unverified.
+benchmark made zero model calls. See the separate [native GPU results](ROBOT_HARDWARE.md)
+for the streaming reader with TempSeg and Captioner.
 
 | Method | Pass 1 | Pass 2 | Median | Peak resident memory |
 |---|---:|---:|---:|---:|
@@ -61,8 +61,8 @@ Pillow buffers, object overhead and any images retained by the caller.
 
 Use a clean checkout of [NVIDIA FLORA](https://github.com/NVIDIA/Flora/tree/129a2ada74c526ee4692f3d1b111bea6ca19d5b7).
 Review its terms and the [ArmnetBench RoboMeter dataset](https://huggingface.co/datasets/armnet/armnetbench_v01_robometer/tree/v1.0)
-before use. The downloads total 32.91 MB. The repository stores hashes and
-timings only for these recordings. Use curl with `--max-filesize` support
+before use. The downloads total 32.91 MB. The repository stores file hashes,
+measurements and predictions. It excludes the original MP4s. Use curl with `--max-filesize` support
 and a fresh output filename. Skip the Git setup if that exact upstream
 revision is already installed under `third_party/Flora`.
 
@@ -80,7 +80,7 @@ python -B scripts/field_media.py --root .local/field-media/media --output .local
 ## Prepare a GPU annotation run
 
 First use the pinned FLORA checkout and the 32.91 MB download above.
-Use the [field environment](../README.md#end-to-end-demo) for these
+Use the [field environment](../README.md#choose-training-data-on-cpu) for these
 CPU checks. Start in the repository root. Choose unused output paths.
 
 ```sh
@@ -105,14 +105,15 @@ The command also creates a private manifest
 for one cube transfer recording with top, left wrist and right wrist views.
 It contains absolute paths and hashes. Generate it where the files reside.
 
-**GPU validation pending.** Only run the following commands when GPU
-work is authorized. Use the [native environment and model checks](QUICKSTART.md#prepare-the-native-environment-and-hardware)
-with this version of `bir`. The earlier three-card setup is a starting
-point. Camera geometry, window count and memory needs can differ.
+**Verified on four RTX 3090s.** Inside an authorized allocation, follow
+the [native environment and model checks](QUICKSTART.md#prepare-the-native-environment-and-hardware)
+with this version of `bir`. Use four RTX 3090s for the
+[robot check](ROBOT_HARDWARE.md). The earlier three-card setup ran out of
+memory on the first cube transfer caption.
 
 ```sh
 bir annotate --source third_party/Flora --manifest .local/robot.jsonl \
-  --run-dir .local/robot-run --condition robot-stream
+  --run-dir .local/robot-run --condition robot-stream --captioner-headroom-gib 8
 bir status --run-dir .local/robot-run
 bir export --run-dir .local/robot-run --output .local/robot-labels.jsonl
 ```
@@ -131,7 +132,9 @@ inspect `engine.residency` and `engine.robot_stream` in the saved annotation
 JSON. The stream counters report hits, fallbacks, wait time and peak
 producer RGB bytes. Compare with `--condition optimized` in a separate run
 directory on the same inputs before making any speed or fidelity claim.
-The single-view human review page cannot play a three-camera job.
+The local single-view review page cannot play a three-camera job.
+The [recording viewer](https://flora-rollout-review.aymanftw.chatgpt.site/#gpu)
+shows the published robot labels and the original three views.
 
 ## Measurement limits
 

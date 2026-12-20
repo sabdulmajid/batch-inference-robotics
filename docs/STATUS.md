@@ -1,18 +1,41 @@
 # Project status
 
-## Version 0.5.0 · Recorded rollout walkthrough
+## Robot hardware validation
 
-- The [README](../README.md#end-to-end-demo) follows a recorded YAM
+- The first three-card attempt ran out of memory during Captioner generation.
+  The CUDA reader passed all 8,184 rows before the failure.
+- The four-card pilot passed on a real three-camera cube transfer.
+  We verified four segmentation windows, two timed captions, CUDA residency,
+  the exported labels and an isolated resume with zero new model calls.
+  See [hardware measurements](ROBOT_HARDWARE.md).
+- The paired comparison completed three preselected ACT recordings.
+  The cache took 283.93 s and the stream took 280.31 s. All 13 model
+  inputs and five predictions matched. One run per mode does not prove
+  sustained acceleration. Six stages resumed with zero new model calls.
+- The [public viewer](https://flora-rollout-review.aymanftw.chatgpt.site/#gpu)
+  plays all nine original camera files. It separates the five generated
+  descriptions from three published failure outcomes. We verified
+  playback, seeking, file checks and downloads without signing in.
+- The hardware update passed 343 Python tests and 38 web tests.
+  The installed wheel produced the same static build as the checkout.
+- GPU validation is closed. Cumulative use is 20.129722 of 24 GPU-hours,
+  19 of 19 GPU submissions and 5.335556 of 32 CPU-only core-hours.
+  There are no active allocations or reservations. No further GPU
+  submissions are authorized. Rewarder and policy training were outside
+  this validation.
+
+## Version 0.5.0 · Recorded rollout walkthrough (historical)
+
+- The [README](../README.md#choose-training-data-on-cpu) follows a recorded YAM
   operator takeover. The [CPU script](../scripts/field_demo.py) checked
   189,312 rows. We replayed the browser download and verified the same
   two episodes in LeRobot. All 8,184 selected rows matched the source.
 - The [three-camera check](FIELD_MEDIA.md#prepare-a-gpu-annotation-run)
   matched 43 initial windows and 2,752 images at the processor input.
-  The test used no model weights. Both the new native stream and the
-  [CUDA loader](FIELD_DATA.md#check-the-selection-on-cuda) await GPU tests.
+  The initial CPU test used no model weights. See the later GPU checks above.
 - Local validation passed 314 Python tests and 35 web tests. The installed
   wheel reproduced the curated selection and Parquet subset byte for byte.
-- This update used local CPU only. GPU activity remains paused at 16 of 16
+- This update used local CPU only. GPU use then stood at 16 of 16
   submissions and 18.563889 of 24 allocated GPU-hours. No jobs were submitted.
 
 ## Physical robot evaluation

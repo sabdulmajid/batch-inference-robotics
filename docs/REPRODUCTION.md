@@ -4,6 +4,8 @@ Start with [the fixed workload](FIELD_PROTOCOL.md). To repeat the physical
 robot analysis, run the [YAM and folding](FIELD_DATASETS.md), [paired ratings](FIELD_ARENA.md),
 [three-camera timing](FIELD_MEDIA.md) and [LeRobot loader](FIELD_DATA.md)
 commands. Each guide gives the inputs and measurement boundary.
+For the separate CUDA data check and four-card FLORA run, see
+[robot hardware validation](ROBOT_HARDWARE.md#reproduce-the-hardware-checks).
 For CPU tests from an installed checkout, use `python -m pip install -e '.[test]'`,
 `python -m pytest -q` and `node --test web/tests/*.test.mjs`. Some tests require
 the pinned upstream checkout or other optional dependencies. Run resume

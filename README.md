@@ -1,12 +1,67 @@
 # Rollout Inspector
 
-[**Explore 100 physical robot attempts**](https://flora-rollout-review.aymanftw.chatgpt.site) · [Review a LeRobot dataset](https://flora-rollout-review.aymanftw.chatgpt.site/#inspect) · [Download the measurements](reports/field-results.json)
+[**Inspect a real robot rollout**](https://flora-rollout-review.aymanftw.chatgpt.site/#gpu) · [Explore 100 physical attempts](https://flora-rollout-review.aymanftw.chatgpt.site) · [Review a LeRobot dataset](https://flora-rollout-review.aymanftw.chatgpt.site/#inspect)
 
-Find the moments when a person took over, check recorded actions, and choose
-episodes for your training loader. Keep the original data and a reason for
-each decision.
+Inspect robot demonstrations before training. Check a model's description
+against three camera views, find operator takeovers, and choose which
+episodes to load in LeRobot.
 
 ## End-to-end demo
+
+**Did the robot transfer the cube?** [Open the recording](https://flora-rollout-review.aymanftw.chatgpt.site/#gpu)
+and select **7.2–40.65 s**. Switch to **Left wrist**. FLORA repeats
+“Pick up the orange block from the table with the left hand.”
+The task required a handoff and a drop into the basket. ArmnetBench marked
+this attempt as a **failure**.
+
+[![A real cube transfer attempt with both FLORA intervals, a repeated caption flag and the dataset outcome](docs/images/robot-captions.png)](https://flora-rollout-review.aymanftw.chatgpt.site/#gpu)
+
+The viewer flags the repeated text for review. It keeps both predictions.
+[Try the candle recording](https://flora-rollout-review.aymanftw.chatgpt.site/?recording=insert_candle/act/000004#gpu)
+for another check. The task says “candle.” The caption says “loose screw.”
+
+**Download labels (JSONL)** gives the exact engine export with times, IDs
+and camera hashes. **Download dataset labels** gives the task and recorded
+outcome. Join on `episode_id` in the export and `id` in the outcome file.
+The browser plays saved results without an account or GPU.
+
+[FLORA labels](reports/field-labels.json) · [Dataset outcomes](reports/field-outcomes.json) · [Hardware measurements](docs/ROBOT_HARDWARE.md) · [Recording credits](THIRD_PARTY_NOTICES.md#armnetbench-recordings)
+
+### What the GPU test showed
+
+| Three ArmnetBench attempts · nine camera files | Result |
+|---|---|
+| Full run on four RTX 3090s | 283.93 s with the frame cache, 280.31 s with streaming |
+| Agreement between runs | All 13 model inputs, five intervals and five captions matched |
+| Restart on CPU | All six stages resumed in 1.32 s with zero model calls |
+
+Streaming took **1.27% less time** in one comparison. Loading and generation
+took 87% of the streaming run. This small test verifies execution and
+agreement. It cannot establish a repeatable speedup or caption accuracy.
+The dataset marks all three recorded attempts as failures.
+
+## Run on your own GPUs
+
+We ran native FLORA TempSeg and Captioner on **four RTX 3090s** in one
+machine. The first three-card run ran out of memory. Use the
+[model setup and camera checks](docs/FIELD_MEDIA.md#prepare-a-gpu-annotation-run)
+to prepare the pinned example and `.local/robot.jsonl`.
+
+```sh
+bir annotate --source third_party/Flora --manifest .local/robot.jsonl \
+  --run-dir .local/robot-run --condition robot-stream --captioner-headroom-gib 8
+bir status --run-dir .local/robot-run
+bir export --run-dir .local/robot-run --output .local/robot-labels.jsonl
+```
+
+Repeat the first command to resume. The engine prepares the next video
+window on CPU while the GPU processes the current one. It loads each
+model once per run. [Reproduce the measurements](docs/ROBOT_HARDWARE.md#reproduce-the-hardware-checks).
+
+## Choose training data on CPU
+
+This separate YAM example has recorded actions and one camera. It tests
+the path from raw LeRobot data to a verified training selection.
 
 **When did a person take over?** In YAM episode 36, two robot arms put
 screwdrivers in a rack. The gap between commanded and measured positions
@@ -17,7 +72,7 @@ flags **50–52 s** for review. The operator record shows a takeover at
 
 [Open the timeline](https://flora-rollout-review.aymanftw.chatgpt.site/#yam) · [Still image](docs/images/field-results.png) · [Video by Kevin Patel](THIRD_PARTY_NOTICES.md#yam-video-excerpt) · [Verified output](reports/field-demo.json)
 
-Run this on CPU with Python 3.11–3.13 and curl. The script downloads
+Run this example with Python 3.11–3.13 and curl. The script downloads
 20.5 MB of pinned data. Add `--video` to fetch the original camera file
 as well (198 MB). Use a new output directory for each run.
 
@@ -43,33 +98,15 @@ python scripts/field_demo.py --fetch --output .local/rollout-demo
    All [seven columns matched](reports/field-loader.json). The selection
    tests data integrity and says nothing about task success.
 
-## GPU options
-
-The walkthrough runs on CPU. The following two options need separate
-environments. **Both await GPU validation.**
-
-- **Load the selected actions on an NVIDIA GPU.** With the
-  [LeRobot reader environment](docs/FIELD_DATA.md#check-the-selection-on-cuda)
-  and CUDA PyTorch, run the command below. It queues the next transfer
-  on a separate stream and checks action ranges and every row against the original.
-
-```sh
-PYTHONPATH=src .local/reader/bin/python scripts/field_loader.py \
-  --dataset .local/field/yam --selection .local/rollout-demo/curated/selection.json \
-  --device cuda --batch-size 1024
-```
-
-- **Generate FLORA labels from three cameras.** Follow the
-  [ArmnetBench GPU instructions](docs/FIELD_MEDIA.md#prepare-a-gpu-annotation-run).
-  The new `bir annotate --condition robot-stream` path prepares the next
-  video window while the GPU processes the current one. On CPU,
-  [all 2,752 image inputs matched](reports/field-stream-check.json).
-  The single camera in the walkthrough cannot supply the two wrist views.
+The optional [CUDA reader](docs/FIELD_DATA.md#check-the-selection-on-cuda)
+also verified all **8,184 rows** and all 14 action ranges on an RTX 3090.
+This checks the training inputs. It does not train a policy.
 
 ## What worked on real recordings
 
-We fixed [100 attempts](docs/FIELD_PROTOCOL.md) before scoring. These are
-analyses of recorded policy executions. We ran no new policies or GPU models.
+We selected [100 attempts](docs/FIELD_PROTOCOL.md) before scoring.
+The table summarizes the original CPU study. The separate GPU check above
+used recordings from the same sample. All policy executions were recorded.
 
 | Research question | Measured result | Practical use |
 |---|---|---|
@@ -118,7 +155,7 @@ flags these counts and withholds unverified ranges.
   unchanged. Baseline memory failures prevented a full eleven-video comparison.
 - [Trajectory bundles and robomimic](docs/ROLLOUT_QUICKSTART.md) use a separate
   export contract. [Native Rewarder](docs/REWARDER.md) remains unvalidated.
-  No FLORA predictions enter the physical robot scores above.
+  We used the published outcomes for the physical robot scores above.
 
 [Reproduce the checks](docs/REPRODUCTION.md) · [Run the site locally](web/README.md) ·
 [Release status](docs/STATUS.md) · [Source terms and attribution](THIRD_PARTY_NOTICES.md)
