@@ -44,12 +44,15 @@ class Backend:
         return job
 
     def emit(self, job, stage):
+        print("BIR_RUNTIME", json.dumps(dict(event="model_load_end", status="complete",
+              kind="tempseg" if stage == "segment" else "captioner", elapsed_s=.01)))
+        print("FLORA_RUNTIME", json.dumps(dict(event="manifest_full_verification", elapsed_s=.001)))
         tag = dict(episode_id=job["id"], source_sha256=self.source, request_ordinal=0, stage=stage)
-        tensors = {k: dict(sha256="a" * 64) for k in ("input_ids", "attention_mask")}
+        tensors = {k: dict(sha256="a" * 64) for k in ("input_ids", "attention_mask", "pixel_values_videos", "video_grid_thw")}
         print("BIR_RUNTIME", json.dumps(dict(event="native_request_start", **tag)))
         print("FLORA_RUNTIME", json.dumps(dict(event="generation_start", input_tokens=1, output_limit=2,
                                                 input_tensors=tensors, input_tensor_digest=_json_digest(tensors))))
-        print("FLORA_RUNTIME", json.dumps(dict(event="generation_end", generated_tokens=1, complete=True,
+        print("FLORA_RUNTIME", json.dumps(dict(event="generation_end", generated_tokens=1, complete=True, elapsed_s=.02,
                                                 input_tokens=1, output_limit=2)))
         print("BIR_RUNTIME", json.dumps(dict(event="native_request_end", status="complete", **tag)))
 
@@ -167,3 +170,30 @@ def test_four_card_placement_requires_a_contiguous_visible_map():
     weights["cuda:4"] = weights.pop("cuda:3")
     with pytest.raises(ValueError, match="placement"):
         check.placement(record)
+
+
+def test_text_only_trace_is_not_visual_evidence(run):
+    directory, export, condition = run("robot-stream")
+    path = directory / "inference.log"
+    lines = path.read_text().splitlines()
+    for i, line in enumerate(lines):
+        if line.startswith("FLORA_RUNTIME ") and "generation_start" in line:
+            row = json.loads(line.split(" ", 1)[1])
+            del row["input_tensors"]["pixel_values_videos"], row["input_tensors"]["video_grid_thw"]
+            row["input_tensor_digest"] = _json_digest(row["input_tensors"])
+            lines[i] = "FLORA_RUNTIME " + json.dumps(row)
+            break
+    path.write_text("\n".join(lines))
+    with pytest.raises(ValueError, match="Invalid tensor digest"):
+        check.verify(directory, export, condition)
+
+
+def test_missing_stage_order_cannot_pass_by_matching_per_stage_ordinals(run):
+    directory, export, condition = run("robot-stream")
+    path = directory / "inference.log"
+    lines = path.read_text().splitlines(keepends=True)
+    starts = [i for i, line in enumerate(lines) if "native_request_start" in line]
+    ends = [i + 1 for i, line in enumerate(lines) if "native_request_end" in line]
+    path.write_text("".join(lines[starts[1]:ends[1]] + lines[starts[0]:ends[0]]))
+    with pytest.raises(ValueError, match="Reordered native requests"):
+        check.verify(directory, export, condition)

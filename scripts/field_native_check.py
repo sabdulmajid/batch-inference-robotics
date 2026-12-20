@@ -45,11 +45,35 @@ def cameras():
             for e in json.loads(MANIFEST.read_text())["episodes"]}
 
 
+def runtime_breakdown(path):
+    """Report nested timers separately. Manifest checks occur inside load."""
+    loads = {k: [] for k in MODELS}
+    verification = []
+    generation = []
+    with path.open() as stream:
+        for line in stream:
+            if not line.startswith(("BIR_RUNTIME ", "FLORA_RUNTIME ")):
+                continue
+            row = json.loads(line.split(" ", 1)[1])
+            if row["event"] == "model_load_end" and row.get("status") == "complete":
+                loads[row["kind"]].append(seconds(row["elapsed_s"]))
+            if row["event"] == "manifest_full_verification":
+                verification.append(seconds(row["elapsed_s"]))
+            if row["event"] == "generation_end":
+                generation.append(seconds(row["elapsed_s"]))
+    require(all(len(v) == 1 for v in loads.values()), "Expected one verified load per model")
+    require(verification and generation, "Missing native load or generation timing")
+    return dict(load_s={key: v[0] for key, v in loads.items()},
+                manifest_verification_within_load_s=sum(verification),
+                generation_s=sum(generation), generation_calls=len(generation))
+
+
 def traces(path, sources):
     """Recompute each tensor metadata digest and bind it to a stage and ordinal."""
     result = defaultdict(list)
     order = ("native_request_start", "generation_start", "generation_end", "native_request_end")
     step = 0
+    request_order = []
     with path.open() as stream:
         for line in stream:
             if not line.startswith(("BIR_RUNTIME ", "FLORA_RUNTIME ")):
@@ -66,12 +90,13 @@ def traces(path, sources):
                         "Wrong source, stage or request ordinal")
                 if step == 0:
                     active = key
+                    request_order.append(key)
                 else:
                     require(key == active and event["status"] == "complete", "Request failed")
                     result[key].append(identity)
             elif step == 1:
                 tensors = event["input_tensors"]
-                require("input_ids" in tensors and len(tensors) > 1 and
+                require({"input_ids", "attention_mask", "pixel_values_videos", "video_grid_thw"} <= tensors.keys() and
                         all(re.fullmatch("[0-9a-f]{64}", t["sha256"]) for t in tensors.values())
                         and _json_digest(tensors) == event["input_tensor_digest"], "Invalid tensor digest")
                 identity = [event["input_tensor_digest"], event["input_tokens"], event["output_limit"]]
@@ -81,6 +106,8 @@ def traces(path, sources):
             step = (step + 1) % len(order)
     require(not step and set(result) == {(e, stage) for e in sources for stage in STAGES},
             "Missing native requests")
+    expected = [(e, stage) for stage in STAGES for e in sources for _ in result[e, stage]]
+    require(request_order == expected, "Reordered native requests")
     return result
 
 
@@ -212,6 +239,9 @@ def verify(directory, export, condition, gpu_report=None):
                   workload_sha256=digest(frozen), cli_workflow_s=seconds(summary["total_cli_workflow_s"]),
                   captions=len(labels), native_inputs=sum(e["native_inputs"] for e in episodes))
     if gpu_report:
+        result["timing"] = runtime_breakdown(directory / "inference.log")
+        require(result["timing"]["generation_calls"] == result["native_inputs"],
+                "Missing generation timing")
         gpu = json.loads(gpu_report.read_text())
         wall = seconds(gpu["subprocess_seconds"])
         expected_devices = len(episodes[0]["parameter_bytes_by_device"]["captioner"])
