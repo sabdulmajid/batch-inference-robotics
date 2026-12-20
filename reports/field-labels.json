@@ -1,0 +1,137 @@
+[
+  {
+    "effective_caption": "Pick up the orange block from the table with the left hand.",
+    "end_s": 7.2,
+    "episode_id": "transfer_cube/act/000003",
+    "failure": null,
+    "generated_caption": "Pick up the orange block from the table with the left hand.",
+    "generation": {
+      "contract_sha256": "56d619f4a32b58cc43dadab88361f24f8eac968f43d9588617db2e49bfff25c4",
+      "payload_sha256": "4e9fb99e4805f28bbd833725cd82c5b7a69dfca828e23e6f0bceb097d91ad9b5",
+      "precomputed": false
+    },
+    "inference_status": "complete",
+    "interval_index": 0,
+    "profile": "yam",
+    "record_id": "345c1e928eeb3385483f3cd87a873b5cd736a4ea3528bd64f27de3fd819b9a64",
+    "request_id": "d8cf49f76e6ffe7681e197683e37868dd4e2e44acdaa0725b191665d3130d722",
+    "review": null,
+    "review_revision": 0,
+    "reviewed_caption": null,
+    "schema_version": "bir_label_v1",
+    "source_sha256": {
+      "left_wrist": "ef408f8f353cb2654c587a1c3f3219b7b8f33de19dcdaca1000b29211fbd1ba7",
+      "main": "1aa13586dd104773d93506a741fd974b74e4e49cb16dac40cca9c9369aec2418",
+      "right_wrist": "d8cdd14ad557e8a34415d2cad9681470792256d7393dc12521ad6df01d77fe47"
+    },
+    "start_s": 0.0
+  },
+  {
+    "effective_caption": "Pick up the orange block from the table with the left hand.",
+    "end_s": 40.65,
+    "episode_id": "transfer_cube/act/000003",
+    "failure": null,
+    "generated_caption": "Pick up the orange block from the table with the left hand.",
+    "generation": {
+      "contract_sha256": "56d619f4a32b58cc43dadab88361f24f8eac968f43d9588617db2e49bfff25c4",
+      "payload_sha256": "4e9fb99e4805f28bbd833725cd82c5b7a69dfca828e23e6f0bceb097d91ad9b5",
+      "precomputed": false
+    },
+    "inference_status": "complete",
+    "interval_index": 1,
+    "profile": "yam",
+    "record_id": "139c62de640382ad99ec24def109313bfeb470ef1b1e646b16faff243ce3b779",
+    "request_id": "d8cf49f76e6ffe7681e197683e37868dd4e2e44acdaa0725b191665d3130d722",
+    "review": null,
+    "review_revision": 0,
+    "reviewed_caption": null,
+    "schema_version": "bir_label_v1",
+    "source_sha256": {
+      "left_wrist": "ef408f8f353cb2654c587a1c3f3219b7b8f33de19dcdaca1000b29211fbd1ba7",
+      "main": "1aa13586dd104773d93506a741fd974b74e4e49cb16dac40cca9c9369aec2418",
+      "right_wrist": "d8cdd14ad557e8a34415d2cad9681470792256d7393dc12521ad6df01d77fe47"
+    },
+    "start_s": 7.2
+  },
+  {
+    "effective_caption": "Pick up the loose screw from the table with the right hand.",
+    "end_s": 20.5,
+    "episode_id": "insert_candle/act/000004",
+    "failure": null,
+    "generated_caption": "Pick up the loose screw from the table with the right hand.",
+    "generation": {
+      "contract_sha256": "56d619f4a32b58cc43dadab88361f24f8eac968f43d9588617db2e49bfff25c4",
+      "payload_sha256": "091b8c118d205e271b7255b03bfdbca4f48efe803454b2bb21718920547d00e9",
+      "precomputed": false
+    },
+    "inference_status": "complete",
+    "interval_index": 0,
+    "profile": "yam",
+    "record_id": "67ee0dcb44a3ea83624103e58b9cdb2d3ab946f8d9de4c5aa6e691f838ab4d01",
+    "request_id": "f3213d1f39e1aa3b297f0c2565dfa7fb456a74088c316065d915643b99b0a7d9",
+    "review": null,
+    "review_revision": 0,
+    "reviewed_caption": null,
+    "schema_version": "bir_label_v1",
+    "source_sha256": {
+      "left_wrist": "18f4a779467babcefb80f74d2ad63b9f94fdd482af02603146c8a63d7c895d23",
+      "main": "dc57eecbdc990be144ae0d83dd244506454a17c0538cda4b37ca8879040c002f",
+      "right_wrist": "69f70e93c9bdb7ce516d1712e5c44b35960f89289ce7b3577c0da551857c14ff"
+    },
+    "start_s": 0.0
+  },
+  {
+    "effective_caption": "Hold the top of the gray clock housing steady with the left hand.",
+    "end_s": 4.0,
+    "episode_id": "open_lamp_door/act/000003",
+    "failure": null,
+    "generated_caption": "Hold the top of the gray clock housing steady with the left hand.",
+    "generation": {
+      "contract_sha256": "56d619f4a32b58cc43dadab88361f24f8eac968f43d9588617db2e49bfff25c4",
+      "payload_sha256": "5a3a7c28de46f32755b2b1db8476fd6a4a0301919b8de9c917bc9653deb78e81",
+      "precomputed": false
+    },
+    "inference_status": "complete",
+    "interval_index": 0,
+    "profile": "yam",
+    "record_id": "8b84046c23f35d120bbc488988d18882925782dd496aaf069c4f79039df8085d",
+    "request_id": "fa878a9bdb68b7fb964101de064cceb4d870e94e2d1ede1be5ac7d92484bfa81",
+    "review": null,
+    "review_revision": 0,
+    "reviewed_caption": null,
+    "schema_version": "bir_label_v1",
+    "source_sha256": {
+      "left_wrist": "3cd2d07f5fdab1961edfa84c56a2fa11c54fd1141ef6e93271404d05d7237ddc",
+      "main": "7592ae8d15ede8290bb0c552c169b44559eb071b2a16d257052e49e7aa3e2a32",
+      "right_wrist": "588488e5be781b01f75d2c0b9fa8d8490c44b2a40837c93a81e49dbd065c77b4"
+    },
+    "start_s": 0.0
+  },
+  {
+    "effective_caption": "rotate the knob on the bottom right side of the white object in a clockwise direction with the right hand while holding the white object with the left hand",
+    "end_s": 23.2,
+    "episode_id": "open_lamp_door/act/000003",
+    "failure": null,
+    "generated_caption": "rotate the knob on the bottom right side of the white object in a clockwise direction with the right hand while holding the white object with the left hand",
+    "generation": {
+      "contract_sha256": "56d619f4a32b58cc43dadab88361f24f8eac968f43d9588617db2e49bfff25c4",
+      "payload_sha256": "5a3a7c28de46f32755b2b1db8476fd6a4a0301919b8de9c917bc9653deb78e81",
+      "precomputed": false
+    },
+    "inference_status": "complete",
+    "interval_index": 1,
+    "profile": "yam",
+    "record_id": "43d5a56bf2359049e4c51ccbfa1680c4115f11d365da8843da51898cb50a90c2",
+    "request_id": "fa878a9bdb68b7fb964101de064cceb4d870e94e2d1ede1be5ac7d92484bfa81",
+    "review": null,
+    "review_revision": 0,
+    "reviewed_caption": null,
+    "schema_version": "bir_label_v1",
+    "source_sha256": {
+      "left_wrist": "3cd2d07f5fdab1961edfa84c56a2fa11c54fd1141ef6e93271404d05d7237ddc",
+      "main": "7592ae8d15ede8290bb0c552c169b44559eb071b2a16d257052e49e7aa3e2a32",
+      "right_wrist": "588488e5be781b01f75d2c0b9fa8d8490c44b2a40837c93a81e49dbd065c77b4"
+    },
+    "start_s": 4.0
+  }
+]

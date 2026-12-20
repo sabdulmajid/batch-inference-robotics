@@ -1,0 +1,53 @@
+{
+  "schema": "bir.field.captions.v1",
+  "source": "ArmnetBench v0.1, ACT recordings",
+  "kind": "FLORA predictions, unedited",
+  "report": "field-hardware.json",
+  "manifest_sha256": "cfb4f871a5034fa9aa2c684a5c10777a619429e31aee7f1ff2d7943831b8e4ae",
+  "export_sha256": "33f3c3d2c8ce217a8ea921eda8e50b4e5a242c775ac46eeb9832a0f0117176eb",
+  "episodes": [
+    {
+      "id": "transfer_cube/act/000003",
+      "duration_s": 40.65,
+      "segments": [
+        {
+          "start_s": 0.0,
+          "end_s": 7.2,
+          "caption": "Pick up the orange block from the table with the left hand."
+        },
+        {
+          "start_s": 7.2,
+          "end_s": 40.65,
+          "caption": "Pick up the orange block from the table with the left hand."
+        }
+      ]
+    },
+    {
+      "id": "open_lamp_door/act/000003",
+      "duration_s": 23.25,
+      "segments": [
+        {
+          "start_s": 0.0,
+          "end_s": 4.0,
+          "caption": "Hold the top of the gray clock housing steady with the left hand."
+        },
+        {
+          "start_s": 4.0,
+          "end_s": 23.2,
+          "caption": "rotate the knob on the bottom right side of the white object in a clockwise direction with the right hand while holding the white object with the left hand"
+        }
+      ]
+    },
+    {
+      "id": "insert_candle/act/000004",
+      "duration_s": 20.55,
+      "segments": [
+        {
+          "start_s": 0.0,
+          "end_s": 20.5,
+          "caption": "Pick up the loose screw from the table with the right hand."
+        }
+      ]
+    }
+  ]
+}

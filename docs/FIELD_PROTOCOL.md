@@ -1,5 +1,8 @@
 # Physical robot evaluation protocol
 
+This protocol covers the original CPU study. The later [GPU validation](ROBOT_HARDWARE.md)
+uses a subset of the same recordings and reports its results separately.
+
 Freeze before final scoring. All experiments use the released recordings.
 The benchmark measures inspection and processing of recorded policy behavior.
 We cannot measure live policy latency, infer physical causes from telemetry

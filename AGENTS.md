@@ -5,15 +5,15 @@
 Active phase is the physical robot evaluation in docs/FIELD_PROTOCOL.md.
 Preserve earlier experiments, native annotations, review history and RL export.
 Use real recorded trajectories. Keep simulated fixtures out of headline results.
-The current hardware validation authorizes only the CUDA LeRobot
-reader and native three-camera FLORA annotation checks. Carry forward
-all GPU use. At most three additional submissions fit the updated limit
-of 19. Keep the 24 GPU-hour total and the release reserve. Do not run
-training, Rewarder or unrelated sweeps. Stop GPU work after validation.
+The CUDA LeRobot reader and native three-camera FLORA validation are
+complete. See docs/ROBOT_HARDWARE.md. The project used all 19 GPU
+submissions and 20.129722 of 24 GPU-hours. Keep GPU work paused unless
+the user explicitly authorizes a new budget. Carry the ledger forward.
+Do not submit training, Rewarder or further annotation jobs.
 
 Work autonomously on routine implementation, dependency setup, bounded experiments, debugging, review, commits, and pushes within the user's launch authorization and configs/resource_policy.yaml. Respect actual account, filesystem, scheduler, and host-tool restrictions.
 
-The launch instruction supplies authorization for project-specific model downloads and scheduled multi-GPU probes within the stated envelope; do not repeatedly ask for permission already granted. Never invent access, disable a safeguard, exceed a cap, or infer ownership of unrelated jobs from a shared Unix username.
+Prior approvals covered the completed hardware checks. Preserve existing assets and respect the cumulative limits. Never invent access, disable a safeguard, exceed a cap, or infer ownership of unrelated jobs from a shared Unix username.
 
 Read existing local instructions and preserve user work. The plan is guidance: improve architecture and sequencing when evidence supports it, record important decisions, and retain scope, fidelity, and budget boundaries. Do not stop at a scaffold, mock-only test, plan, or unexecuted script when the required access is available.
 
