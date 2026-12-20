@@ -1,0 +1,102 @@
+{
+  "arm": {
+    "source": "armnet/armnetbench_v01_lerobot_so101/resolve/v1.0",
+    "files": [
+      {
+        "path": "meta/episodes/chunk-000/file-000.parquet",
+        "bytes": 3865933,
+        "sha256": "13500b8e45ec14536dfb2a4bbe29f1be70de7bae521db094c498bb6bcd710b45"
+      },
+      {
+        "path": "meta/info.json",
+        "bytes": 4878,
+        "sha256": "2bba6714747f578d6d5afe0376e6dd001e59dcdd600f2d70d8cbdd98a74a8cab"
+      }
+    ]
+  },
+  "dual": {
+    "source": "armnet/armnetbench_v01_lerobot_bimanual_so101/resolve/v1.0",
+    "files": [
+      {
+        "path": "data/chunk-000/file-028.parquet",
+        "bytes": 2345129,
+        "sha256": "3ddae6372d04075323ced9f21342349be6d0ad146d36cce5b82a110cff01a416"
+      },
+      {
+        "path": "data/chunk-000/file-029.parquet",
+        "bytes": 2943374,
+        "sha256": "71bd10b9e814ce4af086af61be1edaa162463b36bb49c7071f1fa63a4c19980c"
+      },
+      {
+        "path": "data/chunk-000/file-031.parquet",
+        "bytes": 2633937,
+        "sha256": "23f649725403101a9da32a9df31e32a5d355bfeef71a81dad63419daf7cfbfa1"
+      },
+      {
+        "path": "data/chunk-000/file-033.parquet",
+        "bytes": 991485,
+        "sha256": "116a36330b5f15e2c8d48c0f62c81faaa0aed59c495adf6cef3224c717983988"
+      },
+      {
+        "path": "data/chunk-000/file-035.parquet",
+        "bytes": 545006,
+        "sha256": "cce1fe490987e25e6fcaf61aa128ac1ee228bdc7907b25878298d14e6412ff3a"
+      },
+      {
+        "path": "data/chunk-000/file-036.parquet",
+        "bytes": 1682540,
+        "sha256": "0b614753bfbb116d50860a7e37adbe43167a373aae88f3eecb5e99c12d042d1e"
+      },
+      {
+        "path": "data/chunk-000/file-037.parquet",
+        "bytes": 2058481,
+        "sha256": "4ee697cb13f8e986748229f8f474c79d5adc14c848582a98c5f348927e96e25d"
+      },
+      {
+        "path": "data/chunk-000/file-038.parquet",
+        "bytes": 1758777,
+        "sha256": "f2a87d6af838fcca05bd9239047ce992539ae95e786abb56327950c8d373ec01"
+      },
+      {
+        "path": "meta/episodes/chunk-000/file-000.parquet",
+        "bytes": 2968224,
+        "sha256": "744b53ae95a717fc4f06bcaa2dd3369c70183d7a6a767841cd12216f4763fbc1"
+      },
+      {
+        "path": "meta/info.json",
+        "bytes": 5440,
+        "sha256": "46f5d4077faddd5ca3111ab3e210ae19f337f88a4c9e07dad56dc7882e5a2c33"
+      }
+    ]
+  },
+  "yam": {
+    "source": "knpt/yam_bimanual_tool_rack/resolve/f54bf2cc1c22d035007b0531b0708d295f659689",
+    "files": [
+      {
+        "path": "data/chunk-000/file-000.parquet",
+        "bytes": 18896984,
+        "sha256": "671f8342fbe7e0ef711fc6909fc9d2b8bd11b540c11806c3c57658ecb5641136"
+      },
+      {
+        "path": "meta/episodes/chunk-000/file-000.parquet",
+        "bytes": 433016,
+        "sha256": "31c441c4980f2f847e062014f67f18b73d551c9d60502f4a205a34575a1d73d7"
+      },
+      {
+        "path": "meta/info.json",
+        "bytes": 5126,
+        "sha256": "8d7b4e893c1562e35cf2bca9d5b0a8ccadd68f94dc9d79acbf2e5abcd4962320"
+      },
+      {
+        "path": "meta/provenance.parquet",
+        "bytes": 1132624,
+        "sha256": "0946e0c1201d2b75bea1e94cb63ccc146c856aea78d4dcab7ad609b931015309"
+      },
+      {
+        "path": "meta/tasks.parquet",
+        "bytes": 2185,
+        "sha256": "d2e6255e6d9525f8e5204e1e48b0fab52a4361d7d3931ff30f7b2ca44d3d0de6"
+      }
+    ]
+  }
+}
