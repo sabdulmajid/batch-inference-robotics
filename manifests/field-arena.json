@@ -1,0 +1,105 @@
+{
+  "schema": "bir.field.arena.plan.v1",
+  "dataset": "RoboArena/DataDump_07-17-2026",
+  "revision": "7931db81f3f6a48a3245427f7213a4c461f92ccc",
+  "global_sha256": "72729672b792720556c7aea3bcbbb3d2e905c95bc4428e7f943750357f961bee",
+  "selection": "First 15 valid A/B sessions with distinct indexed policies, in ascending session ID order. Exclude the prior inspection case and non-pairs. Stop on unexpected data errors.",
+  "excluded_prior": [
+    "10954dc5-f91d-4cc4-8ad2-1381bcd68cb7"
+  ],
+  "attempts": 30,
+  "primary": "Recorded human preference within each session. Count wins, losses and ties by policy and matched pair.",
+  "secondary": [
+    "Binary and partial task success per policy",
+    "Both, one or neither attempt succeeded",
+    "Decisive preferences when binary success ties",
+    "Direction of human preference versus partial scores, counting preference ties first"
+  ],
+  "prefix": [
+    {
+      "session_id": "00008df3-4cb6-45ce-a6de-1d98a755146a",
+      "sha256": "5dc0139c38d945becdb1c6064525bbe00169d1048b3c2db52e48f758d347823f",
+      "status": "paired"
+    },
+    {
+      "session_id": "0009450c-4094-40ed-963b-905c8cd452ec",
+      "sha256": "bea2f4572f0eb257ca56d7297a922a8d0802ca10eb9ad9bf69cf4262647aabf3",
+      "status": "paired"
+    },
+    {
+      "session_id": "001abedf-36c5-4601-beb5-f2ee4a164edd",
+      "sha256": "543e5f3f5c3eac9cf1fb99d24e4c9a12096a53beb38e11dc322bd208bacb3701",
+      "status": "paired"
+    },
+    {
+      "session_id": "001e18de-cdb1-48d8-aac1-d2e3ce096d01",
+      "sha256": "cf60b2ae3e6c65e64eae27145166220a9f7d77ee9abd89288551cd97fd803b9a",
+      "status": "paired"
+    },
+    {
+      "session_id": "003a102d-9251-4321-a81e-4645c44b43bd",
+      "sha256": "6e0bf2b364020c0fb1f2078111d70db9690599e6b332b04bf51ff8f76d1d78bc",
+      "status": "paired"
+    },
+    {
+      "session_id": "0041cebb-de12-4959-a17f-c986b2f9dd6c",
+      "sha256": "5b3b1393e2a3128e94d28e80fe9c3dd47f4fd99d01cef3d6c2df0b40b1532b57",
+      "status": "paired"
+    },
+    {
+      "session_id": "00432039-22a4-40a6-9547-5a55125b25c1",
+      "sha256": "00fd03f1b3164f4f9a73ff6f924ddc30e1a5ffc50689d230eeb28e936f93e8ab",
+      "status": "paired"
+    },
+    {
+      "session_id": "0052d90f-ac8e-4a2b-9f8e-5ca5beaf19eb",
+      "sha256": "39ab4ffc1278b4b290b2fd98d5f51fadbc1482f8bca92e9284a1290a9e2ffc99",
+      "status": "paired"
+    },
+    {
+      "session_id": "005387dc-76ab-405e-b363-b2182a075b5c",
+      "sha256": "b1cc8be49d4d64041b37b77a61f80e87987cabd1ca6462bcabfda944c4347b0e",
+      "status": "skip_non_pair"
+    },
+    {
+      "session_id": "005c2566-4598-4daf-b3b0-651db8547ff6",
+      "sha256": "6c26cb282988ee9dcfc29bdaf076bfe723dfbb19f66d4d5b8997ea29fdb5c824",
+      "status": "skip_non_pair"
+    },
+    {
+      "session_id": "0064e046-10e9-4a5c-affc-82f5288a0413",
+      "sha256": "c2de20ef0b196ba37f200840fa8c86543879da74faa25fc69c08cec45e670df4",
+      "status": "paired"
+    },
+    {
+      "session_id": "00702974-f608-4a7e-982b-fd52d39c6c87",
+      "sha256": "60233f3478a672a858812fbbc05612bbaddb72e73bce90ba3ee8e2f1eba3fe87",
+      "status": "paired"
+    },
+    {
+      "session_id": "007e0ab3-f702-4a3d-bbb3-5cca5e6d0ea6",
+      "sha256": "5814326ebdfe0bf14a74a553267c058ace2dc521f48ba342a90d6d6c45b9da4f",
+      "status": "paired"
+    },
+    {
+      "session_id": "00864bf9-23a7-4087-add3-efb675885a92",
+      "sha256": "da501ec498664ddc905a26e87e5a6c7f13427a4495a4414cdf373090b1df821d",
+      "status": "paired"
+    },
+    {
+      "session_id": "0088631c-7020-435c-8feb-4d0955d88077",
+      "sha256": "4c982d262483cc982aad89581d1692b8cf64902ae84891ee359cf85aeff1e9b5",
+      "status": "paired"
+    },
+    {
+      "session_id": "00a7fccc-67dd-49d4-b770-4cf4742bade4",
+      "sha256": "34962ee518dab655819e6ac4d4a01c43a1853d7c51ec085cdc081c127afa4225",
+      "status": "paired"
+    },
+    {
+      "session_id": "00ad84e7-4d76-4426-a137-dc5a551b084d",
+      "sha256": "9dbeb84ecea4864a3f4c82bf79e1dcba5756bcb29ad527c941ad4854291be639",
+      "status": "paired"
+    }
+  ]
+}

@@ -1,6 +1,10 @@
 # Project status
 
-Updated: 2026-11-02 UTC
+## Physical robot evaluation
+
+The active [protocol](FIELD_PROTOCOL.md) covers existing recordings, local
+LeRobot inspection and measured CPU processing. The earlier rollout and native
+inference results below are historical. GPU execution remains paused.
 
 ## Delivered rollout integration phase
 

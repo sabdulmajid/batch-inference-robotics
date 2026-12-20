@@ -1,0 +1,258 @@
+{
+  "dataset": "armnet/armnetbench_v01_robometer",
+  "revision": "v1.0",
+  "episodes": [
+    {
+      "task": "transfer_cube",
+      "id": "transfer_cube/act/000003",
+      "cameras": {
+        "top": {
+          "path": "videos/transfer_cube/act/eval_debug_task_cell_8_12h34m_26-jun-2026_ep000003_top.mp4",
+          "bytes": 714379,
+          "sha256": "1aa13586dd104773d93506a741fd974b74e4e49cb16dac40cca9c9369aec2418"
+        },
+        "left_wrist": {
+          "path": "videos/transfer_cube/act/eval_debug_task_cell_8_12h34m_26-jun-2026_ep000003_left_wrist.mp4",
+          "bytes": 1037406,
+          "sha256": "ef408f8f353cb2654c587a1c3f3219b7b8f33de19dcdaca1000b29211fbd1ba7"
+        },
+        "right_wrist": {
+          "path": "videos/transfer_cube/act/eval_debug_task_cell_8_12h34m_26-jun-2026_ep000003_right_wrist.mp4",
+          "bytes": 502912,
+          "sha256": "d8cdd14ad557e8a34415d2cad9681470792256d7393dc12521ad6df01d77fe47"
+        }
+      }
+    },
+    {
+      "task": "transfer_cube",
+      "id": "transfer_cube/act/000004",
+      "cameras": {
+        "top": {
+          "path": "videos/transfer_cube/act/eval_debug_task_cell_8_12h34m_26-jun-2026_ep000004_top.mp4",
+          "bytes": 535156,
+          "sha256": "273f4b32add2a8a1f3d2b3310b271751449f4b62c686db52866037405eb5d9ba"
+        },
+        "left_wrist": {
+          "path": "videos/transfer_cube/act/eval_debug_task_cell_8_12h34m_26-jun-2026_ep000004_left_wrist.mp4",
+          "bytes": 1410018,
+          "sha256": "79d44b324039148e5a2677191f630a4f407a1a158b3ebabcb3217f78e9dd0d98"
+        },
+        "right_wrist": {
+          "path": "videos/transfer_cube/act/eval_debug_task_cell_8_12h34m_26-jun-2026_ep000004_right_wrist.mp4",
+          "bytes": 456369,
+          "sha256": "71e3f2a410dcd19d91e3bb4c58184edbf2819b4f3ab872030abd89f5ab920917"
+        }
+      }
+    },
+    {
+      "task": "transfer_cube",
+      "id": "transfer_cube/act/000005",
+      "cameras": {
+        "top": {
+          "path": "videos/transfer_cube/act/eval_debug_task_cell_8_12h34m_26-jun-2026_ep000005_top.mp4",
+          "bytes": 431536,
+          "sha256": "db97b2e43f7329bedf3439ed4a7ce5fee1b8b7c5b35d88e7c313cd6a11305e66"
+        },
+        "left_wrist": {
+          "path": "videos/transfer_cube/act/eval_debug_task_cell_8_12h34m_26-jun-2026_ep000005_left_wrist.mp4",
+          "bytes": 1489647,
+          "sha256": "7e43e9444ae751960cca5b6c4631d2f6f5e83fbcd7cfce48556a75bdb5154834"
+        },
+        "right_wrist": {
+          "path": "videos/transfer_cube/act/eval_debug_task_cell_8_12h34m_26-jun-2026_ep000005_right_wrist.mp4",
+          "bytes": 420827,
+          "sha256": "00b4b44e5c2098bfbe9c2ab9f33b904e6a862957008d28b33b266b57ebe4945b"
+        }
+      }
+    },
+    {
+      "task": "fold_tea_towel",
+      "id": "fold_tea_towel/act/000003",
+      "cameras": {
+        "top": {
+          "path": "videos/fold_tea_towel/act/eval_debug_task_cell_8_09h39m_25-jun-2026_ep000003_top.mp4",
+          "bytes": 1394635,
+          "sha256": "6401b153e60173a84efa770994dc4f5926c018c89efd61f13ace02e8523a755c"
+        },
+        "left_wrist": {
+          "path": "videos/fold_tea_towel/act/eval_debug_task_cell_8_09h39m_25-jun-2026_ep000003_left_wrist.mp4",
+          "bytes": 2393622,
+          "sha256": "d65e28ca3cd7efb76280d63de57aef5d20a12965851ed7915cdffc00c07737c8"
+        },
+        "right_wrist": {
+          "path": "videos/fold_tea_towel/act/eval_debug_task_cell_8_09h39m_25-jun-2026_ep000003_right_wrist.mp4",
+          "bytes": 1170738,
+          "sha256": "58a415dd3bde379ee0c36081c51322f9658f1d7779ef81df2e1341ba2532f4cf"
+        }
+      }
+    },
+    {
+      "task": "fold_tea_towel",
+      "id": "fold_tea_towel/act/000004",
+      "cameras": {
+        "top": {
+          "path": "videos/fold_tea_towel/act/eval_debug_task_cell_8_09h39m_25-jun-2026_ep000004_top.mp4",
+          "bytes": 1283929,
+          "sha256": "c14646642223a7e6978e397f9309447d6d8896da08b61f17e178833161712011"
+        },
+        "left_wrist": {
+          "path": "videos/fold_tea_towel/act/eval_debug_task_cell_8_09h39m_25-jun-2026_ep000004_left_wrist.mp4",
+          "bytes": 2096376,
+          "sha256": "285cb7ce5f1db939e98f070c4d498a18d9fa3908c909e8cc5e71aeab767feff5"
+        },
+        "right_wrist": {
+          "path": "videos/fold_tea_towel/act/eval_debug_task_cell_8_09h39m_25-jun-2026_ep000004_right_wrist.mp4",
+          "bytes": 1038338,
+          "sha256": "967a4190cb45879d7663a1c42825830b58e60da69fa90b55593a3408429e3891"
+        }
+      }
+    },
+    {
+      "task": "fold_tea_towel",
+      "id": "fold_tea_towel/act/000005",
+      "cameras": {
+        "top": {
+          "path": "videos/fold_tea_towel/act/eval_debug_task_cell_8_09h39m_25-jun-2026_ep000005_top.mp4",
+          "bytes": 1438180,
+          "sha256": "243b1c8146d5c8dd902dd1b1dbcd9d3f63e993bd731001ba2a45f41d6bf1002f"
+        },
+        "left_wrist": {
+          "path": "videos/fold_tea_towel/act/eval_debug_task_cell_8_09h39m_25-jun-2026_ep000005_left_wrist.mp4",
+          "bytes": 2457415,
+          "sha256": "7473e914acf8fbef7c4d833eabceb930555e93dfedc11c2efc7e3c743963c4a9"
+        },
+        "right_wrist": {
+          "path": "videos/fold_tea_towel/act/eval_debug_task_cell_8_09h39m_25-jun-2026_ep000005_right_wrist.mp4",
+          "bytes": 1250595,
+          "sha256": "a0b66dd3d3b3e6c52fec1f9eeb9518e79d5607ea602d6299ba4c3bc4cf5156c6"
+        }
+      }
+    },
+    {
+      "task": "insert_candle",
+      "id": "insert_candle/act/000003",
+      "cameras": {
+        "top": {
+          "path": "videos/insert_candle/act/eval_debug_task_cell_8_12h07m_26-jun-2026_ep000003_top.mp4",
+          "bytes": 565057,
+          "sha256": "3e22ccec7bc94d5c9db0bd5a85493424796f059826c406afd8b1d30dad2961c0"
+        },
+        "left_wrist": {
+          "path": "videos/insert_candle/act/eval_debug_task_cell_8_12h07m_26-jun-2026_ep000003_left_wrist.mp4",
+          "bytes": 430528,
+          "sha256": "973c6f570a8b3f7560b9cf284cbd399f606ce4869c1b74a0db398585d6760348"
+        },
+        "right_wrist": {
+          "path": "videos/insert_candle/act/eval_debug_task_cell_8_12h07m_26-jun-2026_ep000003_right_wrist.mp4",
+          "bytes": 903248,
+          "sha256": "a649bff41fbcb26ecdd60181abd4e5f633c4c657bf55ec6f1ef5d247139fe09d"
+        }
+      }
+    },
+    {
+      "task": "insert_candle",
+      "id": "insert_candle/act/000004",
+      "cameras": {
+        "top": {
+          "path": "videos/insert_candle/act/eval_debug_task_cell_8_12h07m_26-jun-2026_ep000004_top.mp4",
+          "bytes": 338645,
+          "sha256": "dc57eecbdc990be144ae0d83dd244506454a17c0538cda4b37ca8879040c002f"
+        },
+        "left_wrist": {
+          "path": "videos/insert_candle/act/eval_debug_task_cell_8_12h07m_26-jun-2026_ep000004_left_wrist.mp4",
+          "bytes": 258450,
+          "sha256": "18f4a779467babcefb80f74d2ad63b9f94fdd482af02603146c8a63d7c895d23"
+        },
+        "right_wrist": {
+          "path": "videos/insert_candle/act/eval_debug_task_cell_8_12h07m_26-jun-2026_ep000004_right_wrist.mp4",
+          "bytes": 541474,
+          "sha256": "69f70e93c9bdb7ce516d1712e5c44b35960f89289ce7b3577c0da551857c14ff"
+        }
+      }
+    },
+    {
+      "task": "insert_candle",
+      "id": "insert_candle/act/000005",
+      "cameras": {
+        "top": {
+          "path": "videos/insert_candle/act/eval_debug_task_cell_8_12h07m_26-jun-2026_ep000005_top.mp4",
+          "bytes": 541998,
+          "sha256": "ced8cca36c3bd5ff92fdff24fb187cb920a6e3e6311bee9b7e8b8aa59663cce1"
+        },
+        "left_wrist": {
+          "path": "videos/insert_candle/act/eval_debug_task_cell_8_12h07m_26-jun-2026_ep000005_left_wrist.mp4",
+          "bytes": 469085,
+          "sha256": "6a7cf1049cc910fbcbd3cef7c9eecee28e32b18ac5d434b20280f46d1791556f"
+        },
+        "right_wrist": {
+          "path": "videos/insert_candle/act/eval_debug_task_cell_8_12h07m_26-jun-2026_ep000005_right_wrist.mp4",
+          "bytes": 995024,
+          "sha256": "226167050a9abbd9b79f203ab67d2361cb6f2cb1c894d8ab5906bfddaf289ac4"
+        }
+      }
+    },
+    {
+      "task": "open_lamp_door",
+      "id": "open_lamp_door/act/000003",
+      "cameras": {
+        "top": {
+          "path": "videos/open_lamp_door/act/eval_debug_task_cell_8_09h16m_30-jun-2026_ep000003_top.mp4",
+          "bytes": 854787,
+          "sha256": "7592ae8d15ede8290bb0c552c169b44559eb071b2a16d257052e49e7aa3e2a32"
+        },
+        "left_wrist": {
+          "path": "videos/open_lamp_door/act/eval_debug_task_cell_8_09h16m_30-jun-2026_ep000003_left_wrist.mp4",
+          "bytes": 570050,
+          "sha256": "3cd2d07f5fdab1961edfa84c56a2fa11c54fd1141ef6e93271404d05d7237ddc"
+        },
+        "right_wrist": {
+          "path": "videos/open_lamp_door/act/eval_debug_task_cell_8_09h16m_30-jun-2026_ep000003_right_wrist.mp4",
+          "bytes": 641530,
+          "sha256": "588488e5be781b01f75d2c0b9fa8d8490c44b2a40837c93a81e49dbd065c77b4"
+        }
+      }
+    },
+    {
+      "task": "open_lamp_door",
+      "id": "open_lamp_door/act/000004",
+      "cameras": {
+        "top": {
+          "path": "videos/open_lamp_door/act/eval_debug_task_cell_8_09h16m_30-jun-2026_ep000004_top.mp4",
+          "bytes": 955472,
+          "sha256": "966588397dc2c43fe75d70972236a7650ad7d4bda2bc89e284d987b23bcb0691"
+        },
+        "left_wrist": {
+          "path": "videos/open_lamp_door/act/eval_debug_task_cell_8_09h16m_30-jun-2026_ep000004_left_wrist.mp4",
+          "bytes": 647606,
+          "sha256": "32deb059992e6aa4e6413198953e3ae672867a51e835e7b6ae8af48bc302de0b"
+        },
+        "right_wrist": {
+          "path": "videos/open_lamp_door/act/eval_debug_task_cell_8_09h16m_30-jun-2026_ep000004_right_wrist.mp4",
+          "bytes": 687388,
+          "sha256": "bf2848281ccd89d34db12a499608f242d6faa0863d7124c790801d0793100778"
+        }
+      }
+    },
+    {
+      "task": "open_lamp_door",
+      "id": "open_lamp_door/act/000005",
+      "cameras": {
+        "top": {
+          "path": "videos/open_lamp_door/act/eval_debug_task_cell_8_09h16m_30-jun-2026_ep000005_top.mp4",
+          "bytes": 872479,
+          "sha256": "a810ac5785103c3b58d6d429c3fa2c741c2fbaa6cb57cc12483eb7c8439ce2fb"
+        },
+        "left_wrist": {
+          "path": "videos/open_lamp_door/act/eval_debug_task_cell_8_09h16m_30-jun-2026_ep000005_left_wrist.mp4",
+          "bytes": 461360,
+          "sha256": "a34e120f8b8c8c846790ea66127e13fbc8d3d11c96cc298e304717196a52e573"
+        },
+        "right_wrist": {
+          "path": "videos/open_lamp_door/act/eval_debug_task_cell_8_09h16m_30-jun-2026_ep000005_right_wrist.mp4",
+          "bytes": 649929,
+          "sha256": "e554298e6d79c5463ab05597f7c8f3a7da7eb1ee6e08fa3e3a1f7dfbf96a23df"
+        }
+      }
+    }
+  ]
+}

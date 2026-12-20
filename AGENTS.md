@@ -2,11 +2,10 @@
 
 ## Mission and authority
 
-Active phase: docs/ROLLOUT_PLAN.md. Extend the existing annotation engine with
-versioned robot trajectory attachments, an independent terminal Rewarder worker,
-one robomimic IQL export, a CPU integration example, and an anonymous static
-browser review demo. Preserve native annotation behavior and historical results.
-The current launch brief defines the scope. GPU inference, training, profiling,
+Active phase is the physical robot evaluation in docs/FIELD_PROTOCOL.md.
+Preserve earlier experiments, native annotations, review history and RL export.
+Use real recorded trajectories. Keep simulated fixtures out of headline results.
+GPU inference, training, profiling,
 and GPU scheduler submissions are paused on all machines. The sixteen-submission
 cap is exhausted. Do not treat unused GPU-hours or older authorizations as
 permission to run GPU work. CPU engineering and bounded validation remain
