@@ -5,11 +5,11 @@
 Active phase is the physical robot evaluation in docs/FIELD_PROTOCOL.md.
 Preserve earlier experiments, native annotations, review history and RL export.
 Use real recorded trajectories. Keep simulated fixtures out of headline results.
-GPU inference, training, profiling,
-and GPU scheduler submissions are paused on all machines. The sixteen-submission
-cap is exhausted. Do not treat unused GPU-hours or older authorizations as
-permission to run GPU work. CPU engineering and bounded validation remain
-authorized within the existing resource policy.
+The current hardware validation authorizes only the CUDA LeRobot
+reader and native three-camera FLORA annotation checks. Carry forward
+all GPU use. At most three additional submissions fit the updated limit
+of 19. Keep the 24 GPU-hour total and the release reserve. Do not run
+training, Rewarder or unrelated sweeps. Stop GPU work after validation.
 
 Work autonomously on routine implementation, dependency setup, bounded experiments, debugging, review, commits, and pushes within the user's launch authorization and configs/resource_policy.yaml. Respect actual account, filesystem, scheduler, and host-tool restrictions.
 
