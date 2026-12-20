@@ -82,6 +82,23 @@ class PhaseTwoContracts(unittest.TestCase):
             finally:
                 store.close()
 
+    def test_spool_restores_three_camera_order(self):
+        for name in ('left', 'right'):
+            (self.root / f'{name}.mp4').write_bytes(name.encode())
+        self.manifest.write_text(json.dumps(dict(id='robot', profile='yam', video='video.mp4',
+                                                left_wrist='left.mp4', right_wrist='right.mp4')))
+        job, = load_manifest(self.manifest, contract={'fixture': 1})
+        cameras = {role: Video(path, job.source_sha256[role], Fraction(20), (0,), 50000,
+                               (426, 240), True) for role, path in job.camera_paths().items()}
+        prepared = PreparedEpisode(job.as_native_dict(), cameras, 'YAM',
+                                   {'input_sha256': dict(job.source_sha256)})
+        spool = PreparedMetadataSpool()
+        self.addCleanup(spool.close)
+        self.assertTrue(spool.put(job, prepared))
+        restored = spool.get(job, SimpleNamespace(media=SimpleNamespace(Video=Video)))
+        self.assertEqual(list(restored.videos), ['main', 'left_wrist', 'right_wrist'])
+        self.assertEqual(restored, prepared)
+
     def test_spool_refuses_oversized_records_and_rejects_corruption(self):
         spool = PreparedMetadataSpool(max_bytes=1, max_entry_bytes=1)
         self.addCleanup(spool.close)

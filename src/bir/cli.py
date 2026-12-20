@@ -90,6 +90,9 @@ def _native_options(parser, *, manifest=True):
     parser.add_argument("--batch-size", type=int, default=1)
 
 
+CONDITIONS = ("reference", "persistent", "optimized", "accelerated", "robot-stream")
+
+
 def build_parser():
     parser = argparse.ArgumentParser(prog="bir", description="Offline native-input FLORA inference")
     parser.add_argument("--version", action="version", version=__version__)
@@ -102,7 +105,7 @@ def build_parser():
     run = commands.add_parser("run", help="Run or resume native inference")
     _native_options(run)
     run.add_argument("--run-dir", type=Path, required=True)
-    run.add_argument("--condition", choices=("reference", "persistent", "optimized", "accelerated"), default="optimized")
+    run.add_argument("--condition", choices=CONDITIONS, default="optimized")
     run.add_argument("--stages", choices=("all", "segment", "caption"), default="all")
     annotate = commands.add_parser("annotate", help="Annotate a folder or manifest with progress; repeat to resume")
     _native_options(annotate, manifest=False)
@@ -110,7 +113,7 @@ def build_parser():
     inputs.add_argument("--videos", type=Path, help="Folder of single-view human videos, including subfolders")
     inputs.add_argument("--manifest", type=Path, help="Existing native video JSONL manifest")
     annotate.add_argument("--run-dir", type=Path, required=True)
-    annotate.add_argument("--condition", choices=("reference", "persistent", "optimized", "accelerated"), default="accelerated")
+    annotate.add_argument("--condition", choices=CONDITIONS, default="accelerated")
     state = commands.add_parser("status", help="Inspect saved progress and actionable failures")
     state.add_argument("--run-dir", type=Path, required=True)
     review = commands.add_parser("review", help="Play intervals and save separate corrections in a local browser")
@@ -181,6 +184,9 @@ def execute_run(args, started):
     reject_restarted_execution()
     contract = _contract(args, args.condition)
     jobs = load_manifest(args.manifest, contract=contract)
+    robot = args.condition == "robot-stream"
+    if robot and any(job.profile != "yam" or job.yam32 or not job.left_wrist for job in jobs):
+        raise ValueError("robot-stream requires three-camera YAM inputs with 16-second windows")
     directory = args.run_dir.expanduser().resolve()
     fingerprint = hashlib.sha256(canonical_json(contract).encode()).hexdigest()
     # The stage selector is intentionally excluded: segmentation and captioning
@@ -197,15 +203,15 @@ def execute_run(args, started):
             atomic_json(metadata_path, metadata)
         store = RunStore(directory / "run.sqlite")
         try:
-            optimized = args.condition in {"optimized", "accelerated"}
-            accelerated = args.condition == "accelerated"
+            optimized = args.condition in {"optimized", "accelerated", "robot-stream"}
+            direct = args.condition == "accelerated"
+            options = {"preparation_mode": "direct" if direct else "robot-stream"} if direct or robot else {}
             cache_bytes = 256 * 1024**2 if optimized else 0
             factory = lambda: NativeBackend(args.source, captioner_headroom_gib=args.captioner_headroom_gib,
-                                             frame_cache_bytes=cache_bytes,
-                                             **({"preparation_mode": "direct"} if accelerated else {}))
+                                             frame_cache_bytes=cache_bytes, **options)
             engine = Engine(factory, store, mode="reference" if args.condition == "reference" else "staged",
                             prefetch=1 if optimized else 0,
-                            prepared_cache_size=8 if optimized else 0, spill_metadata=accelerated)
+                            prepared_cache_size=8 if optimized else 0, spill_metadata=direct or robot)
             result = engine.run(jobs, stages=args.stages, output_dir=directory / "annotations")
             result.update(condition=args.condition, requested_stages=args.stages,
                           contract_sha256=fingerprint, total_cli_workflow_s=time.monotonic() - started,

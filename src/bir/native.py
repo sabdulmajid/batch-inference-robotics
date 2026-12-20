@@ -245,8 +245,8 @@ class NativeBackend:
     def __init__(self, source_root, *, captioner_headroom_gib=4.0,
                  decoded_frame_cache=None, frame_cache_bytes=0, progress=None,
                  preparation_mode='upstream', preparation_prefetch=1, profile_native=False):
-        if preparation_mode not in ('upstream', 'direct'):
-            raise ValueError('Choose upstream or direct native preparation')
+        if preparation_mode not in ('upstream', 'direct', 'robot-stream'):
+            raise ValueError('Choose upstream, direct or robot-stream native preparation')
         if type(preparation_prefetch) is not int or preparation_prefetch not in (0, 1):
             raise ValueError('Native preparation prefetch must be zero or one')
         from .native_profile import NativeProfile
@@ -283,6 +283,9 @@ class NativeBackend:
                       right_wrist=row.get('right_wrist'), yam32=row.get('yam32', False),
                       instruction=row.get('instruction', ''))
         videos, profile = self.api.DataEnginePipeline._inputs(row['video'], **values)
+        if self.preparation_mode == 'robot-stream' and (
+                profile != 'YAM' or len(videos) != 3 or values['yam32']):
+            raise ValueError('robot-stream requires the standard three-camera YAM profile')
         if self.preparation_mode == 'direct' and (profile not in ('Human', 'Human actions') or set(videos) != {'main'}):
             raise ValueError('Direct native preparation currently requires Human single-view input')
         metadata = {
@@ -300,10 +303,11 @@ class NativeBackend:
     @contextmanager
     def _execution(self, prepared=None, stage=None):
         with _NATIVE_LOCK, ExitStack() as hooks:
+            # Bind plain functions. Mock call histories keep every input tensor alive.
             if self.frame_cache is not None:
                 def decode(video, wanted, canonical=False):
                     return self.frame_cache.decode(video, wanted, canonical=canonical, decoder=self._decode)
-                hooks.enter_context(patch.object(self.media, 'decode_selected', side_effect=decode))
+                hooks.enter_context(patch.object(self.media, 'decode_selected', new=decode))
             if prepared is not None and hasattr(self.pipeline, 'generate'):
                 original_generate = self.pipeline.generate
                 ordinal = 0
@@ -321,7 +325,7 @@ class NativeBackend:
                         raise
                     _runtime_event('native_request_end', status='complete', **identity)
                     return result
-                hooks.enter_context(patch.object(self.pipeline, 'generate', side_effect=generate))
+                hooks.enter_context(patch.object(self.pipeline, 'generate', new=generate))
             yield
 
     def _binding(self, prepared):
@@ -334,7 +338,11 @@ class NativeBackend:
             raise RuntimeError('CUDA is required for native segmentation')
         pool = 'yam32' if prepared.job.get('yam32', False) else self.config.PROFILE_POOLS[prepared.profile]
         start = time.monotonic()
-        with self._execution(prepared, 'segment'):
+        window_context = nullcontext()
+        if getattr(self, 'preparation_mode', 'upstream') == 'robot-stream':
+            from .robot_preparation import robot_windows
+            window_context = robot_windows(self, prepared)
+        with self._execution(prepared, 'segment'), window_context as stream_stats:
             segments, audit = self.pipeline.segment(prepared.videos, pool, self.session,
                                                      prepared.job.get('instruction', ''), self.progress)
         result = {**self._binding(prepared), 'schema_version': 'bir_segmentation_v1',
@@ -344,6 +352,8 @@ class NativeBackend:
                              'residency': dict(self.session.residency_audit),
                              'model_load_timings': _json_audit(self.session.load_timings),
                              'model_load_counts': dict(self.session.load_counts)}}
+        if stream_stats is not None:
+            result['engine']['robot_stream'] = dict(stream_stats)
         result['stage_digest'] = _json_digest(result)
         return result
 
@@ -383,6 +393,7 @@ class NativeBackend:
             'model_revisions': self.config.MODELS, 'input_sha256': prepared.metadata['input_sha256'],
             'pipeline': {'temporal_windows': segmentation['temporal_audit'], 'caption_inputs': audit},
             'engine': {'source_commit': UPSTREAM_COMMIT, 'mode': 'placement_adapted_native',
+                       **{k: v for k, v in segmentation.get('engine', {}).items() if k == 'robot_stream'},
                        'request_batch_size': 1, 'stage_elapsed_s': {'tempseg': segmentation['elapsed_s'],
                        'captioner': caption_elapsed}, 'model_load_counts': dict(self.session.load_counts),
                        'placement': dict(self.session.placement_audit),

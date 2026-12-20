@@ -45,7 +45,7 @@ def serialized_processor_access(processor):
         for owner, name in ((processor.tokenizer, 'decode'),
                             (processor.tokenizer, 'convert_tokens_to_ids'),
                             (processor, 'batch_decode')):
-            hooks.enter_context(patch.object(owner, name, side_effect=guarded(getattr(owner, name))))
+            hooks.enter_context(patch.object(owner, name, new=guarded(getattr(owner, name))))
         yield lock
 
 

@@ -86,7 +86,9 @@ class PreparedMetadataSpool:
             if set(value["videos"]) != set(paths):
                 raise ValueError("Prepared metadata camera roles changed")
             videos = {}
-            for role, item in value["videos"].items():
+            # Canonical JSON sorts keys. Restore the native camera order.
+            for role in paths:
+                item = value["videos"][role]
                 if item["sha256"] != job.source_sha256[role]:
                     raise ValueError("Prepared metadata source identity mismatch")
                 videos[role] = backend.media.Video(paths[role], item["sha256"], Fraction(item["rate"]),

@@ -1,0 +1,99 @@
+{
+  "schema": "bir.field.stream-check.v1",
+  "boundary": "predictor_before_processor",
+  "flora_revision": "129a2ada74c526ee4692f3d1b111bea6ca19d5b7",
+  "manifest_sha256": "cfb4f871a5034fa9aa2c684a5c10777a619429e31aee7f1ff2d7943831b8e4ae",
+  "reference_sha256": "a1e05be0bcd4a663626f4ab0ffe823808e12d07f286a9b025c7781d60a66b962",
+  "adapter_sha256": "a201c411654928c749cc55eb9ecad55fc0a5a18dd9e839dce86daf18758b2d8b",
+  "model_calls": 0,
+  "episodes": 12,
+  "hits": 43,
+  "fallbacks": 0,
+  "slots": 2752,
+  "results": [
+    {
+      "id": "transfer_cube/act/000003",
+      "hits": 4,
+      "slots": 256,
+      "fallbacks": 0,
+      "mosaic_sha256": "f97b97a3cbf38d52162401daf3cb96007a087a2ea155608d1093afaf6734bda4"
+    },
+    {
+      "id": "transfer_cube/act/000004",
+      "hits": 4,
+      "slots": 256,
+      "fallbacks": 0,
+      "mosaic_sha256": "b2dd7ffe5452dda02609e2127d0c8468763acbacc953aeb4debfb2cedd982ba6"
+    },
+    {
+      "id": "transfer_cube/act/000005",
+      "hits": 4,
+      "slots": 256,
+      "fallbacks": 0,
+      "mosaic_sha256": "5f8bc3be848a67053878220595b59730e1c04f8702189b7ebd6ccd0af74ac20b"
+    },
+    {
+      "id": "fold_tea_towel/act/000003",
+      "hits": 5,
+      "slots": 320,
+      "fallbacks": 0,
+      "mosaic_sha256": "292481001c8acfcd888440410d172f27fef74aa25c23f6fe9a53c44e84f2782b"
+    },
+    {
+      "id": "fold_tea_towel/act/000004",
+      "hits": 5,
+      "slots": 320,
+      "fallbacks": 0,
+      "mosaic_sha256": "adab88a99d3f6e9d2408143025cdf1daf7176326b679512fc9f2fec2676687be"
+    },
+    {
+      "id": "fold_tea_towel/act/000005",
+      "hits": 5,
+      "slots": 320,
+      "fallbacks": 0,
+      "mosaic_sha256": "fb2b7bc7f3d530349f61f00577ec587b131e4f535b6899cd338638179925a0e3"
+    },
+    {
+      "id": "insert_candle/act/000003",
+      "hits": 4,
+      "slots": 256,
+      "fallbacks": 0,
+      "mosaic_sha256": "c8920122e924f72f1f2f70078502a999bef643bbdbd483da6f683d1c1e5b7ed1"
+    },
+    {
+      "id": "insert_candle/act/000004",
+      "hits": 2,
+      "slots": 128,
+      "fallbacks": 0,
+      "mosaic_sha256": "9e8bf91c0d771f5b502278b7155c620bd52c09bf4fca01181f36a199bb246bc9"
+    },
+    {
+      "id": "insert_candle/act/000005",
+      "hits": 4,
+      "slots": 256,
+      "fallbacks": 0,
+      "mosaic_sha256": "45b93a95e45fdcfbf5d564229383615957bf2c53231558a7fc4ffae562481ca9"
+    },
+    {
+      "id": "open_lamp_door/act/000003",
+      "hits": 2,
+      "slots": 128,
+      "fallbacks": 0,
+      "mosaic_sha256": "44378211e3ff35e2abb6276160e70ff12de96a57cef1af013366b52ac1dbc219"
+    },
+    {
+      "id": "open_lamp_door/act/000004",
+      "hits": 2,
+      "slots": 128,
+      "fallbacks": 0,
+      "mosaic_sha256": "d759371a870c00d3b84897e4ef6e515a737b57858122f28bd94fbb4c103e0bdb"
+    },
+    {
+      "id": "open_lamp_door/act/000005",
+      "hits": 2,
+      "slots": 128,
+      "fallbacks": 0,
+      "mosaic_sha256": "ca8a4f79d19e3e3ed6f3480695a9e765a6d60e61562bd2f542d0d2f5ce686d8f"
+    }
+  ]
+}
