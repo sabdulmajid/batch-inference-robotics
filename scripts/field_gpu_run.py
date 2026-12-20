@@ -50,10 +50,10 @@ def execute(args):
     from bir.cli import main as cli
     import torch
 
-    if torch.cuda.device_count() != 3:
-        raise ValueError("Expected three visible GPUs")
+    if torch.cuda.device_count() != args.gpus:
+        raise ValueError("Visible GPU count differs from requested placement")
     devices, stats = [], []
-    for i in range(3):
+    for i in range(args.gpus):
         props = torch.cuda.get_device_properties(i)
         if "3090" not in props.name:
             raise ValueError("Expected the RTX 3090 validation configuration")
@@ -62,7 +62,7 @@ def execute(args):
         stats.append(dict(device=i, model=props.name, total_bytes=props.total_memory,
                           samples=0, sample_errors=0, utilization_sum=0, max_used_mib=0))
         torch.cuda.reset_peak_memory_stats(i)
-    if len(set(devices)) != 3:
+    if len(set(devices)) != args.gpus:
         raise ValueError("Expected distinct visible devices")
     done = Event()
     observer = Thread(target=sample, args=(devices, done, stats), daemon=True)
@@ -71,7 +71,8 @@ def execute(args):
     start = monotonic()
     try:
         code = cli(["annotate", "--manifest", str(args.manifest), "--source", str(args.source),
-                    "--run-dir", str(args.run_dir), "--condition", args.condition])
+                    "--run-dir", str(args.run_dir), "--condition", args.condition,
+                    "--captioner-headroom-gib", str(args.captioner_headroom_gib)])
         return code
     finally:
         wall = monotonic() - start
@@ -92,6 +93,8 @@ def main():
     for key in ("manifest", "source", "run-dir", "output"):
         parser.add_argument("--" + key, type=Path, required=True)
     parser.add_argument("--condition", choices=("optimized", "robot-stream"), required=True)
+    parser.add_argument("--gpus", type=int, choices=(3, 4), default=3)
+    parser.add_argument("--captioner-headroom-gib", type=float, default=4.0)
     parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
     if not os.environ.get("SLURM_JOB_ID"):

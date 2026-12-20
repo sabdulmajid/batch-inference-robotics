@@ -121,3 +121,19 @@ Compare `summary.json` with the verified export. Resume runs on a separate
 copy with CUDA hidden. The checker rejects missing or reordered inputs,
 offloaded parameters, incomplete labels and new attempts on resume.
 Keep raw runs private. They contain source paths and operational details.
+
+## Placement revision after the three-card run
+
+Three RTX 3090s loaded the Captioner but failed during generation on
+the first 11,426-token input. Device 1 needed another 270 MiB with only
+251.94 MiB free. The parent allocation lasted 415 seconds and consumed
+0.345833 GPU-hours. The failed trial stays in the resource totals.
+The CUDA reader had already passed. Reuse that receipt.
+
+Use the same source files and algorithm on **four** same-node RTX 3090s.
+Set the per-device Captioner headroom to 8 GiB instead of 4 GiB. Keep
+the precision, full temporal evidence and generation settings unchanged.
+This is a new placement configuration. Both sides of any comparison will
+use it. Recompute the maximum paired sample with four devices and the
+complete four-card pilot allocation. Use the same ordered prefix and
+25% time allowance above. Reserve one submission for this comparison.

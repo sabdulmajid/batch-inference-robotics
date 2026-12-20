@@ -33,6 +33,7 @@ def run(args):
     if not os.environ.get('SLURM_JOB_ID'):
         raise RuntimeError('Run workflow reproduction in a coordinator-owned allocation')
     condition = getattr(args, 'condition', 'accelerated')
+    headroom = getattr(args, 'captioner_headroom_gib', 4.0)
     state = args.state_dir.expanduser().resolve(strict=True)
     output = args.output_dir.expanduser().resolve()
     if output == state or output.is_relative_to(state) or state.is_relative_to(output):
@@ -46,7 +47,7 @@ def run(args):
     try:
         metadata = json.loads((state / 'run-metadata.json').read_text())
         contract = build_execution_contract(model_lock=code / 'configs/native-models.json',
-                                             condition=condition)
+                                             condition=condition, captioner_headroom_gib=headroom)
         hashes = {p.name: file_sha256(p) for p in sorted((code / 'src/bir').glob('*.py'))}
         if (metadata['contract'] != contract or hashes != contract['engine_source_sha256'] or
                 metadata['contract_sha256'] != hashlib.sha256(canonical_json(contract).encode()).hexdigest()):
@@ -101,7 +102,8 @@ def run(args):
         python = args.python.expanduser().absolute()  # Preserve the venv symlink.
         command = [str(python), '-m', 'bir.cli', 'annotate', '--manifest', str(args.manifest.resolve()),
             '--source', str(args.source_root.resolve()), '--run-dir', str(clone),
-            '--model-lock', str(code / 'configs/native-models.json'), '--condition', condition]
+            '--model-lock', str(code / 'configs/native-models.json'), '--condition', condition,
+            '--captioner-headroom-gib', str(headroom)]
         environment = dict(os.environ, PYTHONPATH=str(code / 'src'), CUDA_VISIBLE_DEVICES='',
                            HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1', PYTHONUNBUFFERED='1')
         receipt.update(command=command, subprocess_started=True)
@@ -141,6 +143,7 @@ def run(args):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--captioner-headroom-gib', type=float, default=4.0)
     parser.add_argument('--condition', choices=('accelerated', 'robot-stream', 'optimized'), default='accelerated')
     for name in ('python', 'code-root', 'source-root', 'manifest', 'state-dir', 'output-dir'):
         parser.add_argument('--' + name, type=Path, required=True)

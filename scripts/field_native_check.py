@@ -109,8 +109,9 @@ def placement(engine):
                 "Missing native CUDA residency")
         weights[kind] = devices
     require(sum(weights["captioner"].values()) == placement_info["native_weight_bytes_estimate"]
-            and set(weights["captioner"]) == {"cuda:0", "cuda:1", "cuda:2"}
-            and set(weights["tempseg"]) == {"cuda:0"}, "Unexpected three-GPU placement")
+            and len(weights["captioner"]) in (3, 4)
+            and set(weights["captioner"]) == {f"cuda:{i}" for i in range(len(weights["captioner"]))}
+            and set(weights["tempseg"]) == {"cuda:0"}, "Unexpected GPU placement")
     return weights
 
 
@@ -213,15 +214,16 @@ def verify(directory, export, condition, gpu_report=None):
     if gpu_report:
         gpu = json.loads(gpu_report.read_text())
         wall = seconds(gpu["subprocess_seconds"])
+        expected_devices = len(episodes[0]["parameter_bytes_by_device"]["captioner"])
         require(gpu["schema"] == "bir.field.gpu.v1" and gpu["condition"] == condition
                 and gpu.get("summary_sha256") == file_sha256(directory / "summary.json")
                 and gpu["subprocess_exit"] == gpu["cli_exit"] == 0
                 and wall >= seconds(gpu["cli_seconds"]) >= result["cli_workflow_s"]
-                and [d["device"] for d in gpu["gpu_memory"]] == [0, 1, 2]
+                and [d["device"] for d in gpu["gpu_memory"]] == list(range(expected_devices))
                 and all("3090" in d["model"] and 0 < d["peak_allocated_bytes"] <= d["peak_reserved_bytes"]
-                        for d in gpu["gpu_memory"]) and gpu["allocated_gpu_seconds"] == 3 * wall,
-                "GPU receipt does not describe a completed three-card run")
-        result.update(subprocess_seconds=wall, gpu_capacity_seconds=3 * wall,
+                        for d in gpu["gpu_memory"]) and gpu["allocated_gpu_seconds"] == expected_devices * wall,
+                "GPU receipt does not describe a completed multi-GPU run")
+        result.update(subprocess_seconds=wall, gpu_capacity_seconds=expected_devices * wall,
                       gpu_report_sha256=file_sha256(gpu_report))
     return result
 

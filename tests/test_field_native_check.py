@@ -157,3 +157,13 @@ def test_timing_requires_matched_complete_receipts(run, tmp_path):
     assert check.compare(a, b)["baseline_over_candidate_time"] == .8
     b["episodes"][0]["placement_sha256"] = "c" * 64
     assert "baseline_over_candidate_time" not in check.compare(a, b)
+
+
+def test_four_card_placement_requires_a_contiguous_visible_map():
+    record = engine()
+    record["residency"]["captioner"]["parameter_bytes_by_device"] = {f"cuda:{i}": 9 for i in range(4)}
+    assert len(check.placement(record)["captioner"]) == 4
+    weights = record["residency"]["captioner"]["parameter_bytes_by_device"]
+    weights["cuda:4"] = weights.pop("cuda:3")
+    with pytest.raises(ValueError, match="placement"):
+        check.placement(record)
