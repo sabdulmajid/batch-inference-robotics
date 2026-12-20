@@ -22,7 +22,7 @@ def extract_resources(output):
                   'examples/precomputed-homer41.json','examples/rl/lift-iql-smoke/*','examples/rl/*.json','examples/rl/*.hdf5','examples/rl/*.md',
                   'manifests/field-*.json','scripts/field_*.py','scripts/rl_cpu_smoke.py','scripts/prepare_rollout_example.py',
                   'web/*.html','web/*.js','web/*.css','web/*.md','web/examples/*',
-                  'docs/*.md','docs/images/*','reports/*.json','LICENSE*','README.md']
+                  'docs/*.md','docs/images/*','reports/*.json','LICENSE*','THIRD_PARTY_NOTICES.md','README.md']
         files={p for pattern in patterns for p in root.glob(pattern) if p.is_file()}
         if not files:raise ValueError('Package resources are unavailable')
         target.mkdir(parents=True)

@@ -62,7 +62,7 @@ establish live detection accuracy or review time saved.
 
 ## Check the video clock
 
-Open [the takeover timeline](https://flora-rollout-review.exact-leaf-7339.chatgpt.site/#yam).
+Open [the takeover timeline](https://flora-rollout-review.aymanftw.chatgpt.site/#yam).
 Select episode 36. Expand **Check this episode against the source video**.
 Download the original egocentric recording from its source and select it locally.
 The browser checks its [size and SHA-256](../manifests/field-camera.json).

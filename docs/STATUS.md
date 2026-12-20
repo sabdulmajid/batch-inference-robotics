@@ -2,20 +2,39 @@
 
 ## Physical robot evaluation
 
-The active [protocol](FIELD_PROTOCOL.md) covers existing recordings, local
-LeRobot inspection and measured CPU processing. The earlier rollout and native
-inference results below are historical. GPU execution remains paused.
+Version 0.4.0 covers [100 recorded physical attempts](FIELD_PROTOCOL.md).
+The [public inspector](https://flora-rollout-review.aymanftw.chatgpt.site)
+opens the reports and local files. Earlier examples remain as tests and
+archived evidence. The [release overview](../README.md) lists measured limits.
 
-## Delivered rollout integration phase
+- [Motion review](FIELD_DATASETS.md) found 23 of 56 YAM takeovers in 193
+  windows. Selecting the seven smallest gaps found zero successful folds.
+- [Paired outcomes](FIELD_ARENA.md) show eight decisive preferences among
+  ten pairs with two failures.
+- [Streaming CPU preparation](FIELD_MEDIA.md) measured 1.63× on 12 recordings.
+  The annotation CLI keeps its existing native processing path.
+- [LeRobot inspection and curation](FIELD_DATA.md) checked 189,312 rows.
+  The CPU reader preserved 8,184 selected rows. No policy training ran.
+
+The full local CPU environment passed 294 Python tests. All 35 browser
+component tests passed. An isolated wheel reproduced the field measurements
+for folding and tool-rack review byte for byte, and matched the static build.
+See [deployment verification](DEPLOYMENT.md) for the anonymous browser test.
+
+This phase used local CPU and existing public datasets only. No job, paid
+service or GPU activity was added. The shared allocation totals below stand.
+GPU work remains paused. Older phases follow in reverse chronological order.
+
+## Rollout integration phase (historical)
 
 The [rollout release](ROLLOUT_RESULTS.md) adds versioned real trajectories,
 explicit clocks and reward selection, robomimic IQL export, a separate Rewarder
-worker, and an anonymous [public review demo](https://flora-rollout-review.exact-leaf-7339.chatgpt.site).
+worker, and local video review.
 The [quickstart](ROLLOUT_QUICKSTART.md) covers the installable workflow.
 
 Real Lift data passed exact checks on 117 transitions. CPU IQL completed 20
 optimizer updates, checkpoint reload, and one further update. Two fresh policy
-episodes produced 0/2 successes: integration smoke evidence only. The public
+episodes produced 0/2 successes: integration smoke evidence only. The archived
 robot replay contains 59 clock-matched frames rendered with OSMesa/llvmpipe.
 Native robot captions and Rewarder results remain unavailable. The historical
 human example supplies 15 precomputed native captions and editable review history.
@@ -111,7 +130,7 @@ Recorded storage is about 130.85 GiB under the 250 GiB cap. See
 [phase-two resource closure](../reports/phase2-resources.json). The submission
 limit is exhausted; no more GPU experiments are permitted within this envelope.
 
-## Delivered baseline
+## Delivered baseline (historical)
 
 The native batch-one research release is implemented and independently verified.
 It follows planning commit `459f49d`. See the [final report](FINAL_REPORT.md) for
@@ -220,7 +239,7 @@ project policy choice, not a cluster quota change.
   for exact totals, measurement times, and CPU accounting boundaries.
 - A durable coordinator marker and private operational ledger are established.
 
-## Next actions
+## Historical phase-two follow-up
 
 Use the quickstart to inspect the precomputed example or annotate supported
 videos in a prepared environment. Review generated labels before research use.

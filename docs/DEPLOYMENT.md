@@ -1,35 +1,27 @@
-# Static public demo deployment
+# Static robot results
 
-The working research demo is:
-https://flora-rollout-review.exact-leaf-7339.chatgpt.site
+[Rollout Inspector](https://flora-rollout-review.aymanftw.chatgpt.site)
+is the anonymous public site. The hosting service assigned this address
+when it deployed version 3. Earlier receipts retain their original address.
 
-It is a public static Sites deployment of this repository's `web/` files.
-A clean Chrome Incognito window loaded the example, verified and played its
-video, saved a separate correction, and downloaded its bundle without a
-ChatGPT login. CLI validation accepted the downloaded history. The published robot example
-also played with synchronized recorded actions and produced a real downloaded
-bundle for CLI export and robomimic loader verification. The host applies
-Cloudflare bot filtering; a Python URL request received HTTP403 while the
-ordinary anonymous browser workflow passed. No bypass token is used by the app.
+Run the [local build](../web/README.md) to stage the same files. The
+[builder](../scripts/field_site.py) copies the interface, three reports,
+and two media manifests. The site contains no recordings, test fixtures,
+cluster access, model service or upload endpoint. The browser reads user
+files locally. Source media links open Hugging Face only on request.
 
-The page has no inference server, upload endpoint, external analytics, database,
-or cluster connection. Public media files are explicitly licensed examples.
-Own bundles are parsed in the browser. Selected own media are hashed and played
-as Blob URLs. Corrections stay in browser storage until the user downloads a
-bundle. Private/incognito storage is temporary; download before closing it.
+A clean Chrome session on the public URL loaded all four result panels,
+played the hash-verified original YAM video at the selected interval,
+downloaded and reopened a selection, and opened an existing review bundle.
+No requests occurred during local playback or dataset decisions. The host
+injected an inline script that the site security policy blocked. The checks
+passed with the restriction intact.
 
-## Source and updates
+The source of record is GitHub. The public Sites mirror uses only the staged
+directory as its static output. Preserve public access on updates. Keep
+credentials and operational records outside the repository. Run the web
+tests, compare the built files and verify the anonymous workflow.
 
-GitHub remains the source of record. `web/` is a buildless static app. Its tests
-run in GitHub CI. The package also includes the same static resources. A Sites
-mirror copies only `web/` to its static `dist/` folder, then uses the installed
-Sites source helper to commit/package and deploy it. Site credentials and local
-operational state are not part of this repository. Future updates must rerun
-the frontend tests, preserve public access, and verify the new static files.
-
-The repository also contains `.github/workflows/pages.yml`. Its first deployment
-succeeded, but GitHub's project URL inherits the account's existing user-site
-custom domain. It redirects to `iamayman.co`, which did not resolve during this
-release. No account-level domain setting or unrelated repository was changed.
-The alternate public host avoids that external dependency. No new domain,
-paid API, or paid compute was purchased.
+[GitHub Pages](../.github/workflows/pages.yml) also stages this build. The
+account's inherited domain previously failed to resolve. Use the verified
+public address above. No account-wide DNS changes are required.

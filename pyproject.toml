@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "batch-inference-robotics"
 version = "0.4.0"
-description = "Inspectable robot rollout annotations, trajectory bundles and offline RL export"
+description = "LeRobot dataset inspection, physical rollout evaluation and FLORA video annotations"
 requires-python = ">=3.11"
 dependencies = ["PyYAML==6.0.3"]
 

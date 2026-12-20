@@ -8,7 +8,7 @@ PATTERNS = ['configs/*.json','configs/*.yaml','configs/*.txt','configs/rl/*',
             'examples/precomputed-homer41.json','examples/rl/lift-iql-smoke/*','examples/rl/*.json','examples/rl/*.hdf5','examples/rl/*.md',
             'manifests/field-*.json','scripts/field_*.py','scripts/rl_cpu_smoke.py','scripts/prepare_rollout_example.py',
             'web/*.html','web/*.js','web/*.css','web/*.md','web/examples/*',
-                  'docs/*.md','docs/images/*','reports/*.json','LICENSE*','README.md']
+                  'docs/*.md','docs/images/*','reports/*.json','LICENSE*','THIRD_PARTY_NOTICES.md','README.md']
 
 class BuildResources(build_py):
     def run(self):

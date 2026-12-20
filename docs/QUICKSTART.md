@@ -1,8 +1,8 @@
 # Annotate, review, and export video labels
 
-For the public browser demo, trajectory bundles, and CPU RL integration, start
-with the [rollout quickstart](ROLLOUT_QUICKSTART.md). GPU work in this project is
-paused; the native commands below document the existing validated setup.
+For physical recordings, start with [LeRobot inspection](FIELD_DATA.md).
+For video bundles and CPU RL, see the [rollout guide](ROLLOUT_QUICKSTART.md).
+GPU work remains paused. These commands document earlier native execution.
 
 Use this tool to turn short manipulation videos into timestamped FLORA captions.
 Check the video and correct labels before using them in research. A completed

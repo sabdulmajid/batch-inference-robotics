@@ -5,22 +5,16 @@ offline-RL trainer. Video annotations, recorded actions, environment rewards,
 FLORA outcomes, and review corrections remain separate. Native Rewarder execution
 is pending; no GPU work is authorized in this phase.
 
-## 1. Open the public examples
+## 1. Open an existing bundle
 
-Open [the static demo](https://flora-rollout-review.exact-leaf-7339.chatgpt.site).
-Verified in a clean Incognito window without a ChatGPT login.
-No account, model download, or inference endpoint is used.
+Open [video review](https://flora-rollout-review.aymanftw.chatgpt.site/review.html).
+Import a bundle and select the matching video. Choose a caption interval and
+play it. Enter a reviewer ID to save a correction. **Download bundle** retains
+the original prediction and all correction events. Reopen the file to verify
+the history. Keep source media and attribution with the JSON.
 
-The human-video example contains 15 genuine precomputed FLORA captions and no
-robot actions. The robot example contains 59 recorded Panda Lift transitions and
-a replay rendered from saved simulator states. It has no native FLORA captions
-or outcomes. Source task text and environment reward are not FLORA predictions.
-
-In the human example, select an interval, play it, and inspect the generated text. Enter a reviewer
-identifier and save a correction. **Download bundle** retains the original
-prediction payload and all correction events. Import that file again to verify
-the history. Keep it with its matching source media; the JSON bundle does not
-embed video bytes. Each example retains its dataset attribution and restrictions.
+The bundled files from version 0.3.0 remain available for compatibility checks.
+The current public site opens physical robot results by default.
 
 ## 2. Install and inspect an existing run
 
@@ -31,7 +25,7 @@ FLORA, PyTorch, or a simulator.
 ```sh
 python3.11 -m venv .venv
 . .venv/bin/activate
-pip install 'batch-inference-robotics[data] @ git+https://github.com/sabdulmajid/batch-inference-robotics.git@v0.3.0'
+pip install 'batch-inference-robotics[data] @ git+https://github.com/sabdulmajid/batch-inference-robotics.git@v0.4.0'
 bir resources --output-dir bir-resources
 bir bundle-check --bundle bir-resources/web/examples/robot.bir.json
 ```
@@ -41,13 +35,14 @@ helper scripts, and the static review app. A wheel installation works outside an
 editable source checkout. To run the same static app locally:
 
 ```sh
-python -m http.server 8080 --bind 127.0.0.1 --directory bir-resources/web
+python bir-resources/scripts/field_site.py .local/public
+python -m http.server 8080 --bind 127.0.0.1 --directory .local/public
 ```
 
-Open `http://127.0.0.1:8080`. Use **Import bundle** and explicitly select matching
+Open `http://127.0.0.1:8080/review.html`. Use **Import bundle** and explicitly select matching
 local media. Bundle and source checksums must pass. Selected media, filenames,
 labels, and corrections stay in your browser. There is no upload or analytics
-request. Public example assets are the only fetched data. Local draft recovery
+request. Local draft recovery
 uses browser storage and reports storage failures; download a bundle to keep a
 portable copy. Clearing browser storage does not change a downloaded bundle.
 

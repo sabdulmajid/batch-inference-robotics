@@ -1,6 +1,20 @@
+# Reproduce the field results and engine checks
+
+Start with [the fixed workload](FIELD_PROTOCOL.md). To repeat the physical
+robot analysis, run the [YAM and folding](FIELD_DATASETS.md), [paired ratings](FIELD_ARENA.md),
+[three-camera timing](FIELD_MEDIA.md) and [LeRobot loader](FIELD_DATA.md)
+commands. Each guide gives the inputs and measurement boundary.
+For CPU tests from an installed checkout, use `python -m pip install -e '.[test]'`,
+`python -m pytest -q` and `node --test web/tests/*.test.mjs`. Some tests require
+the pinned upstream checkout or other optional dependencies. Run resume
+tests inside a single environment. Packages added only to the parent's
+`PYTHONPATH` disappear when the worker selects its own source path.
+The execution identity check then rejects the cached run.
+
+## Earlier native and rollout releases
+
 > Version 0.3.0 adds a CPU rollout integration. See [the rollout quickstart](ROLLOUT_QUICKSTART.md) and [trainer evidence](TRAINER_INTEGRATION.md). GPU work remains paused. Historical native runs below retain their original runtime pins; resume them with their recorded release. Attachments and review exports do not rewrite those results.
 
-# Reproduce and inspect the engine
 
 These commands separate CPU verification from GPU evidence. A successful CPU
 test does not prove that either model fits the chosen GPUs.
@@ -8,7 +22,7 @@ test does not prove that either model fits the chosen GPUs.
 ## 1. Source and environment
 
 Clone this project. Create a Python environment and install `.[test]` as shown
-in the README. Clone the pinned FLORA source into `third_party/Flora`; keep its
+above. Clone the pinned FLORA source into `third_party/Flora`; keep its
 tracked files unchanged. Source and model pins are in `configs/native-models.json`.
 
 For native execution, use Linux x86_64 and Python 3.12.12. In a scheduled CPU
