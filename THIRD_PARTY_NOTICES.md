@@ -15,7 +15,8 @@ The source checkout and model manifests must pass their integrity checks.
 
 The following source cards identify their terms at the revisions used.
 This repository provides measurements, identifiers and reproduction code.
-It links to original media and omits recordings from the public site.
+The public viewer includes the original camera files for annotated ArmnetBench
+recordings. The source repository links to these recordings.
 Consult each source before obtaining or sharing any files.
 
 - ArmnetBench v1.0, Apache-2.0 on the
@@ -28,7 +29,19 @@ Consult each source before obtaining or sharing any files.
 - [RoboArena](https://huggingface.co/datasets/RoboArena/DataDump_07-17-2026/blob/7931db81f3f6a48a3245427f7213a4c461f92ccc/README.md),
   marked MIT. We summarize operator ratings and omit evaluator details.
 - [LeRobot 0.7.1](https://github.com/huggingface/lerobot/tree/v0.7.1)
-  supplies the optional CPU dataset reader. Install it separately.
+  supplies the optional dataset reader. Install it separately.
+
+### ArmnetBench recordings
+
+The hosted viewer serves three unmodified camera files per annotated ACT
+attempt from [ArmnetBench v0.1](https://huggingface.co/datasets/armnet/armnetbench_v01_robometer/tree/v1.0),
+collected on the [Armnet arm farm](https://armnet.dev). Their names, hashes
+and sizes appear in the [recording manifest](manifests/field-media.json).
+The [dataset license](LICENSE-ArmnetBench) applies to these files. The
+[recorded tasks and outcomes](reports/field-outcomes.json) are an extract
+from the bimanual split. The README image shows the original overhead view
+inside the inspector. The separately generated descriptions come from NVIDIA FLORA and can contain
+mistakes. Use the tool for research and evaluation.
 
 ### YAM video excerpt
 

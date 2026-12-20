@@ -1,0 +1,28 @@
+{
+  "schema": "bir.field.outcomes.v1",
+  "dataset": "armnet/armnetbench_v01_robometer",
+  "revision": "v1.0",
+  "source_path": "bimanual_so101/train-00000-of-00001.parquet",
+  "source_sha256": "e147be28c0b6a06ffe54ff3f4bbe37135f749c545cbb26516d4702da3c0fd6b0",
+  "manifest_sha256": "cfb4f871a5034fa9aa2c684a5c10777a619429e31aee7f1ff2d7943831b8e4ae",
+  "episodes": [
+    {
+      "id": "transfer_cube/act/000003",
+      "trajectory_id": "armnetbench/transfer_cube/act/eval_debug_task_cell_8_12h34m_26-jun-2026/ep000003",
+      "task": "Transfer the cube between your arms and drop it into the white basket",
+      "quality_label": "failure"
+    },
+    {
+      "id": "open_lamp_door/act/000003",
+      "trajectory_id": "armnetbench/open_lamp_door/act/eval_debug_task_cell_8_09h16m_30-jun-2026/ep000003",
+      "task": "Hold the pink lamp still with your left arm and open the door with your right gripper",
+      "quality_label": "failure"
+    },
+    {
+      "id": "insert_candle/act/000004",
+      "trajectory_id": "armnetbench/insert_candle/act/eval_debug_task_cell_8_12h07m_26-jun-2026/ep000004",
+      "task": "Insert the candle inside the lantern and close the door",
+      "quality_label": "failure"
+    }
+  ]
+}
