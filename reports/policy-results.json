@@ -1,0 +1,1151 @@
+{
+  "schema": "bir.policy-results.v1",
+  "settings": {
+    "schema": "bir.policy-study.v1",
+    "collection": "robomimic/robomimic_datasets",
+    "revision": "74fa018461f479cd9fd15b924a16103012096203",
+    "tasks": {
+      "lift": {
+        "sha256": "d8bc0de2ca48d0b834ab36561182182d101f4e84bfcec365291ec7acf12124dd",
+        "reset_base": 71000
+      },
+      "can": {
+        "sha256": "c4a34c837913446d295c6ca38f2b31888d69812198478af470ecb84a99e9f7d7",
+        "reset_base": 72000
+      }
+    },
+    "arms": [
+      "all",
+      "random",
+      "short"
+    ],
+    "selection": "shortest-half-per-xy-third",
+    "train_seeds": [
+      11,
+      22,
+      33,
+      44
+    ],
+    "trials_per_seed": 4,
+    "horizon": 500,
+    "updates": 10000,
+    "batch_size": 100,
+    "sampler_offset": 200000,
+    "minimum_winning_seeds": 3
+  },
+  "tasks": {
+    "lift": {
+      "run": {
+        "task": "lift",
+        "plan": "6608823caf7d6485b9f0c5fa0e6f5d1cb394bc57d9dca5e3d107a9f9b6390a47",
+        "source": "d8bc0de2ca48d0b834ab36561182182d101f4e84bfcec365291ec7acf12124dd",
+        "scripts": {
+          "policy_study.py": "b8abf152a3e069406c110f5957602d15e9378d47a1050b9083e13c19434ce068",
+          "policy_env.py": "15a41592cda1c511be4693044a817a7f2e80f647689cab3ee36c5e9da64c4a5e",
+          "policy_bc.py": "37cdf8b97e3b24c26aa027bcec9d37948ddc14501a7c33edca976f16582b090e",
+          "policy_select.py": "d95f0efca9a675c58b2772aa3ccd70f2560e0e3b65cd8e1388241160f8b8e8aa"
+        },
+        "versions": {
+          "torch": "2.5.1",
+          "robomimic": "0.5.0",
+          "robosuite": "1.5.1",
+          "mujoco": "3.2.7",
+          "numpy": "1.26.4",
+          "h5py": "3.12.1",
+          "python": "3.11.12",
+          "machine": "arm64",
+          "os": "Darwin"
+        }
+      },
+      "config": {
+        "algorithm": "robomimic.BC",
+        "robomimic": "0.5.0",
+        "device": "cpu",
+        "obs_keys": [
+          "robot0_eef_pos",
+          "robot0_eef_quat",
+          "robot0_gripper_qpos",
+          "object"
+        ],
+        "obs_shapes": {
+          "robot0_eef_pos": [
+            3
+          ],
+          "robot0_eef_quat": [
+            4
+          ],
+          "robot0_gripper_qpos": [
+            2
+          ],
+          "object": [
+            10
+          ]
+        },
+        "action_dim": 7,
+        "hidden": [
+          256,
+          256
+        ],
+        "activation": "ReLU",
+        "output": "tanh",
+        "normalization": null,
+        "frame_stack": 1,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "loss": "MSE"
+      },
+      "groups": [
+        {
+          "seed": 11,
+          "initial_action": "98c1256dcf4dcae0942af7b27f08a81b91aab17d747c1f6db206e755555dc448",
+          "training": {
+            "all": {
+              "members": "5d078bffc608e9d7d4efd933fa4ed7d5ed27d803c1794c46281a43d79fe202ef",
+              "demos": 270,
+              "transitions": 28172,
+              "checkpoint": "2d502279acfdec948ed8878917e4d3b02b86e72b058f24f0611312d00a469959",
+              "train_seconds": 16.976,
+              "evaluation_seconds": 6.1,
+              "last_batch_loss": 0.021740179508924484,
+              "operator_groups": {
+                "better": 90,
+                "okay": 90,
+                "worse": 90
+              }
+            },
+            "random": {
+              "members": "8ddefebadc6b196336c347296d0a85032d843fab6c55b68cb4cc3e04919c6c5f",
+              "demos": 135,
+              "transitions": 14087,
+              "checkpoint": "796e9428ceb26c81270142e023142ee456bfc5b9989336e7d76265e27280cb99",
+              "train_seconds": 18.247,
+              "evaluation_seconds": 9.415,
+              "last_batch_loss": 0.03551112487912178,
+              "operator_groups": {
+                "better": 40,
+                "okay": 47,
+                "worse": 48
+              }
+            },
+            "short": {
+              "members": "24575020f6d18d6592fb089d7bd4c477151a793b29c8f1cef39ad0fdc05be89a",
+              "demos": 135,
+              "transitions": 9761,
+              "checkpoint": "1212caa5c224aeb814644169bac1fe011dd5b5072c7447abdbaae7ef2fc3d0c2",
+              "train_seconds": 15.187,
+              "evaluation_seconds": 2.53,
+              "last_batch_loss": 0.023804157972335815,
+              "operator_groups": {
+                "better": 73,
+                "okay": 54,
+                "worse": 8
+              }
+            }
+          },
+          "trials": [
+            {
+              "reset": 71000,
+              "initial": "c35a854fd5b5cba8de534647ac4a0ff3aec954300d3fa0fb177cc7c9380e9c78",
+              "all": {
+                "steps": 95,
+                "success": true
+              },
+              "random": {
+                "steps": 97,
+                "success": true
+              },
+              "short": {
+                "steps": 83,
+                "success": true
+              }
+            },
+            {
+              "reset": 71001,
+              "initial": "b9e413746d836407bf1c5ed8987c0be0682e1d7b74af180ca94a593f0cd8cb5a",
+              "all": {
+                "steps": 105,
+                "success": true
+              },
+              "random": {
+                "steps": 98,
+                "success": true
+              },
+              "short": {
+                "steps": 70,
+                "success": true
+              }
+            },
+            {
+              "reset": 71002,
+              "initial": "d4ba405081f2b55b8e80450e636ecef5a7f8be0cb2d331c3effb7a432a1c81f4",
+              "all": {
+                "steps": 75,
+                "success": true
+              },
+              "random": {
+                "steps": 66,
+                "success": true
+              },
+              "short": {
+                "steps": 47,
+                "success": true
+              }
+            },
+            {
+              "reset": 71003,
+              "initial": "faaeb64f600eb4166b8e0223401606c3bcf2fd18fe7e02f3ad4e5f22c7fce5e5",
+              "all": {
+                "steps": 83,
+                "success": true
+              },
+              "random": {
+                "steps": 500,
+                "success": false
+              },
+              "short": {
+                "steps": 66,
+                "success": true
+              }
+            }
+          ]
+        },
+        {
+          "seed": 22,
+          "initial_action": "f5aff797693e28600a95a3c0ddc68cccc3612716158b8a04be8dfe3fe60d461d",
+          "training": {
+            "all": {
+              "members": "5d078bffc608e9d7d4efd933fa4ed7d5ed27d803c1794c46281a43d79fe202ef",
+              "demos": 270,
+              "transitions": 28172,
+              "checkpoint": "29b0c369d0bdcb2f0abd9cddb8910f7136b2357eef6550eba97fe30350858572",
+              "train_seconds": 10.524,
+              "evaluation_seconds": 4.53,
+              "last_batch_loss": 0.025663917884230614,
+              "operator_groups": {
+                "better": 90,
+                "okay": 90,
+                "worse": 90
+              }
+            },
+            "random": {
+              "members": "e612748cf56decb9630e0a83883a4209eab530347eced7d4c52d6a5325b6d8ed",
+              "demos": 135,
+              "transitions": 14526,
+              "checkpoint": "b45e8a46bfc6e034eada622ed6975c7759fc0a8b353faa591352b0255386e526",
+              "train_seconds": 16.9,
+              "evaluation_seconds": 32.329,
+              "last_batch_loss": 0.016256092116236687,
+              "operator_groups": {
+                "better": 37,
+                "okay": 52,
+                "worse": 46
+              }
+            },
+            "short": {
+              "members": "24575020f6d18d6592fb089d7bd4c477151a793b29c8f1cef39ad0fdc05be89a",
+              "demos": 135,
+              "transitions": 9761,
+              "checkpoint": "3a18008b297e0364a7da0b153a7273a9c64adc80b81ba0a496e89b32c047df09",
+              "train_seconds": 44.571,
+              "evaluation_seconds": 23.692,
+              "last_batch_loss": 0.01860804483294487,
+              "operator_groups": {
+                "better": 73,
+                "okay": 54,
+                "worse": 8
+              }
+            }
+          },
+          "trials": [
+            {
+              "reset": 71004,
+              "initial": "6dff2525daa7835939501e338671a4b1417150cc055f61f2e09defe624b6ec19",
+              "all": {
+                "steps": 152,
+                "success": true
+              },
+              "random": {
+                "steps": 500,
+                "success": false
+              },
+              "short": {
+                "steps": 500,
+                "success": false
+              }
+            },
+            {
+              "reset": 71005,
+              "initial": "cb2083729bca3ddcd24aed1f5d09200ab3a610311a591535f97c7ad958ddf51b",
+              "all": {
+                "steps": 86,
+                "success": true
+              },
+              "random": {
+                "steps": 180,
+                "success": true
+              },
+              "short": {
+                "steps": 53,
+                "success": true
+              }
+            },
+            {
+              "reset": 71006,
+              "initial": "cb5c2f504464c4990288dcc66e481f182b25a16d05c5e3a7b7613975e270f0a8",
+              "all": {
+                "steps": 140,
+                "success": true
+              },
+              "random": {
+                "steps": 500,
+                "success": false
+              },
+              "short": {
+                "steps": 117,
+                "success": true
+              }
+            },
+            {
+              "reset": 71007,
+              "initial": "79e602cd43812205c5eca661d9b3d2a6733831ee52e4a797c3ad4f27c520f97b",
+              "all": {
+                "steps": 97,
+                "success": true
+              },
+              "random": {
+                "steps": 64,
+                "success": true
+              },
+              "short": {
+                "steps": 62,
+                "success": true
+              }
+            }
+          ]
+        },
+        {
+          "seed": 33,
+          "initial_action": "17a75836708a3b58200582897afc0c65ba168dad8708f9e93880080ed3c00852",
+          "training": {
+            "all": {
+              "members": "5d078bffc608e9d7d4efd933fa4ed7d5ed27d803c1794c46281a43d79fe202ef",
+              "demos": 270,
+              "transitions": 28172,
+              "checkpoint": "f0fb16b764cab7d515a588b5ff3ac4df2dc98cad19fd06a0df5630ff7465f1b3",
+              "train_seconds": 39.462,
+              "evaluation_seconds": 18.578,
+              "last_batch_loss": 0.015166702680289745,
+              "operator_groups": {
+                "better": 90,
+                "okay": 90,
+                "worse": 90
+              }
+            },
+            "random": {
+              "members": "0a8e274b91b06a339543b37349f3ab3623d01601f6496b8ef7774f84e5ff63c6",
+              "demos": 135,
+              "transitions": 14287,
+              "checkpoint": "99360627f2436473f02671fcae646e0d9c3bb53cd71c998d1b044605cdcff292",
+              "train_seconds": 31.436,
+              "evaluation_seconds": 9.826,
+              "last_batch_loss": 0.03513427451252937,
+              "operator_groups": {
+                "better": 40,
+                "okay": 45,
+                "worse": 50
+              }
+            },
+            "short": {
+              "members": "24575020f6d18d6592fb089d7bd4c477151a793b29c8f1cef39ad0fdc05be89a",
+              "demos": 135,
+              "transitions": 9761,
+              "checkpoint": "0a2d5fdacc4a4606c6ef6411c50a8d9aa62bc5bc082ee2bcc09ae3a329856bd4",
+              "train_seconds": 21.794,
+              "evaluation_seconds": 13.844,
+              "last_batch_loss": 0.015774721279740334,
+              "operator_groups": {
+                "better": 73,
+                "okay": 54,
+                "worse": 8
+              }
+            }
+          },
+          "trials": [
+            {
+              "reset": 71008,
+              "initial": "f5be4b030b0dce76ef564bbcd769732b463d8bda64bd5c4ef0837b4c645a1531",
+              "all": {
+                "steps": 500,
+                "success": false
+              },
+              "random": {
+                "steps": 83,
+                "success": true
+              },
+              "short": {
+                "steps": 69,
+                "success": true
+              }
+            },
+            {
+              "reset": 71009,
+              "initial": "4a8e02c3524996c48ffc298b430b024b3c96b44e82b9b211d0c8304f8557540c",
+              "all": {
+                "steps": 500,
+                "success": false
+              },
+              "random": {
+                "steps": 96,
+                "success": true
+              },
+              "short": {
+                "steps": 47,
+                "success": true
+              }
+            },
+            {
+              "reset": 71010,
+              "initial": "c2227511a9c1f2627b9f064f5e21a64a860e49647502eae4688d2993f75fa0d8",
+              "all": {
+                "steps": 83,
+                "success": true
+              },
+              "random": {
+                "steps": 500,
+                "success": false
+              },
+              "short": {
+                "steps": 500,
+                "success": false
+              }
+            },
+            {
+              "reset": 71011,
+              "initial": "44a7292c963eb66802991d463d867cf48491767052f97bf9ff760941b456557c",
+              "all": {
+                "steps": 500,
+                "success": false
+              },
+              "random": {
+                "steps": 500,
+                "success": false
+              },
+              "short": {
+                "steps": 500,
+                "success": false
+              }
+            }
+          ]
+        },
+        {
+          "seed": 44,
+          "initial_action": "c7512ada7f6ec1c3fc38bb066cb5abcfc7bd87adcdf10cbe269d63fee638e2d0",
+          "training": {
+            "all": {
+              "members": "5d078bffc608e9d7d4efd933fa4ed7d5ed27d803c1794c46281a43d79fe202ef",
+              "demos": 270,
+              "transitions": 28172,
+              "checkpoint": "9af95a3827799cb1315771728d894cd7d063d816a05979de47bb911de9f80967",
+              "train_seconds": 12.565,
+              "evaluation_seconds": 16.566,
+              "last_batch_loss": 0.04098041355609894,
+              "operator_groups": {
+                "better": 90,
+                "okay": 90,
+                "worse": 90
+              }
+            },
+            "random": {
+              "members": "5ecdf86a398b94c27a1dbc1595b59af9733c03bb877db9748cde5e39ae697cd3",
+              "demos": 135,
+              "transitions": 14377,
+              "checkpoint": "e737d9f353cdd11119a80664de926007cd2b648125078e26719da53e61cb95f1",
+              "train_seconds": 10.289,
+              "evaluation_seconds": 8.709,
+              "last_batch_loss": 0.03197326138615608,
+              "operator_groups": {
+                "better": 44,
+                "okay": 45,
+                "worse": 46
+              }
+            },
+            "short": {
+              "members": "24575020f6d18d6592fb089d7bd4c477151a793b29c8f1cef39ad0fdc05be89a",
+              "demos": 135,
+              "transitions": 9761,
+              "checkpoint": "33f4cc3b6b091078b14816bc4ab3cfd2dda75535dd30a8a7e51c7d4be45cebc1",
+              "train_seconds": 10.513,
+              "evaluation_seconds": 2.086,
+              "last_batch_loss": 0.009548695757985115,
+              "operator_groups": {
+                "better": 73,
+                "okay": 54,
+                "worse": 8
+              }
+            }
+          },
+          "trials": [
+            {
+              "reset": 71012,
+              "initial": "5d9fa944907f4c50ed89cace237136d64b35bebedc68566f2938e99e48628d2a",
+              "all": {
+                "steps": 500,
+                "success": false
+              },
+              "random": {
+                "steps": 107,
+                "success": true
+              },
+              "short": {
+                "steps": 51,
+                "success": true
+              }
+            },
+            {
+              "reset": 71013,
+              "initial": "49c99c5b285e2a1c5fb48494f89b40f8d95b9357ad1177aec8b952cb5e097785",
+              "all": {
+                "steps": 500,
+                "success": false
+              },
+              "random": {
+                "steps": 228,
+                "success": true
+              },
+              "short": {
+                "steps": 77,
+                "success": true
+              }
+            },
+            {
+              "reset": 71014,
+              "initial": "f89a4ba1f6e53353ef085614b6f2b8ee8a20ed8b4f0ac70373bf53b50f32614f",
+              "all": {
+                "steps": 500,
+                "success": false
+              },
+              "random": {
+                "steps": 500,
+                "success": false
+              },
+              "short": {
+                "steps": 73,
+                "success": true
+              }
+            },
+            {
+              "reset": 71015,
+              "initial": "abec6c17104d5c89072774f767616044300773b9d4666021eed25e31873eb7b6",
+              "all": {
+                "steps": 500,
+                "success": false
+              },
+              "random": {
+                "steps": 343,
+                "success": true
+              },
+              "short": {
+                "steps": 65,
+                "success": true
+              }
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "starts": 16,
+        "successes": {
+          "all": 9,
+          "random": 10,
+          "short": 13
+        },
+        "short_vs": {
+          "all": {
+            "gains": 6,
+            "losses": 2,
+            "ties": 8,
+            "seed_deltas": [
+              0,
+              -1,
+              1,
+              4
+            ],
+            "winning_seeds": 2,
+            "passed": false
+          },
+          "random": {
+            "gains": 3,
+            "losses": 0,
+            "ties": 13,
+            "seed_deltas": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "winning_seeds": 3,
+            "passed": true
+          }
+        },
+        "passed": false
+      }
+    },
+    "can": {
+      "run": {
+        "task": "can",
+        "plan": "6608823caf7d6485b9f0c5fa0e6f5d1cb394bc57d9dca5e3d107a9f9b6390a47",
+        "source": "c4a34c837913446d295c6ca38f2b31888d69812198478af470ecb84a99e9f7d7",
+        "scripts": {
+          "policy_study.py": "b8abf152a3e069406c110f5957602d15e9378d47a1050b9083e13c19434ce068",
+          "policy_env.py": "15a41592cda1c511be4693044a817a7f2e80f647689cab3ee36c5e9da64c4a5e",
+          "policy_bc.py": "37cdf8b97e3b24c26aa027bcec9d37948ddc14501a7c33edca976f16582b090e",
+          "policy_select.py": "d95f0efca9a675c58b2772aa3ccd70f2560e0e3b65cd8e1388241160f8b8e8aa"
+        },
+        "versions": {
+          "torch": "2.5.1",
+          "robomimic": "0.5.0",
+          "robosuite": "1.5.1",
+          "mujoco": "3.2.7",
+          "numpy": "1.26.4",
+          "h5py": "3.12.1",
+          "python": "3.11.12",
+          "machine": "arm64",
+          "os": "Darwin"
+        }
+      },
+      "config": {
+        "algorithm": "robomimic.BC",
+        "robomimic": "0.5.0",
+        "device": "cpu",
+        "obs_keys": [
+          "robot0_eef_pos",
+          "robot0_eef_quat",
+          "robot0_gripper_qpos",
+          "object"
+        ],
+        "obs_shapes": {
+          "robot0_eef_pos": [
+            3
+          ],
+          "robot0_eef_quat": [
+            4
+          ],
+          "robot0_gripper_qpos": [
+            2
+          ],
+          "object": [
+            14
+          ]
+        },
+        "action_dim": 7,
+        "hidden": [
+          256,
+          256
+        ],
+        "activation": "ReLU",
+        "output": "tanh",
+        "normalization": null,
+        "frame_stack": 1,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "loss": "MSE"
+      },
+      "groups": [
+        {
+          "seed": 11,
+          "initial_action": "b3cd03bab92d8579f9d5176ade42165b89eda3faacdc1a661204aef12376d0eb",
+          "training": {
+            "all": {
+              "members": "5d078bffc608e9d7d4efd933fa4ed7d5ed27d803c1794c46281a43d79fe202ef",
+              "demos": 270,
+              "transitions": 56186,
+              "checkpoint": "0022834c0dfd3319e55caf046762aef3ac8b4b9f0e57ffa1f65090b6c9552375",
+              "train_seconds": 18.235,
+              "evaluation_seconds": 31.173,
+              "last_batch_loss": 0.029963664710521698,
+              "operator_groups": {
+                "better": 90,
+                "okay": 90,
+                "worse": 90
+              }
+            },
+            "random": {
+              "members": "9176a53c9c54d838c738a5acf0d0fea8b959e45b39ee06acc921af37965660b9",
+              "demos": 135,
+              "transitions": 27202,
+              "checkpoint": "c166e5b9c4b6c698cc389b740be3849d50145c2733d5827c267e966f320dd234",
+              "train_seconds": 15.656,
+              "evaluation_seconds": 17.206,
+              "last_batch_loss": 0.031696174293756485,
+              "operator_groups": {
+                "better": 43,
+                "okay": 46,
+                "worse": 46
+              }
+            },
+            "short": {
+              "members": "27ea4a47d2bf711a1c8412f19379c53679ee4cf7ce2f48062214dd55e38edb43",
+              "demos": 135,
+              "transitions": 19369,
+              "checkpoint": "f051f25264be95ddbdeeb2595e93a3dcb2561ebd1c71e7a5b0809d63f4c8c969",
+              "train_seconds": 21.788,
+              "evaluation_seconds": 41.164,
+              "last_batch_loss": 0.027363190427422523,
+              "operator_groups": {
+                "better": 74,
+                "okay": 49,
+                "worse": 12
+              }
+            }
+          },
+          "trials": [
+            {
+              "reset": 72000,
+              "initial": "2565998930eb90a11b8b0fc42f990d8c5968bbb4639b3ff351603d9766e69f25",
+              "all": {
+                "steps": 500,
+                "success": false
+              },
+              "random": {
+                "steps": 500,
+                "success": false
+              },
+              "short": {
+                "steps": 153,
+                "success": true
+              }
+            },
+            {
+              "reset": 72001,
+              "initial": "a272720c53c1d4813ed6d25552cd96dbda1dcab13bed738d5365c8fdb93d3ff3",
+              "all": {
+                "steps": 500,
+                "success": false
+              },
+              "random": {
+                "steps": 500,
+                "success": false
+              },
+              "short": {
+                "steps": 153,
+                "success": true
+              }
+            },
+            {
+              "reset": 72002,
+              "initial": "2f062a523810b6331cc1b01aebc96944b0148c9d1ce61367f2b6630c4597d970",
+              "all": {
+                "steps": 500,
+                "success": false
+              },
+              "random": {
+                "steps": 500,
+                "success": false
+              },
+              "short": {
+                "steps": 500,
+                "success": false
+              }
+            },
+            {
+              "reset": 72003,
+              "initial": "98f8798544331b91ebba3c60691325f10b36378e23925dfede098e6042c6cd3f",
+              "all": {
+                "steps": 500,
+                "success": false
+              },
+              "random": {
+                "steps": 149,
+                "success": true
+              },
+              "short": {
+                "steps": 500,
+                "success": false
+              }
+            }
+          ]
+        },
+        {
+          "seed": 22,
+          "initial_action": "6eaa09c6de1968e4a1dacf4a37fb6ae8a7753a503be5605d64581796eadac25e",
+          "training": {
+            "all": {
+              "members": "5d078bffc608e9d7d4efd933fa4ed7d5ed27d803c1794c46281a43d79fe202ef",
+              "demos": 270,
+              "transitions": 56186,
+              "checkpoint": "300babcab058137ea2c859c6d5636cf071b91bfea7572bfe14ddb8d0d1ec5d18",
+              "train_seconds": 54.162,
+              "evaluation_seconds": 54.393,
+              "last_batch_loss": 0.0297250933945179,
+              "operator_groups": {
+                "better": 90,
+                "okay": 90,
+                "worse": 90
+              }
+            },
+            "random": {
+              "members": "62066b3015407f20fd0c53de5242c3fd71fa773fa9219627356226ac444d9bc6",
+              "demos": 135,
+              "transitions": 29048,
+              "checkpoint": "a04cfc230dc858b5302587e2f9facdc875a9cdc57134510a6ca578171c2c8926",
+              "train_seconds": 27.124,
+              "evaluation_seconds": 20.086,
+              "last_batch_loss": 0.026958424597978592,
+              "operator_groups": {
+                "better": 46,
+                "okay": 48,
+                "worse": 41
+              }
+            },
+            "short": {
+              "members": "27ea4a47d2bf711a1c8412f19379c53679ee4cf7ce2f48062214dd55e38edb43",
+              "demos": 135,
+              "transitions": 19369,
+              "checkpoint": "422dff63cd87ea61e8135929de487779da8ae8fa8872d154bf56858058e0c996",
+              "train_seconds": 25.458,
+              "evaluation_seconds": 23.279,
+              "last_batch_loss": 0.03336226940155029,
+              "operator_groups": {
+                "better": 74,
+                "okay": 49,
+                "worse": 12
+              }
+            }
+          },
+          "trials": [
+            {
+              "reset": 72004,
+              "initial": "b928392150483991818b20c5fb5ef834b6cf9c276ab6de344176a0693d827c30",
+              "all": {
+                "steps": 500,
+                "success": false
+              },
+              "random": {
+                "steps": 500,
+                "success": false
+              },
+              "short": {
+                "steps": 500,
+                "success": false
+              }
+            },
+            {
+              "reset": 72005,
+              "initial": "a21388868dca854b4535660c6672393edde2b7c983a575004f2e3b07c8245f88",
+              "all": {
+                "steps": 500,
+                "success": false
+              },
+              "random": {
+                "steps": 251,
+                "success": true
+              },
+              "short": {
+                "steps": 500,
+                "success": false
+              }
+            },
+            {
+              "reset": 72006,
+              "initial": "af0d3065fb413093b4a2c5ab88b3898d38cff38b922970e4cc96d9e1300a7cf3",
+              "all": {
+                "steps": 500,
+                "success": false
+              },
+              "random": {
+                "steps": 500,
+                "success": false
+              },
+              "short": {
+                "steps": 500,
+                "success": false
+              }
+            },
+            {
+              "reset": 72007,
+              "initial": "1b82a666a21e9a8ca7c836d61f8122a1512a06b5c73092b1338aa27601b07812",
+              "all": {
+                "steps": 500,
+                "success": false
+              },
+              "random": {
+                "steps": 198,
+                "success": true
+              },
+              "short": {
+                "steps": 500,
+                "success": false
+              }
+            }
+          ]
+        },
+        {
+          "seed": 33,
+          "initial_action": "23f7141071ed87de446aa4e777e30ee2fc6fce70b982aefb31930c82bf740f5b",
+          "training": {
+            "all": {
+              "members": "5d078bffc608e9d7d4efd933fa4ed7d5ed27d803c1794c46281a43d79fe202ef",
+              "demos": 270,
+              "transitions": 56186,
+              "checkpoint": "13aef47399c5b5e7af0c0e1755ac6bff0d166489fbba68d51165c703a2dfc431",
+              "train_seconds": 12.712,
+              "evaluation_seconds": 18.379,
+              "last_batch_loss": 0.030594879761338234,
+              "operator_groups": {
+                "better": 90,
+                "okay": 90,
+                "worse": 90
+              }
+            },
+            "random": {
+              "members": "459dc4e04660361699e85589cfb8833bc65fe03e7614fe72078e1c63dd413081",
+              "demos": 135,
+              "transitions": 27437,
+              "checkpoint": "f08517a1c23b45ce582cd677dff942138cc487f608030c696ba22bf25b47daef",
+              "train_seconds": 10.902,
+              "evaluation_seconds": 15.958,
+              "last_batch_loss": 0.04786701872944832,
+              "operator_groups": {
+                "better": 52,
+                "okay": 37,
+                "worse": 46
+              }
+            },
+            "short": {
+              "members": "27ea4a47d2bf711a1c8412f19379c53679ee4cf7ce2f48062214dd55e38edb43",
+              "demos": 135,
+              "transitions": 19369,
+              "checkpoint": "b422bc9c75fbd03e6af8118bde0f7a64298fd9baae84e63b26568d47facf65fc",
+              "train_seconds": 15.455,
+              "evaluation_seconds": 26.037,
+              "last_batch_loss": 0.03247605636715889,
+              "operator_groups": {
+                "better": 74,
+                "okay": 49,
+                "worse": 12
+              }
+            }
+          },
+          "trials": [
+            {
+              "reset": 72008,
+              "initial": "4b0cfcaea95b431b8754ba886b29138dc41f573a4162100e13c7b6b46f03ac68",
+              "all": {
+                "steps": 500,
+                "success": false
+              },
+              "random": {
+                "steps": 144,
+                "success": true
+              },
+              "short": {
+                "steps": 500,
+                "success": false
+              }
+            },
+            {
+              "reset": 72009,
+              "initial": "4e1f7238b7a706e6c73832302494f7140ebd2d29d976d09bbf4ed2164b030ed0",
+              "all": {
+                "steps": 500,
+                "success": false
+              },
+              "random": {
+                "steps": 500,
+                "success": false
+              },
+              "short": {
+                "steps": 500,
+                "success": false
+              }
+            },
+            {
+              "reset": 72010,
+              "initial": "8e7d711c5ef951085bfe055aa694fb24395dfcaeec450afa737f56bb406ec50a",
+              "all": {
+                "steps": 500,
+                "success": false
+              },
+              "random": {
+                "steps": 500,
+                "success": false
+              },
+              "short": {
+                "steps": 500,
+                "success": false
+              }
+            },
+            {
+              "reset": 72011,
+              "initial": "2e1be9dc1ed0578426e8095b69747e63610f3e8661d44b1f6ee33c5436af3b73",
+              "all": {
+                "steps": 500,
+                "success": false
+              },
+              "random": {
+                "steps": 500,
+                "success": false
+              },
+              "short": {
+                "steps": 500,
+                "success": false
+              }
+            }
+          ]
+        },
+        {
+          "seed": 44,
+          "initial_action": "1f7d7318b48c09acb4d691b78c8498c2f93c2023c0dbc6fcaa95fe431506336d",
+          "training": {
+            "all": {
+              "members": "5d078bffc608e9d7d4efd933fa4ed7d5ed27d803c1794c46281a43d79fe202ef",
+              "demos": 270,
+              "transitions": 56186,
+              "checkpoint": "caf08f4529f98445a94e215ae890108881ff2d812f0236c0e4763fc2718cdb22",
+              "train_seconds": 16.059,
+              "evaluation_seconds": 14.15,
+              "last_batch_loss": 0.025248456746339798,
+              "operator_groups": {
+                "better": 90,
+                "okay": 90,
+                "worse": 90
+              }
+            },
+            "random": {
+              "members": "d5ad55fa9a5fb06bfebbdcead6a45dfee3e830e4fc5ab6d9d997637c5c3c5d03",
+              "demos": 135,
+              "transitions": 28484,
+              "checkpoint": "0ebca440e73ccb2a9d573e1b7a769a9feee97757f8d4a1bdd11adce0ae473758",
+              "train_seconds": 7.531,
+              "evaluation_seconds": 11.537,
+              "last_batch_loss": 0.01809835247695446,
+              "operator_groups": {
+                "better": 48,
+                "okay": 45,
+                "worse": 42
+              }
+            },
+            "short": {
+              "members": "27ea4a47d2bf711a1c8412f19379c53679ee4cf7ce2f48062214dd55e38edb43",
+              "demos": 135,
+              "transitions": 19369,
+              "checkpoint": "e3d9d6099d884905d7a9f16a832af9bd850c7d9f96f3c86eb712872d268ac457",
+              "train_seconds": 7.2,
+              "evaluation_seconds": 12.315,
+              "last_batch_loss": 0.020847635343670845,
+              "operator_groups": {
+                "better": 74,
+                "okay": 49,
+                "worse": 12
+              }
+            }
+          },
+          "trials": [
+            {
+              "reset": 72012,
+              "initial": "56d5a74cd37871133994c043c2480b40f4d5ef472f28d26465a625bd0d8a4ff4",
+              "all": {
+                "steps": 500,
+                "success": false
+              },
+              "random": {
+                "steps": 500,
+                "success": false
+              },
+              "short": {
+                "steps": 500,
+                "success": false
+              }
+            },
+            {
+              "reset": 72013,
+              "initial": "f6cc1648d20bb600c33af1913aea5f024dfc7dce4e96413a2d3639432276753a",
+              "all": {
+                "steps": 500,
+                "success": false
+              },
+              "random": {
+                "steps": 500,
+                "success": false
+              },
+              "short": {
+                "steps": 500,
+                "success": false
+              }
+            },
+            {
+              "reset": 72014,
+              "initial": "0a10f0af073f8609a9e108d2be57d18596636c444e4b091495c9c63bdaac87d3",
+              "all": {
+                "steps": 500,
+                "success": false
+              },
+              "random": {
+                "steps": 500,
+                "success": false
+              },
+              "short": {
+                "steps": 500,
+                "success": false
+              }
+            },
+            {
+              "reset": 72015,
+              "initial": "b6b148a240f6f0f01b651b32c1602ef2ad2f4704f1a11bb0d7cfa385d7df1da4",
+              "all": {
+                "steps": 317,
+                "success": true
+              },
+              "random": {
+                "steps": 296,
+                "success": true
+              },
+              "short": {
+                "steps": 500,
+                "success": false
+              }
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "starts": 16,
+        "successes": {
+          "all": 1,
+          "random": 5,
+          "short": 2
+        },
+        "short_vs": {
+          "all": {
+            "gains": 2,
+            "losses": 1,
+            "ties": 13,
+            "seed_deltas": [
+              2,
+              0,
+              0,
+              -1
+            ],
+            "winning_seeds": 1,
+            "passed": false
+          },
+          "random": {
+            "gains": 2,
+            "losses": 5,
+            "ties": 9,
+            "seed_deltas": [
+              1,
+              -2,
+              -1,
+              -1
+            ],
+            "winning_seeds": 1,
+            "passed": false
+          }
+        },
+        "passed": false
+      }
+    }
+  },
+  "passed": false
+}

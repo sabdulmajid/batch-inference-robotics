@@ -1,12 +1,63 @@
 # Rollout Inspector
 
-[**Inspect a real robot rollout**](https://flora-rollout-review.aymanftw.chatgpt.site/#gpu) · [Explore 100 physical attempts](https://flora-rollout-review.aymanftw.chatgpt.site) · [Review a LeRobot dataset](https://flora-rollout-review.aymanftw.chatgpt.site/#inspect)
+[**Compare trained policies**](https://flora-rollout-review.aymanftw.chatgpt.site/#policy) · [Inspect a real robot rollout](https://flora-rollout-review.aymanftw.chatgpt.site/#gpu) · [Review a LeRobot dataset](https://flora-rollout-review.aymanftw.chatgpt.site/#inspect)
 
-Inspect robot demonstrations before training. Check a model's description
-against three camera views, find operator takeovers, and choose which
-episodes to load in LeRobot.
+Choose robot demonstrations for training and check whether the choice helps.
+Inspect camera recordings, export training selections, and compare policies
+from identical simulator starts.
 
-## End-to-end demo
+## Should you keep only the shortest demonstrations?
+
+We trained the same robomimic policy on three selections of recorded human
+demonstrations. Each version learned to imitate the actions from the robot
+and object state. We tested it on fresh simulator starts with four training
+seeds and equal training budgets.
+
+| Simulator task | All 270 | Random half | Shortest half |
+|---|---:|---:|---:|
+| Lift a cube | 9/16 | 10/16 | **13/16** |
+| Place a can | 1/16 | **5/16** | 2/16 |
+
+**Keep longer demonstrations available.** The shortest half led on Lift,
+but one group of four starts accounted for its entire margin over all data.
+On Can, the random half did better. The filter failed the consistency test.
+
+[**Replay the same start**](https://flora-rollout-review.aymanftw.chatgpt.site/#policy)
+to see how the first Can trial ended. The policy trained on all data timed
+out. The one trained on shorter demonstrations placed the can in 7.65 s.
+This was one of its two successes. Open **See all 32 matched starts**
+to inspect every trial.
+
+[![First simulated Can trial. The gripper and can paths show a timeout on the left and a successful placement on the right.](docs/images/policy-pair.png)](https://flora-rollout-review.aymanftw.chatgpt.site/#policy)
+
+### Try the selector on CPU
+
+Run these commands from a fresh checkout. They download the Lift state
+dataset and create training selections without loading a model. The [download and training guide](docs/POLICY_STUDY.md#use-the-training-masks)
+includes both datasets and the commands to repeat the experiment.
+
+```sh
+python3.11 -m venv .venv-selection
+. .venv-selection/bin/activate
+python -m pip install numpy==1.26.4 h5py==3.12.1
+mkdir -p .local/policy
+REV=74fa018461f479cd9fd15b924a16103012096203
+BASE=https://huggingface.co/datasets/robomimic/robomimic_datasets/resolve
+curl -fL "$BASE/$REV/v1.5/lift/mh/low_dim_v15.hdf5" -o .local/policy/lift.hdf5
+echo "d8bc0de2ca48d0b834ab36561182182d101f4e84bfcec365291ec7acf12124dd  .local/policy/lift.hdf5" | shasum -a 256 -c - &&
+python scripts/policy_select.py --task lift --dataset .local/policy/lift.hdf5 \
+  --seed 11 --out .local/lift-selection
+```
+
+Review `selection.csv`. Point robomimic at the new `selected.hdf5` and
+set `train.hdf5_filter_key` to `bir_short`, `bir_random` or `train`.
+Both subsets keep the same number of recordings from each starting area.
+Your original file stays intact. This test used recorded state and action
+data in simulation. The physical robot and FLORA checks below are separate.
+
+[All 96 trials](reports/policy-results.json) · [Study and limits](docs/POLICY_STUDY.md) · [Loader checks](reports/policy-loader.json)
+
+## Inspect a physical robot failure
 
 **Did the robot transfer the cube?** [Open the recording](https://flora-rollout-review.aymanftw.chatgpt.site/#gpu)
 and select **7.2–40.65 s**. Switch to **Left wrist**. FLORA repeats

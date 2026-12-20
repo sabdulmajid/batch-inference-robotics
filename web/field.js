@@ -1,3 +1,4 @@
+import {policyTest} from './policy.js';
 import {gpu} from './gpu.js';
 import {installCuration} from './curation.js';
 import {sha256} from './bundle.js';
@@ -251,15 +252,28 @@ async function route() {
   const id=++revision, local=location.hash==='#inspect';
   byId('error').hidden=true;
   byId('results').hidden=local; byId('inspect').hidden=!local;
-  const key=['gpu','folding','arena','media','inspect'].includes(location.hash.slice(1))?location.hash.slice(1):'yam';
+  const key=['policy','gpu','folding','arena','media','inspect'].includes(location.hash.slice(1))?location.hash.slice(1):'yam';
   for(const a of document.querySelectorAll('nav a')) {
     if(a.id==='results-link'?!local:a.hash==='#'+key) a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
   }
+  const study = key === 'policy';
+  document.querySelector('#results h1').textContent = study ? 'Training data test' : 'Physical robot results';
+  const footer = document.querySelector('footer');
+  footer.querySelector('span').textContent = study ? 'Simulation · Saved results' : 'Recorded attempts · No live inference';
+  footer.querySelector('a').href=docs+(study?'POLICY_STUDY':'FIELD_PROTOCOL')+'.md';
   if(local) return;
-  byId('scope').textContent = key === 'gpu' ? '' : '100 recorded attempts · 3 datasets';
+  if(study) byId('scope').textContent='Simulation · 2 tasks · 96 trials';
+  else byId('scope').textContent = key === 'gpu' ? '' : '100 recorded attempts · 3 datasets';
   panel.replaceChildren('Loading reports…');
-  const [render,...names] = {yam:[yam,'field-results','camera'],folding:[folding,'field-results'],
+  const showStudy = (results,replays) => {
+    dispose = policyTest(panel,results,replays,{el,svg,note,table,card});
+    references('POLICY_STUDY','policy-results');
+    const a = link('Download replay data','./data/policy-replay.json');
+    a.download='policy-replay.json';
+    panel.lastElementChild.append(a);
+  };
+  const [render,...names] = {policy:[showStudy,'policy-results','policy-replay'],yam:[yam,'field-results','camera'],folding:[folding,'field-results'],
     arena:[arena,'field-arena'],gpu:[captions,'field-captions','recordings','field-outcomes','field-hardware'],media:[media,'field-media','recordings']}[key];
   try {
     const results=await Promise.all(names.map(load));

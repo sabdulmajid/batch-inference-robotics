@@ -16,7 +16,7 @@ def build(destination, media=None):
         for file in (ROOT / "web").glob(pattern):
             shutil.copyfile(file, destination / file.name)
     for name in ("field-results", "field-arena", "field-media", "field-captions",
-                 "field-outcomes", "field-hardware"):
+                 "field-outcomes", "field-hardware", "policy-results", "policy-replay"):
         shutil.copyfile(ROOT / f"reports/{name}.json", data / f"{name}.json")
     captions = json.loads((data / "field-captions.json").read_text())
     rows = json.loads((ROOT / "reports/field-labels.json").read_text())

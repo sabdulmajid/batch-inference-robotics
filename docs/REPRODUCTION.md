@@ -1,6 +1,10 @@
 # Reproduce the field results and engine checks
 
-Start with [the fixed workload](FIELD_PROTOCOL.md). To repeat the physical
+To train and evaluate the three selections in simulation, use the
+[policy study](POLICY_STUDY.md#use-the-training-masks). Its 96 trials are
+separate from the physical recordings.
+
+For physical robot results, start with [the fixed workload](FIELD_PROTOCOL.md). To repeat the physical
 robot analysis, run the [YAM and folding](FIELD_DATASETS.md), [paired ratings](FIELD_ARENA.md),
 [three-camera timing](FIELD_MEDIA.md) and [LeRobot loader](FIELD_DATA.md)
 commands. Each guide gives the inputs and measurement boundary.

@@ -2,9 +2,25 @@
 
 ## Policy data selection
 
-The [fixed study](POLICY_STUDY.md) compares three training sets on two
-robomimic simulator tasks. Both CPU pilots completed. The 96 final trials
-are pending. GPU and remote CPU use remain unchanged.
+The [fixed comparison](POLICY_STUDY.md) is complete. The shorter half
+scored 13/16 on Lift and 2/16 on Can. A random half scored 10/16
+and 5/16. All data scored 9/16 and 1/16. Keep filtering optional.
+The consistency rule failed. This result is limited to one state-based
+behavior cloning policy on two simulator tasks.
+
+- Trained and reloaded 24 models on local CPUs. All 96 trials and 32
+  matched starts passed independent accounting checks. Four extra
+  replays reproduced the expected steps and outcomes. The final study
+  used 100 of 100 allowed episodes including replays. Two earlier
+  pipeline checks used separate seeds.
+- [Training masks](POLICY_STUDY.md#use-the-training-masks) loaded in
+  robomimic. All 1,080 first and last transition checks passed. The
+  [viewer](https://flora-rollout-review.aymanftw.chatgpt.site/#policy)
+  separates these simulator measurements from the robot recordings.
+- The lightweight suite passed 373 tests. The two skipped policy tests
+  passed in the isolated CPU trainer environment, where all 32 focused
+  tests passed. All 39 web tests passed. The existing engine identity
+  and cumulative GPU and scheduler allocations are unchanged.
 
 ## Robot hardware validation
 

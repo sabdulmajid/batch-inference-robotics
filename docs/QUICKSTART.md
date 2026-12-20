@@ -1,5 +1,6 @@
 # Annotate, review, and export video labels
 
+For the two-task CPU policy comparison, [export training masks](POLICY_STUDY.md#use-the-training-masks).
 For physical recordings, start with [LeRobot inspection](FIELD_DATA.md).
 For video bundles and CPU RL, see the [rollout guide](ROLLOUT_QUICKSTART.md).
 The [three-camera instructions](FIELD_MEDIA.md#prepare-a-gpu-annotation-run)

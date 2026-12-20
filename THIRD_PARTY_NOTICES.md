@@ -11,6 +11,17 @@ Upstream dependency notices remain in the downloaded source at
 `captioner/batch_utils/THIRD_PARTY_NOTICES.md`. Each dependency keeps its license.
 The source checkout and model manifests must pass their integrity checks.
 
+## Policy data selection
+
+The [robomimic multi-human datasets](https://huggingface.co/datasets/robomimic/robomimic_datasets)
+provide the Lift and Can demonstrations. The dataset card lists the MIT
+license. See the [source description](https://robomimic.github.io/docs/datasets/robomimic_v0.1.html)
+and Mandlekar et al., *What Matters in Learning from Offline Human
+Demonstrations for Robot Manipulation*, CoRL 2021. The study uses the
+robomimic, robosuite and MuJoCo packages under their respective terms.
+The public files contain measured results and positions from fresh policy
+runs. They exclude demonstrations, weights and simulator assets.
+
 ## Recorded robot results
 
 The following source cards identify their terms at the revisions used.

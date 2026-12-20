@@ -40,6 +40,9 @@ jobs:
           test -f /tmp/bir-resources/reports/rl-cpu-smoke.json
           python /tmp/bir-resources/scripts/field_site.py /tmp/bir-public
           test -f /tmp/bir-public/data/field-results.json
+          test -f /tmp/bir-resources/scripts/policy_select.py
+          test -f /tmp/bir-resources/scripts/policy_study.py
+          test -f /tmp/bir-public/data/policy-results.json
           test -f /tmp/bir-resources/scripts/field_loader.py
           test -f /tmp/bir-resources/scripts/field_demo.py
           test -f /tmp/bir-resources/scripts/field_stream_check.py

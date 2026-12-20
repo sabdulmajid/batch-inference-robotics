@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src blob:; img-src data:; connect-src 'self'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; frame-src 'none'">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="Inspect recorded robot policy attempts, locate operator interventions and curate local LeRobot episodes.">
-  <title>Rollout Inspector · Physical robot results</title>
+  <meta name="description" content="Compare training selections in simulation, inspect real robot attempts, locate operator interventions and curate local LeRobot episodes.">
+  <title>Rollout Inspector · Robot results</title>
   <link rel="stylesheet" href="field.css">
   <link rel="stylesheet" href="gpu.css">
 </head>
@@ -19,7 +19,7 @@
       <svg aria-hidden="true" viewBox="0 0 36 36" width="36" height="36"><rect width="36" height="36" fill="currentColor" rx="9"/><path d="M6 19h6l4-10 5 18 4-10h5" stroke="white" stroke-width="2.6" stroke-linejoin="round" fill="none"/></svg>
       Rollout Inspector
     </a>
-    <nav aria-label="Workspace"><a href="#yam" id="results-link">Field results</a><a href="#inspect" id="inspect-link">Review dataset</a><a href="review.html">Review video</a><a href="https://github.com/sabdulmajid/batch-inference-robotics">GitHub</a></nav>
+    <nav aria-label="Workspace"><a href="#yam" id="results-link">Results</a><a href="#inspect" id="inspect-link">Review dataset</a><a href="review.html">Review video</a><a href="https://github.com/sabdulmajid/batch-inference-robotics">GitHub</a></nav>
   </div>
 </header>
 <main class="wrap" id="content" tabindex="-1">
@@ -27,7 +27,7 @@
   <div id="results">
     <div class="row intro"><h1>Physical robot results</h1><span id="scope">100 recorded attempts · 3 datasets</span></div>
     <nav id="panels" aria-label="Evaluation">
-      <a href="#gpu">GPU captions</a><a href="#yam">YAM interventions</a><a href="#folding">Armnet folding</a>
+      <a href="#policy">Policy test</a><a href="#gpu">GPU captions</a><a href="#yam">YAM interventions</a><a href="#folding">Armnet folding</a>
       <a href="#arena">RoboArena pairs</a><a href="#media">CPU preparation</a>
     </nav>
     <div id="panel" class="stack">Loading verified reports…</div>

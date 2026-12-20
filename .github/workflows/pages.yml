@@ -2,7 +2,7 @@ name: Recorded robot results
 on:
   push:
     branches: [main]
-    paths: ['web/**', 'scripts/field_site.py', 'reports/field-*.json', 'manifests/field-*.json', '.github/workflows/pages.yml']
+    paths: ['web/**', 'scripts/field_site.py', 'reports/field-*.json', 'reports/policy-*.json', 'manifests/field-*.json', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read

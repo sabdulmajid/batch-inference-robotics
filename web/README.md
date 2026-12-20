@@ -1,6 +1,8 @@
 # Rollout Inspector
 
-The public site compares recorded physical attempts. It also opens local
+The public site compares recorded physical attempts. The separate
+[policy test](https://flora-rollout-review.aymanftw.chatgpt.site/#policy)
+shows results for 96 simulator trials and two matched replay pairs. It also opens local
 LeRobot inspections and video review bundles. The static build includes
 the measured reports, FLORA captions and source references. It excludes
 old examples, test fixtures, private data and inference code.
