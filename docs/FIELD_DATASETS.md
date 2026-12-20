@@ -59,3 +59,18 @@ baseline. It still produced 170 false alerts and missed 33 onsets. All
 56 onsets were eligible. Each positive window contained one. Prior
 inspection informed task selection. These retrospective results cannot
 establish live detection accuracy or review time saved.
+
+## Check the video clock
+
+Open [the takeover timeline](https://flora-rollout-review.exact-leaf-7339.chatgpt.site/#yam).
+Select episode 36. Expand **Check this episode against the source video**.
+Download the original egocentric recording from its source and select it locally.
+The browser checks its [size and SHA-256](../manifests/field-camera.json).
+Use an AV1-capable browser. The first file in this panel is about 198 MB.
+
+The shared file starts episode 36 at 232.250 seconds. Selecting 50–52 s
+seeks to 282.250 seconds in that file. At 285.225 seconds the intervention
+begins. These times come from frame IDs, released takeover labels and the
+camera offset. The motion rule does not explain why the operator intervened.
+The report stores camera offsets separately from the ranking. Adding these
+offsets left all scores, labels and rankings unchanged.

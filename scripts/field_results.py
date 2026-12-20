@@ -185,7 +185,9 @@ def screen(candidates, count):
 
 
 def rack(root):
-    meta = metadata(root, 40, 14)
+    camera = "videos/observation.images.egocentric"
+    meta = metadata(root, 40, 14, [f"{camera}/{key}" for key in
+                                  ("chunk_index", "file_index", "from_timestamp", "to_timestamp")])
     selected = [ep for ep in meta if 36 <= ep["episode_index"] <= 65]
     if len(selected) != 30:
         raise ValueError("Missing policy episode")
@@ -201,7 +203,12 @@ def rack(root):
                     or p["provenance"] not in {"robot", "preintv", "intv", "home"}):
                 raise ValueError("Unexpected provenance")
             labels.append(p["provenance"])
-        episodes.append(dict(id=i, frames=len(rows), interventions=list(spans(labels))))
+        offset = ep[f"{camera}/from_timestamp"]
+        if abs(ep[f"{camera}/to_timestamp"] - offset - len(rows)/40) > .001:
+            raise ValueError("Unexpected camera duration")
+        episodes.append(dict(id=i, frames=len(rows), interventions=list(spans(labels)),
+                             video=dict(chunk=ep[f"{camera}/chunk_index"], file=ep[f"{camera}/file_index"],
+                                        start_s=offset)))
         candidates.extend(windows(i, rows, labels))
     events = [s for ep in episodes for s in ep["interventions"]]
     result = screen(candidates, len(events))

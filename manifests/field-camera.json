@@ -1,0 +1,30 @@
+{
+  "source": "knpt/yam_bimanual_tool_rack/resolve/f54bf2cc1c22d035007b0531b0708d295f659689",
+  "files": [
+    {
+      "path": "videos/observation.images.egocentric/chunk-000/file-002.mp4",
+      "sha256": "ade8143bd45033a8830be4fdb5f505d294cb0cd5ae2b3703099edfd8020b35af",
+      "bytes": 197851826
+    },
+    {
+      "path": "videos/observation.images.egocentric/chunk-000/file-003.mp4",
+      "sha256": "fe8abbdd9159ca4a54be1b1cee9dcec56b3f32c7822c60efa7be4de32255b272",
+      "bytes": 185228068
+    },
+    {
+      "path": "videos/observation.images.egocentric/chunk-000/file-004.mp4",
+      "sha256": "ff0a86e58afce3069645ab00676a8c9730964f97b956b2022f99efd10075d711",
+      "bytes": 184328111
+    },
+    {
+      "path": "videos/observation.images.egocentric/chunk-000/file-005.mp4",
+      "sha256": "b34cda1be787cabe5f87d4069724ee4a9c557340034f47db0324e10705bf1f89",
+      "bytes": 205897652
+    },
+    {
+      "path": "videos/observation.images.egocentric/chunk-000/file-006.mp4",
+      "sha256": "59a99ff30fb0dd8f7be50a8752341581a8c7c8aed5d5549ddea6a06acfb23d40",
+      "bytes": 105010305
+    }
+  ]
+}

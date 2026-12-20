@@ -1,8 +1,8 @@
-name: Public rollout demo
+name: Recorded robot results
 on:
   push:
     branches: [main]
-    paths: ['web/**', '.github/workflows/pages.yml']
+    paths: ['web/**', 'scripts/field_site.py', 'reports/field-*.json', 'manifests/field-*.json', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,9 +25,10 @@ jobs:
         with:
           node-version: '22'
       - run: node --test web/tests/*.test.mjs
+      - run: python3 scripts/field_site.py _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: web
+          path: _site
       - uses: actions/deploy-pages@v4
         id: deployment

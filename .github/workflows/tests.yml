@@ -38,3 +38,7 @@ jobs:
           test -f /tmp/bir-resources/configs/native-models.json
           test -f /tmp/bir-resources/docs/TRAINER_INTEGRATION.md
           test -f /tmp/bir-resources/reports/rl-cpu-smoke.json
+          python /tmp/bir-resources/scripts/field_site.py /tmp/bir-public
+          test -f /tmp/bir-public/data/field-results.json
+          test -f /tmp/bir-resources/scripts/field_loader.py
+          test ! -e /tmp/bir-public/examples

@@ -5,9 +5,9 @@ import {transitionIndexAtVideoTime} from './timeline.js';
 const $ = id => document.getElementById(id);
 const video = $('video');
 let bundle = null, payload = null, episodeIndex = 0, selectedIndex = 0;
-let examples = [], trustedMedia = {}, localMedia = new Map(), loadedMedia = new Map();
+const localMedia = new Map();
 let tabOnlyDraft = false;
-let loadVersion = 0, bundleIntent = 0, mediaAbort = null, playingInterval = false, dirtyText = false, unsavedBundle = false, pendingDraft = null;
+let bundleIntent = 0, playingInterval = false, dirtyText = false, unsavedBundle = false, pendingDraft = null;
 const episode = () => payload?.episodes[episodeIndex];
 const selected = () => episode()?.records[selectedIndex];
 const text = (id, value) => { $(id).textContent = value; };
@@ -52,92 +52,40 @@ async function checkDraft() {
   }
 }
 
-async function limitedFetch(url, limit, signal) {
-  const response = await fetch(url, {credentials:'omit', cache:'no-cache', redirect:'error', signal});
-  if (!response.ok) throw Error(`Could not load the public example (${response.status}). You can import a compatible local bundle.`);
-  const announced = Number(response.headers.get('content-length'));
-  if (announced > limit) throw Error('The public asset exceeds the supported size.');
-  const reader = response.body.getReader(), chunks = [];
-  let length = 0;
-  while (true) {
-    const {done, value} = await reader.read();
-    if (done) break;
-    length += value.length;
-    if (length > limit) { await reader.cancel(); throw Error('The public asset exceeds the supported size.'); }
-    chunks.push(value);
-  }
-  return new Blob(chunks, {type:response.headers.get('content-type') || 'application/octet-stream'});
-}
-function exampleUrl(path) {
-  const root = new URL('./examples/', location.href), url = new URL(path, root);
-  if (url.origin !== location.origin || !url.pathname.startsWith(root.pathname) || url.search || url.hash) throw Error('Public example assets must use this site’s examples directory.');
-  return url;
-}
-
-async function openBundle(raw, {publicExample = null, intent = ++bundleIntent} = {}) {
+async function openBundle(raw, {intent = ++bundleIntent} = {}) {
   const parsed = await parseBundle(raw);
   if (intent !== bundleIntent) return;
   if (!beforeSwitch()) return;
   if (tabOnlyDraft && !confirm('These corrections exist only in this tab. Download the current bundle before opening another file. Discard this unsaved bundle and continue?')) return;
-  loadVersion++; video.pause(); playingInterval = false;
+  video.pause(); playingInterval = false;
   bundle = parsed.bundle; payload = parsed.payload; episodeIndex = 0; selectedIndex = 0;
   dirtyText = false; unsavedBundle = false; tabOnlyDraft = false;
-  trustedMedia = publicExample?.media || {};
   $('episode-picker').replaceChildren(...payload.episodes.map((item, index) => {
     const option = document.createElement('option'); option.value = String(index); option.textContent = item.episode_id; return option;
   }));
   $('episode-picker').disabled = false; $('download-bundle').disabled = false;
   $('workspace').setAttribute('aria-busy', 'false');
-  const attribution = payload.provenance?.attribution || payload.provenance?.license || publicExample?.attribution;
+  const attribution = payload.provenance?.attribution || payload.provenance?.license;
   text('attribution', attribution ? (typeof attribution === 'string' ? attribution : JSON.stringify(attribution)) : 'Keep source attribution with exported bundles. Own-file review stays in this browser.');
   text('save-state', 'Imported history verified. No new changes.');
   $('save-state').className = 'save-state';
-  notice(publicExample ? 'Public precomputed example. No model ran in this browser. Your edits remain local.' : 'Bundle opened locally. No file was uploaded. Select matching media files to play their recorded video.');
+  notice('Bundle opened locally. No file was uploaded. Select matching media files to play their recorded video.');
   renderEpisode();
   await checkDraft();
 }
 
-async function openExample() {
-  const chosen = examples[Number($('example-picker').value)];
-  if (!chosen) return;
-  const intent = ++bundleIntent;
-  $('load-example').disabled = true;
-  notice('Verifying the public example…');
-  try {
-    const file = await limitedFetch(exampleUrl(chosen.bundle), MAX_BUNDLE_BYTES);
-    await openBundle(await file.text(), {publicExample:chosen, intent});
-  } catch (error) { notice(error.message, true); }
-  finally { $('load-example').disabled = false; $('workspace').setAttribute('aria-busy', 'false'); }
-}
-
 function mainMedia() { return episode()?.media.find(x => x.camera === 'main') || episode()?.media[0]; }
 async function loadVideo() {
-  const item = mainMedia(), version = ++loadVersion;
-  mediaAbort?.abort(); mediaAbort = new AbortController();
+  const item = mainMedia();
   video.pause(); playingInterval = false; video.removeAttribute('src'); video.load();
   show('media-empty', true); text('media-state', 'Media unavailable');
   if (!item) { text('media-state', 'No source video is attached'); return; }
-  let available = localMedia.get(item.source_sha256) || loadedMedia.get(item.source_sha256);
-  const publicPath = trustedMedia[item.source_sha256];
-  try {
-    if (!available && typeof publicPath === 'string') {
-      text('media-state', 'Loading and verifying public video…');
-      const blob = await limitedFetch(exampleUrl(publicPath), MAX_MEDIA_BYTES, mediaAbort.signal);
-      if (await sha256(await blob.arrayBuffer()) !== item.source_sha256) throw Error('Public media checksum failed. Playback is blocked.');
-      available = {url:URL.createObjectURL(blob), origin:'public', filename:item.filename};
-      loadedMedia.set(item.source_sha256, available);
-      while (loadedMedia.size > 2) {
-        const [oldHash, old] = loadedMedia.entries().next().value;
-        loadedMedia.delete(oldHash); URL.revokeObjectURL(old.url);
-      }
-    }
-    if (version !== loadVersion) return;
-    if (!available) { text('media-state', `Choose matching local media · ${item.filename}`); return; }
-    video.src = available.url;
-    show('media-empty', false);
-    text('media-state', `${available.origin === 'local' ? 'Local media' : 'Public example'} · source checksum verified`);
-    $('play-interval').disabled = !Number.isFinite(selected()?.start_s);
-  } catch (error) { if (version === loadVersion && error.name !== 'AbortError') { notice(error.message, true); text('media-state', 'Media verification failed'); } }
+  const available = localMedia.get(item.source_sha256);
+  if (!available) { text('media-state', `Choose matching local media · ${item.filename}`); return; }
+  video.src = available.url;
+  show('media-empty', false);
+  text('media-state', 'Local media · source checksum verified');
+  $('play-interval').disabled = !Number.isFinite(selected()?.start_s);
 }
 
 function renderEpisode() {
@@ -303,7 +251,6 @@ async function saveCorrection(restore = false) {
   finally { $('save-correction').disabled = !reviewable(selected()); }
 }
 
-$('load-example').addEventListener('click', openExample);
 $('bundle-file').addEventListener('change', async event => {
   const file = event.target.files[0]; if (!file) return;
   const intent = ++bundleIntent;
@@ -388,16 +335,4 @@ $('restore-draft').addEventListener('click', async () => {
 $('keep-imported').addEventListener('click', () => { pendingDraft = null; show('recovery', false); notice('Imported review history retained. The local draft has not been deleted.'); });
 window.addEventListener('beforeunload', event => { if (dirtyText || unsavedBundle) { event.preventDefault(); event.returnValue = ''; } });
 
-async function start() {
-  const startupIntent = bundleIntent;
-  try {
-    if (!globalThis.crypto?.subtle) throw Error('This app needs HTTPS or localhost for source checksum verification.');
-    const index = JSON.parse(await (await limitedFetch(new URL('./examples/index.json', location.href), 1024 * 1024)).text());
-    if (!Array.isArray(index.examples) || !index.examples.length || index.examples.length > 20) throw Error('No public example is configured. Import a compatible local bundle to begin.');
-    examples = index.examples;
-    $('example-picker').replaceChildren(...examples.map((entry, i) => { const option = document.createElement('option'); option.value = String(i); option.textContent = entry.title || entry.id; return option; }));
-    $('example-picker').disabled = false; $('load-example').disabled = false;
-    if (startupIntent === bundleIntent && !bundle) await openExample();
-  } catch (error) { notice(error.message, true); $('workspace').setAttribute('aria-busy', 'false'); }
-}
-start();
+if (!globalThis.crypto?.subtle) notice('Open this tool over HTTPS or localhost to verify checksums.', true);
