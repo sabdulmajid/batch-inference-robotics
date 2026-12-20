@@ -1,0 +1,33 @@
+{
+  "dataset_id": "d692bf5006a63f4a1ddacc9fd2c49c945c700d940b27cf396320e9ec7b26b8d0",
+  "episode_count": 66,
+  "keep_indices": [
+    36,
+    52
+  ],
+  "manifest_sha256": "b1bb17b990cd9dd679607932fa55e073a33f5bb9e901337f038409014eab6607",
+  "parquet_sha256": "badb102f65bdd301c1f78143a11fc9e7b2103a89e2580c131ab3ce6df20089d5",
+  "rows_id": "f7b51182bdd43c8e8d4b7991ad6bd57927237df6073c5500a11a257105bc8c33",
+  "schema": "bir.field.demo.v1",
+  "selected_rows": 8184,
+  "takeover": {
+    "camera_path": "videos/observation.images.egocentric/chunk-000/file-002.mp4",
+    "camera_takeover_s": 285.225,
+    "camera_window_start_s": 282.25,
+    "eligible_windows": 963,
+    "episode_index": 36,
+    "gap": 0.0319065,
+    "operator_s": [
+      52.975,
+      76.7
+    ],
+    "rank": 137,
+    "review_budget": 193,
+    "window_s": [
+      50.0,
+      52.0
+    ]
+  },
+  "verified_rows": 189312,
+  "video_verified": true
+}

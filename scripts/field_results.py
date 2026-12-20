@@ -7,12 +7,14 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import os
 import subprocess
 import tempfile
 
 import pyarrow.parquet as pq
 
 from bir.field_data import inspect_dataset
+from bir.manifest import file_sha256
 
 PLAN = Path(__file__).resolve().parents[1] / "manifests/field-data.json"
 PIN = "b1bb17b990cd9dd679607932fa55e073a33f5bb9e901337f038409014eab6607"
@@ -22,30 +24,36 @@ TASK = "Fold the brown tea towel"
 
 def verify(path, entry):
     if (path.stat().st_size != entry["bytes"] or
-            hashlib.sha256(path.read_bytes()).hexdigest() != entry["sha256"]):
+            file_sha256(path) != entry["sha256"]):
         raise ValueError(f"Source mismatch for {entry['path']}")
 
 
-def inputs(cache, fetch):
+def get_file(root, source, entry, fetch):
+    path = root / entry["path"]
+    if fetch and not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=path.parent) as tmp:
+            subprocess.run([
+                "curl", "-q", "-fsSL", "--proto", "=https", "--proto-redir", "=https",
+                "--max-time", "120", "--max-filesize", str(entry["bytes"]), "-o", tmp.name,
+                f"https://huggingface.co/datasets/{source['source']}/{entry['path']}",
+            ], check=True)
+            verify(Path(tmp.name), entry)
+            os.link(tmp.name, path)  # Only publish complete bytes. Never replace existing sources.
+    verify(path, entry)
+    return path
+
+
+def inputs(cache, fetch, names=None):
     raw = PLAN.read_bytes()
     if hashlib.sha256(raw).hexdigest() != PIN:
         raise ValueError("Changed input manifest")
-    for name, source in json.loads(raw).items():
+    manifest = json.loads(raw)
+    for name in manifest if names is None else names:
+        source = manifest[name]
         root = cache / name
         for entry in source["files"]:
-            path = root / entry["path"]
-            if fetch and not path.exists():
-                path.parent.mkdir(parents=True, exist_ok=True)
-                with tempfile.NamedTemporaryFile(dir=path.parent) as tmp:
-                    subprocess.run([
-                        "curl", "-q", "-fsSL", "--proto", "=https", "--proto-redir", "=https",
-                        "--max-time", "120", "--max-filesize", str(entry["bytes"]), "-o", tmp.name,
-                        f"https://huggingface.co/datasets/{source['source']}/{entry['path']}",
-                    ], check=True)
-                    verify(Path(tmp.name), entry)
-                    with path.open("xb") as stream:
-                        stream.write(tmp.read())
-            verify(path, entry)
+            get_file(root, source, entry, fetch)
         # Do not silently include additional, unpinned shards.
         for folder in ("meta/episodes", "data"):
             actual = {p.relative_to(root).as_posix() for p in (root / folder).rglob("*.parquet")}
