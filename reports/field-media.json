@@ -1,0 +1,242 @@
+{
+  "schema_version": "bir_field_media_v1",
+  "manifest_sha256": "cfb4f871a5034fa9aa2c684a5c10777a619429e31aee7f1ff2d7943831b8e4ae",
+  "order": [
+    "cache",
+    "stream",
+    "stream",
+    "cache"
+  ],
+  "planned_episodes": 12,
+  "cache_rgb_bytes": 268435456,
+  "stream_limit_rgb_bytes": 134217728,
+  "model_calls": 0,
+  "environment": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "python": "3.13.7",
+    "pillow": "12.3.0",
+    "av": "16.0.1",
+    "flora_revision": "129a2ada74c526ee4692f3d1b111bea6ca19d5b7",
+    "script_sha256": "2cd840dd89fb55d70d9e61f7afc3abcb97dd1b13ff73e2c0fa2472b8ff172e2b",
+    "field_media_sha256": "a0b89fe3e6573f67fee76f857fe8eb19c1d5e342fcf5a5458a19b2f079db8476"
+  },
+  "status": "complete",
+  "episodes": [
+    {
+      "id": "transfer_cube/act/000003",
+      "task": "transfer_cube",
+      "duration_s": 40.65,
+      "windows": 4,
+      "slots": 256,
+      "unique_frames": 163,
+      "mosaic_sha256": "f97b97a3cbf38d52162401daf3cb96007a087a2ea155608d1093afaf6734bda4"
+    },
+    {
+      "id": "transfer_cube/act/000004",
+      "task": "transfer_cube",
+      "duration_s": 40.25,
+      "windows": 4,
+      "slots": 256,
+      "unique_frames": 161,
+      "mosaic_sha256": "b2dd7ffe5452dda02609e2127d0c8468763acbacc953aeb4debfb2cedd982ba6"
+    },
+    {
+      "id": "transfer_cube/act/000005",
+      "task": "transfer_cube",
+      "duration_s": 38.9,
+      "windows": 4,
+      "slots": 256,
+      "unique_frames": 156,
+      "mosaic_sha256": "5f8bc3be848a67053878220595b59730e1c04f8702189b7ebd6ccd0af74ac20b"
+    },
+    {
+      "id": "fold_tea_towel/act/000003",
+      "task": "fold_tea_towel",
+      "duration_s": 53.9,
+      "windows": 5,
+      "slots": 320,
+      "unique_frames": 216,
+      "mosaic_sha256": "292481001c8acfcd888440410d172f27fef74aa25c23f6fe9a53c44e84f2782b"
+    },
+    {
+      "id": "fold_tea_towel/act/000004",
+      "task": "fold_tea_towel",
+      "duration_s": 52.65,
+      "windows": 5,
+      "slots": 320,
+      "unique_frames": 211,
+      "mosaic_sha256": "adab88a99d3f6e9d2408143025cdf1daf7176326b679512fc9f2fec2676687be"
+    },
+    {
+      "id": "fold_tea_towel/act/000005",
+      "task": "fold_tea_towel",
+      "duration_s": 52.05,
+      "windows": 5,
+      "slots": 320,
+      "unique_frames": 209,
+      "mosaic_sha256": "fb2b7bc7f3d530349f61f00577ec587b131e4f535b6899cd338638179925a0e3"
+    },
+    {
+      "id": "insert_candle/act/000003",
+      "task": "insert_candle",
+      "duration_s": 40.05,
+      "windows": 4,
+      "slots": 256,
+      "unique_frames": 161,
+      "mosaic_sha256": "c8920122e924f72f1f2f70078502a999bef643bbdbd483da6f683d1c1e5b7ed1"
+    },
+    {
+      "id": "insert_candle/act/000004",
+      "task": "insert_candle",
+      "duration_s": 20.55,
+      "windows": 2,
+      "slots": 128,
+      "unique_frames": 83,
+      "mosaic_sha256": "9e8bf91c0d771f5b502278b7155c620bd52c09bf4fca01181f36a199bb246bc9"
+    },
+    {
+      "id": "insert_candle/act/000005",
+      "task": "insert_candle",
+      "duration_s": 38.45,
+      "windows": 4,
+      "slots": 256,
+      "unique_frames": 154,
+      "mosaic_sha256": "45b93a95e45fdcfbf5d564229383615957bf2c53231558a7fc4ffae562481ca9"
+    },
+    {
+      "id": "open_lamp_door/act/000003",
+      "task": "open_lamp_door",
+      "duration_s": 23.25,
+      "windows": 2,
+      "slots": 128,
+      "unique_frames": 93,
+      "mosaic_sha256": "44378211e3ff35e2abb6276160e70ff12de96a57cef1af013366b52ac1dbc219"
+    },
+    {
+      "id": "open_lamp_door/act/000004",
+      "task": "open_lamp_door",
+      "duration_s": 23.9,
+      "windows": 2,
+      "slots": 128,
+      "unique_frames": 96,
+      "mosaic_sha256": "d759371a870c00d3b84897e4ef6e515a737b57858122f28bd94fbb4c103e0bdb"
+    },
+    {
+      "id": "open_lamp_door/act/000005",
+      "task": "open_lamp_door",
+      "duration_s": 23.8,
+      "windows": 2,
+      "slots": 128,
+      "unique_frames": 96,
+      "mosaic_sha256": "ca8a4f79d19e3e3ed6f3480695a9e765a6d60e61562bd2f542d0d2f5ce686d8f"
+    }
+  ],
+  "methods": {
+    "cache": {
+      "runs": [
+        {
+          "method": "cache",
+          "wall_s": 32.024319,
+          "peak_rss_mib": 558.08,
+          "cpu_s": 32.008905,
+          "episode_seconds": [
+            2.692931,
+            2.700615,
+            2.589926,
+            4.60826,
+            4.511157,
+            4.692996,
+            2.485325,
+            1.068143,
+            2.502141,
+            1.363506,
+            1.449287,
+            1.35995
+          ]
+        },
+        {
+          "method": "cache",
+          "wall_s": 31.983236,
+          "peak_rss_mib": 558.23,
+          "cpu_s": 31.978498,
+          "episode_seconds": [
+            2.714978,
+            2.681907,
+            2.598847,
+            4.627982,
+            4.464891,
+            4.66728,
+            2.466676,
+            1.060475,
+            2.539723,
+            1.357112,
+            1.443797,
+            1.359484
+          ]
+        }
+      ],
+      "median_s": 32.0037775,
+      "peak_rss_mib": 558.23
+    },
+    "stream": {
+      "runs": [
+        {
+          "method": "stream",
+          "wall_s": 19.691285,
+          "peak_rss_mib": 238.67,
+          "cpu_s": 19.675092,
+          "episode_seconds": [
+            1.711178,
+            1.637432,
+            1.571214,
+            2.547118,
+            2.416636,
+            2.5486,
+            1.536634,
+            0.824816,
+            1.521192,
+            1.109911,
+            1.168978,
+            1.097502
+          ]
+        },
+        {
+          "method": "stream",
+          "wall_s": 19.616039,
+          "peak_rss_mib": 238.34,
+          "cpu_s": 19.615063,
+          "episode_seconds": [
+            1.689275,
+            1.633661,
+            1.572543,
+            2.553319,
+            2.40726,
+            2.542547,
+            1.523021,
+            0.82339,
+            1.506558,
+            1.092268,
+            1.176158,
+            1.095952
+          ]
+        }
+      ],
+      "median_s": 19.653662,
+      "peak_rss_mib": 238.67
+    }
+  },
+  "totals": {
+    "episodes": 12,
+    "source_s": 448.4,
+    "windows": 43,
+    "slots": 2752,
+    "unique_frames": 1799
+  },
+  "identical": true,
+  "stream_peak_rgb_bytes": 119439360,
+  "speedup": 1.628387,
+  "time_saved_pct": 38.589556,
+  "meets_1_5x": true,
+  "failures": []
+}
