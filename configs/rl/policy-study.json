@@ -1,0 +1,18 @@
+{
+  "schema": "bir.policy-study.v1",
+  "collection": "robomimic/robomimic_datasets",
+  "revision": "74fa018461f479cd9fd15b924a16103012096203",
+  "tasks": {
+    "lift": {"sha256": "d8bc0de2ca48d0b834ab36561182182d101f4e84bfcec365291ec7acf12124dd", "reset_base": 71000},
+    "can": {"sha256": "c4a34c837913446d295c6ca38f2b31888d69812198478af470ecb84a99e9f7d7", "reset_base": 72000}
+  },
+  "arms": ["all", "random", "short"],
+  "selection": "shortest-half-per-xy-third",
+  "train_seeds": [11, 22, 33, 44],
+  "trials_per_seed": 4,
+  "horizon": 500,
+  "updates": 10000,
+  "batch_size": 100,
+  "sampler_offset": 200000,
+  "minimum_winning_seeds": 3
+}

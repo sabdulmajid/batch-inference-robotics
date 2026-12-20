@@ -2,13 +2,15 @@
 
 ## Mission and authority
 
-Active phase is the physical robot evaluation in docs/FIELD_PROTOCOL.md.
+Active phase is the local CPU policy study in docs/POLICY_STUDY.md.
+Preserve docs/FIELD_PROTOCOL.md and distinguish physical recordings from simulator trials.
 Preserve earlier experiments, native annotations, review history and RL export.
 Use real recorded trajectories. Keep simulated fixtures out of headline results.
 The CUDA LeRobot reader and native three-camera FLORA validation are
 complete. See docs/ROBOT_HARDWARE.md. The project used all 19 GPU
 submissions and 20.129722 of 24 GPU-hours. Keep GPU work paused unless
 the user explicitly authorizes a new budget. Carry the ledger forward.
+Only local CPU behavior cloning and simulator evaluation are authorized for this study.
 Do not submit training, Rewarder or further annotation jobs.
 
 Work autonomously on routine implementation, dependency setup, bounded experiments, debugging, review, commits, and pushes within the user's launch authorization and configs/resource_policy.yaml. Respect actual account, filesystem, scheduler, and host-tool restrictions.

@@ -1,5 +1,11 @@
 # Project status
 
+## Policy data selection
+
+The [fixed study](POLICY_STUDY.md) compares three training sets on two
+robomimic simulator tasks. Both CPU pilots completed. The 96 final trials
+are pending. GPU and remote CPU use remain unchanged.
+
 ## Robot hardware validation
 
 - The first three-card attempt ran out of memory during Captioner generation.
