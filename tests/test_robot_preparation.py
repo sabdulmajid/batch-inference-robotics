@@ -152,3 +152,21 @@ def test_robot_stream_rejects_one_camera_before_model_setup(tmp_path):
     with pytest.raises(ValueError, match="three-camera"):
         execute_run(args, time.monotonic())
     assert not run.exists()
+
+
+def test_same_host_reference_preserves_platform_difference_and_workload(monkeypatch):
+    from scripts import field_stream_check as check
+
+    reference = json.loads(check.REFERENCE.read_text())["episodes"]
+    linux = [dict(row, mosaic_sha256="0" * 64) for row in reference]
+    monkeypatch.setattr(check, "get_jobs", lambda *a, **k: [{} for _ in reference])
+    monkeypatch.setattr(check, "run_pass", lambda *args: {"episodes": linux})
+    monkeypatch.setattr(check, "NativeBackend", lambda *a, **k: SimpleNamespace(close=lambda: None))
+    monkeypatch.setattr(check, "check_episode", lambda b, j, e: dict(e, hits=e["windows"], fallbacks=0))
+    result = check.check(None, None, local_reference=True)
+    assert result["published_mosaic_matches"] == 0
+    assert result["hits"] == 43 and result["slots"] == 2752
+    assert "published_mosaic_matches" not in check.check(None, None)
+    linux[0]["slots"] -= 1
+    with pytest.raises(ValueError, match="Workload"):
+        check.check(None, None, local_reference=True)

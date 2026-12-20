@@ -15,9 +15,9 @@ from bir.native import NativeBackend, UPSTREAM_COMMIT
 from bir.manifest import canonical_json
 
 if __package__:
-    from .field_media import PIN, digest, get_jobs
+    from .field_media import PIN, digest, get_jobs, run_pass
 else:
-    from field_media import PIN, digest, get_jobs
+    from field_media import PIN, digest, get_jobs, run_pass
 
 
 REFERENCE = Path(__file__).resolve().parents[1] / "reports/field-media.json"
@@ -67,23 +67,40 @@ def check_episode(backend, job, expected):
                 mosaic_sha256=signature.hexdigest())
 
 
-def check(root, source):
+def check(root, source, *, local_reference=False):
     if digest(REFERENCE) != REFERENCE_SHA:
         raise ValueError("Published media reference changed")
     reference = json.loads(REFERENCE.read_text())
     jobs = get_jobs(root, download=False)
+    published = reference["episodes"]
+    expected_rows = published
+    if local_reference:
+        # SIMD color conversion in the native decoder can vary by platform.
+        # Compare the two paths on the same host and disclose any cross-host drift.
+        expected_rows = run_pass(source, jobs, "cache", True)["episodes"]
+        for prior, current in zip(published, expected_rows, strict=True):
+            if any(prior[key] != current[key] for key in
+                   ("id", "windows", "slots", "unique_frames", "duration_s")):
+                raise ValueError("Workload differs from the pinned reference")
     backend = NativeBackend(source, preparation_mode="robot-stream")
     try:
         rows = [check_episode(backend, job, expected)
-                for job, expected in zip(jobs, reference["episodes"], strict=True)]
+                for job, expected in zip(jobs, expected_rows, strict=True)]
     finally:
         backend.close()
-    return dict(schema="bir.field.stream-check.v1", boundary="predictor_before_processor",
+    report = dict(schema="bir.field.stream-check.v1", boundary="predictor_before_processor",
                 flora_revision=UPSTREAM_COMMIT, manifest_sha256=PIN, reference_sha256=REFERENCE_SHA,
                 adapter_sha256=digest(Path(robot_preparation.__file__)), model_calls=0,
                 episodes=len(rows), hits=sum(e["hits"] for e in rows),
                 fallbacks=sum(e["fallbacks"] for e in rows), slots=sum(e["slots"] for e in rows),
                 results=rows)
+    if local_reference:
+        import av, platform
+        report.update(comparison="same_host_native_cache", platform=platform.system(),
+                      architecture=platform.machine(), av=av.__version__,
+                      published_mosaic_matches=sum(a["mosaic_sha256"] == b["mosaic_sha256"]
+                                                   for a, b in zip(published, rows, strict=True)))
+    return report
 
 
 def write_manifest(root, path):
@@ -104,12 +121,14 @@ if __name__ == "__main__":
     parser.add_argument("--source", type=Path, default=Path("third_party/Flora"))
     parser.add_argument("--root", type=Path, default=Path(".local/field-media/media"))
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--local-reference", action="store_true",
+                        help="Compare exact images with the native decoder on this host and report cross-host differences")
     parser.add_argument("--manifest", type=Path,
                         help="Also write a ready-to-inspect manifest for the first verified recording")
     args = parser.parse_args()
     if args.manifest and (args.manifest.exists() or args.manifest.resolve() == args.output.resolve()):
         parser.error("Use separate new paths for the CPU report and input manifest")
-    report = check(args.root, args.source)
+    report = check(args.root, args.source, local_reference=args.local_reference)
     with args.output.open("x") as out:
         out.write(json.dumps(report, indent=2) + "\n")
     if args.manifest:
