@@ -7,9 +7,14 @@ the original cube recording. The new condition is experimental.
 The CPU test at 11,426 tokens produced identical output and final state.
 Peak process memory was 2.97 GiB for the stock operator and 1.83 GiB for
 the new operator. This result covers one operation with generated inputs.
-The Linux replay and three-card GPU validation are pending. The study
-starts from 20.129722 GPU-hours and 19 cumulative submissions. The cap
-is now 22 for this test only. The 24 GPU-hour limit is unchanged.
+The Linux replay and the three-card GPU pilot are pending. The pilot
+uses [the frozen code](https://github.com/sabdulmajid/batch-inference-robotics/tree/d6c4eae)
+on the original cube transfer. It must reproduce six model inputs and
+two captions. No GPU memory reduction has been established.
+
+The pilot is submission 20 of 22. Prior use was 20.129722 GPU-hours.
+The pilot reserves 1 GPU-hour. We protect another 1.20 GPU-hours and
+one submission for reproduction. The 24 GPU-hour limit is unchanged.
 
 The CPU suite passed 404 tests. The two skipped policy tests passed in
 the separate trainer environment. All 39 web tests passed. Earlier
@@ -55,11 +60,10 @@ behavior cloning policy on two simulator tasks.
   playback, seeking, file checks and downloads without signing in.
 - The hardware update passed 343 Python tests and 38 web tests.
   The installed wheel produced the same static build as the checkout.
-- GPU validation is closed. Cumulative use is 20.129722 of 24 GPU-hours,
+- This earlier validation closed at 20.129722 of 24 GPU-hours,
   19 of 19 GPU submissions and 5.335556 of 32 CPU-only core-hours.
-  There are no active allocations or reservations. No further GPU
-  submissions are authorized. Rewarder and policy training were outside
-  this validation.
+  All allocations for that study ended. It excluded Rewarder and
+  policy training.
 
 ## Version 0.5.0 · Recorded rollout walkthrough (historical)
 

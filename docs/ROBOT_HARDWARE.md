@@ -168,9 +168,10 @@ and one submission until the pilot established the reproduction cost.
 We charged **1.56583 GPU-hours** for this validation. This includes failures,
 idle time, and checks outside the annotation commands. The two CPU-only
 allocations used four cores for 11 seconds (failed) and 260 seconds
-(completed). Cumulative use is **20.12972 of 24 GPU-hours**, **19 of 19 GPU
+(completed). At the end of this study, cumulative use was **20.12972 of 24 GPU-hours**, **19 of 19 GPU
 submissions** and **5.33556 of 32 CPU-only core-hours**. All allocations
-are closed. The project used no paid services.
+for that study ended. See [current status](STATUS.md) for the later
+three-card experiment. The project used no paid services.
 
 ## Configuration notes
 
