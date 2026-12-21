@@ -44,8 +44,8 @@ on one device does not guarantee identical results on other devices.
    first GDN. Compare the rule output, final state and projected output
    byte for byte. Stop before the first feed-forward layer. Preserve any
    input mismatch. This test cannot generate captions.
-3. GPU validation requires a revised submission budget. Use three
-   same-node RTX 3090s, batch one and 4 GiB placement headroom. Run
+3. Use three same-node RTX 3090s, batch one and 4 GiB placement
+   headroom. Request expandable CUDA segments in all three jobs. Run
    TempSeg and Captioner on the original cube trial first. Verify
    allocation, per-device memory, native inputs and both captions.
    If admitted, compare the stock rule with expandable CUDA segments
@@ -62,6 +62,14 @@ on one device does not guarantee identical results on other devices.
    duration. Charge the entire allocation separately. Do not infer a
    speedup or cost reduction from historical timings or card count.
    If the simpler stock setup succeeds, report it as an alternative.
+
+The Linux replay checks the first layer independently. Only the GPU
+pilot can test complete caption generation. The project allows three
+more GPU submissions for this study. The maximum requests are 20 minutes
+for the pilot, 30 for the pair and 24 for reproduction. With three cards
+these total 3.70 GPU-hours. Prior use was 20.129722 of 24 GPU-hours.
+Protect the reproduction slot and 1.20 GPU-hours before the pilot.
+Check the budget again with measured pilot costs before the pair.
 
 No changes to the original policy study, selection rules or benchmark
 results are part of this experiment.
@@ -136,7 +144,7 @@ python scripts/field_gdn_replay.py --source "$FLORA_SOURCE" \
 
 ## GPU validation procedure
 
-This procedure is pending. Use the full source checkout and the
+Use the full source checkout and the
 [native environment](QUICKSTART.md#prepare-the-native-environment-and-hardware).
 Use a fresh directory for each run. A change to any engine source file
 or the condition invalidates the resume contract. Old runs can still
@@ -148,6 +156,8 @@ allocation. The wrappers measure inference and do not submit jobs.
 ```sh
 set -eu
 export PYTHONPATH="$PWD/src"
+unset PYTORCH_CUDA_ALLOC_CONF PYTORCH_NO_CUDA_MEMORY_CACHING
+export PYTORCH_ALLOC_CONF=expandable_segments:True
 D=.local/gdn-pilot
 mkdir "$D"
 python scripts/field_sample.py --count 1 --output "$D/inputs.jsonl"

@@ -5,8 +5,9 @@
 Active work is the FLORA Captioner memory experiment in docs/FLORA_MEMORY.md.
 Preserve the previous policy study, all old results and review history.
 Keep the experimental robot-bounded path opt-in. Preserve native defaults.
-The last hardware study consumed 19 of 19 submissions and 20.129722 of
-24 GPU-hours. GPU work requires an explicitly revised budget. Carry
+The last hardware study ended at 19 submissions and 20.129722 of
+24 GPU-hours. Only the three-card FLORA memory test may use slots
+20 through 22. Reserve one for final reproduction. Carry
 forward the project ledger. Keep substantial remote CPU work in SLURM.
 Do not start policy training or Rewarder experiments in this phase.
 

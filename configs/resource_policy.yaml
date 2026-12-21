@@ -10,8 +10,8 @@ coordination:
   scheduler_poll_interval_seconds: 120
 gpu:
   total_allocated_gpu_hours: 24
-  # Hardware validation only. Carry forward the first 16 submissions and all hours.
-  max_gpu_submissions: 19
+  # Slots 20 through 22 are for the FLORA three-card memory test only.
+  max_gpu_submissions: 22
   max_gpus_per_job: 4
   max_nodes_per_gpu_job: 1
   multi_gpu_allowed_for: "documented native model placement or measured batching need"
