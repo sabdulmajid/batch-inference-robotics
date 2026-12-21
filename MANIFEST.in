@@ -8,4 +8,4 @@ recursive-include web *.html *.js *.css *.md *.json *.mp4
 recursive-include docs *.md *.jpg *.png *.gif
 recursive-include reports *.json
 include LICENSE* THIRD_PARTY_NOTICES.md README.md
-include manifests/field-*.json scripts/field_*.py scripts/policy_*.py
+include manifests/field-*.json scripts/field_*.py scripts/benchmark_gdn.py scripts/policy_*.py
