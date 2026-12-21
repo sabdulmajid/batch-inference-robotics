@@ -32,7 +32,7 @@ The browser plays saved results without an account or GPU.
 |---|---|
 | Three physical robot attempts on four RTX 3090s | [Five captions in 280.31 s](docs/ROBOT_HARDWARE.md). Streaming and cached runs agreed on all 13 model inputs, intervals and captions. The time difference was 1.27% in one pair. |
 | Resume after completion | The engine restored all six stages in 1.32 s on CPU with zero new model calls. |
-| Same cube video on three RTX 3090s | The [three-card pilot](docs/FLORA_MEMORY.md#three-card-pilot) finished the recording that previously ran out of memory. All six model inputs, both captions and their intervals matched the four-card reference. The pilot also requested expandable CUDA segments. |
+| Same cube video on three RTX 3090s | The [three-card pilot](docs/FLORA_MEMORY.md#three-card-pilot) finished the recording that previously ran out of memory. All six model inputs, both captions and their intervals matched the four-card reference. The pilot also requested expandable CUDA segments. A separate [CPU check](docs/FLORA_MEMORY.md#cpu-evidence) found different first-layer values at the byte level. |
 
 The engine keeps each model loaded across recordings. It prepares the
 next video window while the GPU processes the current one. On 12 real

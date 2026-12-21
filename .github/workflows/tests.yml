@@ -24,7 +24,7 @@ jobs:
           python-version: '3.12'
       - run: pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -e . transformers==5.8.1 pytest==8.4.2
-      - run: python -m pytest -q tests/test_bounded_gdn.py
+      - run: python -m pytest -q tests/test_bounded_gdn.py tests/test_gdn_replay.py
       - run: python scripts/benchmark_gdn.py
   web-and-wheel:
     runs-on: ubuntu-latest

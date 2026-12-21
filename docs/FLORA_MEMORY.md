@@ -103,6 +103,29 @@ results are part of this experiment.
 
 ## CPU evidence
 
+**The real Linux replay failed the byte-for-byte check.** The
+[recorded result](../reports/field-gdn-replay.json) used
+[revision b752b72](https://github.com/sabdulmajid/batch-inference-robotics/tree/b752b72).
+The processor produced the same input digest as the first cube caption
+in the GPU pilot. It contained 11,426 tokens, including 10,296 video
+tokens. The stock and bounded runs used the same input to the first
+Gated DeltaNet layer and separate empty caches.
+
+The rule output, final recurrent state and projected output were finite.
+Each had a different hash between the two runs. The report was written
+before the program exited with code 1. It records no error magnitudes.
+The run used four CPU cores for 2,182 seconds, or 2.424444 core-hours.
+It stopped before generating any text. The GPU pilot measured agreement
+of inputs, plans and captions. It did not compare internal layer values.
+
+The follow-up diagnostic repeats the stock layer to check stability.
+It compares the five rule inputs and measures differences in query and
+key normalization. It counts unequal bit patterns and unequal numerical
+values separately, then reports the maximum absolute error and the L2
+norm of the difference divided by the stock L2 norm. The diagnostic
+preserves the exact check. No numerical tolerance can turn a failure
+into a pass.
+
 The [operator report](../reports/field-gdn-cpu.json) compares one
 cold call per process using generated tensors. The shape was
 `[1, 11426, 48, 128]`. The macOS Arm64 process peaked at **2.97 GiB**
@@ -115,14 +138,17 @@ operation. They give no GPU memory or end-to-end speed estimate.
 found a BF16 mismatch on a 2,049-token test. The initial implementation
 left one token in the last window. The revised split is 1,984 + 65.
 The check still requires exact equality. All five recorded caption
-lengths keep the original splits. The queued Linux first-layer replay
-uses the earlier code at `b752b72` with the same 11,426-token split.
+lengths keep the original splits. The real Linux replay used five windows of
+2,048 tokens and a final window of 1,186. The short-tail change leaves
+these boundaries unchanged.
+
 The [initial Mac run](../reports/field-gdn-cpu-initial.json) measured
 3.75 and 1.87 GiB. The variation between runs limits the precision of
 these process measurements.
 
-The [recorded-video check](../reports/field-reuse-macos.json) explains
-why we did not add a Captioner image cache. Of 240 frame positions,
+The [Linux](../reports/field-reuse-linux.json) and
+[Mac](../reports/field-reuse-macos.json) video checks gave the same reuse
+counts. Of 240 frame positions,
 13 reused a source index from an earlier request. Only five had matching
 normalized RGB pixels. None of 120 consecutive pairs or nine complete
 video blocks repeated across requests. The existing TempSeg stream
@@ -168,6 +194,11 @@ python scripts/field_gdn_replay.py --source "$FLORA_SOURCE" \
   --root .local/field-media/media --checkpoint "$FLORA_MODEL_CACHE/captioner" \
   --output .local/gdn-first-layer.json
 ```
+
+The script writes the report before exiting nonzero on a mismatch.
+To quantify the differences, add `--diagnose` and select a fresh output
+path. Use the same host, thread count and checkpoint. Compare the input
+and stock hashes across reports before relating their measurements.
 
 ## GPU validation procedure
 
