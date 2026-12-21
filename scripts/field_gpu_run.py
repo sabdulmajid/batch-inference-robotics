@@ -17,6 +17,7 @@ from time import monotonic
 from bir.cli import ROBOT_CONDITIONS, atomic_json
 from bir.manifest import file_sha256
 from bir.resource_ledger import reject_restarted_execution
+from bir.workflow import digest
 
 
 def sample(devices, done, report):
@@ -44,6 +45,16 @@ def sample(devices, done, report):
                 r["sample_errors"] += 1
             return
         done.wait(2)
+
+
+def allocator_settings(torch):
+    # Both spellings can affect allocator behaviour. Do not export raw settings.
+    options = {k: os.getenv(k) for k in ("PYTORCH_ALLOC_CONF", "PYTORCH_CUDA_ALLOC_CONF",
+                                        "PYTORCH_NO_CUDA_MEMORY_CACHING")}
+    return dict(backend=torch.cuda.get_allocator_backend(), settings_sha256=digest(options),
+                expandable_segments_requested=(options["PYTORCH_ALLOC_CONF"] == "expandable_segments:True"
+                    and options["PYTORCH_CUDA_ALLOC_CONF"] is None
+                    and options["PYTORCH_NO_CUDA_MEMORY_CACHING"] is None))
 
 
 def execute(args):
@@ -84,7 +95,7 @@ def execute(args):
             total = row.pop("utilization_sum")
             row["mean_utilization_pct"] = round(total / row["samples"], 2) if row["samples"] else None
         atomic_json(args.output, dict(schema="bir.field.gpu.v1", condition=args.condition,
-                    cli_exit=code, cli_seconds=wall, gpu_memory=stats))
+                    cli_exit=code, cli_seconds=wall, gpu_memory=stats, allocator=allocator_settings(torch)))
 
 
 def main():

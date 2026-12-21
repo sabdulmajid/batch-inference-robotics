@@ -120,7 +120,7 @@ def test_annotation_and_failed_request_take_independent_counter_snapshots(sessio
 
     def caption_three(*args, **kwargs):
         session.load("captioner")
-        return [dict(start_s=0, end_s=1, caption=backend.pipeline.generate())], []
+        return [dict(start_s=0, end_s=1, caption=backend.pipeline.generate())], [{}]
 
     backend.pipeline = SimpleNamespace(generate=generate, caption_three=caption_three)
     metadata = dict(profile="YAM", yam32=False, instruction_sha256="test", duration_s=1, input_sha256={})
@@ -131,6 +131,10 @@ def test_annotation_and_failed_request_take_independent_counter_snapshots(sessio
     result = backend.caption(prepared, segment)
     with pytest.raises(RuntimeError, match="failed generation"):
         backend.caption(prepared, segment)
+    backend.pipeline.caption_three = lambda *a, **kw: (
+        [dict(start_s=0, end_s=1, caption="", status="unsupported_target_frames")], [])
+    skipped = backend.caption(prepared, segment)
+    assert "bounded_gdn" not in skipped["engine"]
     assert result["engine"]["mode"] == "bounded_gdn_v1"
     assert result["engine"]["bounded_gdn"] == {"calls": [1]}
     assert [(r["status"], r["bounded_gdn"]["calls"]) for event, r in events if event == "native_request_end"] == [

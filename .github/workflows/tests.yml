@@ -15,6 +15,17 @@ jobs:
           git clone https://github.com/NVIDIA/Flora.git third_party/Flora
           git -C third_party/Flora checkout --detach 129a2ada74c526ee4692f3d1b111bea6ca19d5b7
       - run: pytest -q
+  gdn-cpu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -e . transformers==5.8.1 pytest==8.4.2
+      - run: python -m pytest -q tests/test_bounded_gdn.py
+      - run: python scripts/benchmark_gdn.py
   web-and-wheel:
     runs-on: ubuntu-latest
     steps:
@@ -46,5 +57,8 @@ jobs:
           test -f /tmp/bir-resources/scripts/field_loader.py
           test -f /tmp/bir-resources/scripts/field_demo.py
           test -f /tmp/bir-resources/scripts/field_stream_check.py
+          test ! -e /tmp/bir-resources/scripts/__pycache__
+          test -f /tmp/bir-resources/scripts/benchmark_gdn.py
+          test -f /tmp/bir-resources/scripts/field_gdn_replay.py
           test -s /tmp/bir-resources/docs/images/rollout-walkthrough.gif
           test ! -e /tmp/bir-public/examples

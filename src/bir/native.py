@@ -404,7 +404,9 @@ class NativeBackend:
                     0 <= row['start_s'] < row['end_s'] <= prepared.metadata['duration_s'] + 0.001):
                 raise RuntimeError('Native pipeline returned an invalid caption interval')
         caption_elapsed = time.monotonic() - started
-        gdn = self._gdn_snapshot('caption')
+        # Do not attribute a preceding episode's counters to an episode
+        # for which the upstream planner could not prepare any caption.
+        gdn = self._gdn_snapshot('caption') if audit else {}
         return {
             'schema_version': 'flora_demo_annotation_v1', 'duration_s': prepared.metadata['duration_s'],
             'segments': captions, 'elapsed_s': segmentation['elapsed_s'] + caption_elapsed,

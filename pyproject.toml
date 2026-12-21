@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "batch-inference-robotics"
-version = "0.5.0"
-description = "LeRobot dataset inspection, physical rollout evaluation and FLORA video annotations"
+version = "0.6.0"
+description = "Offline NVIDIA FLORA inference and timestamped robot video annotations"
 requires-python = ">=3.11"
 dependencies = ["PyYAML==6.0.3"]
 

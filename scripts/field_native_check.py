@@ -277,7 +277,7 @@ def verify(directory, export, condition, gpu_report=None):
                                 bounded=bounded))
     require(len({r["placement_sha256"] for r in episodes}) == 1, "Placement changed across episodes")
     result = dict(condition=condition, episodes=episodes, export_sha256=file_sha256(export),
-                  shared_contract_sha256=digest({k: v for k, v in contract.items() if k != "condition"}),
+                  shared_contract_sha256=digest({k: v for k, v in contract.items() if k not in ("condition", "bounded_gdn")}),
                   workload_sha256=digest(frozen), cli_workflow_s=seconds(summary["total_cli_workflow_s"]),
                   captions=len(labels), native_inputs=sum(e["native_inputs"] for e in episodes))
     if bounded:
@@ -301,6 +301,15 @@ def verify(directory, export, condition, gpu_report=None):
                 and all("3090" in d["model"] and 0 < d["peak_allocated_bytes"] <= d["peak_reserved_bytes"]
                         for d in gpu["gpu_memory"]) and gpu["allocated_gpu_seconds"] == expected_devices * wall,
                 "GPU receipt does not describe a completed multi-GPU run")
+        if bounded or "allocator" in gpu:
+            alloc = gpu.get("allocator", {})
+            require(alloc.get("backend") in ("native", "cudaMallocAsync")
+                    and re.fullmatch("[0-9a-f]{64}", alloc.get("settings_sha256", ""))
+                    and type(alloc.get("expandable_segments_requested")) is bool
+                    and all(0 < d["samples"] and d["sample_errors"] == 0 and
+                            d["peak_reserved_bytes"] <= d["total_bytes"] for d in gpu["gpu_memory"]),
+                    "Missing allocator or device telemetry")
+            result.update(allocator=alloc, devices=gpu["gpu_memory"])
         result.update(subprocess_seconds=wall, gpu_capacity_seconds=expected_devices * wall,
                       gpu_report_sha256=file_sha256(gpu_report))
     return result
@@ -313,6 +322,16 @@ def compare(candidate, baseline):
     matches = {k.removesuffix("_sha256"): all(a[k] == b[k] for a, b in
                zip(candidate["episodes"], baseline["episodes"], strict=True)) for k in fields}
     result = dict(matches=matches, compatible=all(matches.values()))
+    if "allocator" in candidate or "allocator" in baseline:
+        require(candidate.get("allocator") == baseline.get("allocator"),
+                "Mismatched or unknown CUDA allocator settings")
+    if candidate["condition"] == "robot-bounded":
+        expected = dict(PYTORCH_ALLOC_CONF="expandable_segments:True", PYTORCH_CUDA_ALLOC_CONF=None,
+                        PYTORCH_NO_CUDA_MEMORY_CACHING=None)
+        require(baseline["condition"] == "robot-stream" and
+                candidate.get("allocator") == dict(backend="native", settings_sha256=digest(expected),
+                                                  expandable_segments_requested=True),
+                "Expected the stock streaming control with expandable segments requested in both processes")
     if result["compatible"] and "subprocess_seconds" in baseline and "subprocess_seconds" in candidate:
         result["baseline_over_candidate_time"] = baseline["subprocess_seconds"] / candidate["subprocess_seconds"]
     return result
@@ -346,9 +365,12 @@ def compare_bounded(candidate):
                                        for a, b in pairs for kind in MODELS))
     count = len(rows[0]["parameter_bytes_by_device"]["captioner"])
     headroom = candidate["headroom_gib"]
+    target = count == 3 and headroom == 4
+    measured = target and all(matches.values()) and bool(candidate.get("gpu_report_sha256"))
     return dict(compatible=all(matches.values()), matches=matches, scope="pilot" if pilot else "sample",
+                measured_target_pass=measured, full_sample_pass=measured and not pilot,
                 reference_sha256=HARDWARE_PIN, reference_condition=reference["condition"],
-                target_three_gpus_4_gib=count == 3 and headroom == 4,
+                target_three_gpus_4_gib=target,
                 placement_changed=rows[0]["placement_sha256"] != reference["episodes"][0]["placement_sha256"],
                 gpu_count_delta=count - len(reference["devices"]),
                 headroom_gib_delta=headroom - reference["headroom_gib"])
@@ -362,7 +384,13 @@ def main(argv=None):
     parser.add_argument("--baseline-gpu-report", type=Path, help="Baseline field_gpu_run.py receipt")
     parser.add_argument("--bounded", action="store_true",
                         help="Verify robot-bounded content against the published robot-stream run")
+    parser.add_argument("--stock-dir", type=Path, help="Fresh same-hardware robot-stream run to compare with --bounded")
+    parser.add_argument("--stock-export", type=Path)
+    parser.add_argument("--stock-gpu-report", type=Path)
     args = parser.parse_args(argv)
+    stock = (args.stock_dir, args.stock_export, args.stock_gpu_report)
+    if any(stock) and not (args.bounded and all(stock) and args.gpu_report):
+        parser.error("Use --bounded, both GPU receipts, --stock-dir and --stock-export together")
     if args.bounded and (args.baseline_dir or args.baseline_export or args.baseline_gpu_report):
         parser.error("--bounded uses the frozen four-card reference. Omit baseline options.")
     if bool(args.baseline_dir) != bool(args.baseline_export):
@@ -375,6 +403,11 @@ def main(argv=None):
                                    "robot-bounded" if args.bounded else "robot-stream", args.gpu_report))
     if args.bounded:
         report["comparison"] = compare_bounded(report["candidate"])
+        if args.stock_dir:
+            report["stock"] = verify(args.stock_dir, args.stock_export, "robot-stream", args.stock_gpu_report)
+            # Only compare times between fresh conditions after historical fidelity passes.
+            if report["comparison"]["full_sample_pass"]:
+                report["matched"] = compare(report["candidate"], report["stock"])
     elif args.baseline_dir:
         report["baseline"] = verify(args.baseline_dir, args.baseline_export, "optimized", args.baseline_gpu_report)
         report["comparison"] = compare(report["candidate"], report["baseline"])
@@ -382,6 +415,10 @@ def main(argv=None):
         stream.write(json.dumps(report, indent=2, allow_nan=False) + "\n")
     if "comparison" in report and not report["comparison"]["compatible"]:
         raise SystemExit("Native comparison differs. See the saved report.")
+    if args.bounded and not report["comparison"]["measured_target_pass"]:
+        raise SystemExit("Content matches, but the three-card configuration and measurement are required.")
+    if args.stock_dir and not report.get("matched", {}).get("compatible"):
+        raise SystemExit("Missing full sample or incompatible fresh stock comparison.")
 
 
 if __name__ == "__main__":

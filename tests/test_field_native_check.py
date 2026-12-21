@@ -292,3 +292,46 @@ def test_bounded_cli_rejects_conflicts_and_saves_differences(run, tmp_path):
     with pytest.raises(SystemExit, match="comparison differs"):
         check.main(args)
     assert not json.loads(output.read_text())["comparison"]["compatible"]
+
+
+def test_bounded_hardware_requires_receipt_and_explicit_target():
+    report = json.loads(check.asset_path("reports/field-hardware.json").read_text())
+    ref = report["paired"]["candidate"]
+    candidate = dict(ref, condition="robot-bounded", runtime_sha256=check.digest(ref["runtime"]))
+    assert not check.compare_bounded(candidate)["measured_target_pass"]
+    for row in candidate["episodes"]:
+        weights = row["parameter_bytes_by_device"]["captioner"]
+        weights["cuda:2"] += weights.pop("cuda:3")
+    candidate["headroom_gib"] = 4
+    assert check.compare_bounded(candidate)["full_sample_pass"]
+    candidate.pop("gpu_report_sha256")
+    assert not check.compare_bounded(candidate)["measured_target_pass"]
+
+
+def test_fresh_pair_requires_matching_allocator_and_placement(monkeypatch):
+    from types import SimpleNamespace
+    from scripts.field_gpu_run import allocator_settings
+
+    torch = SimpleNamespace(cuda=SimpleNamespace(get_allocator_backend=lambda: "native"))
+    for key in ("PYTORCH_CUDA_ALLOC_CONF", "PYTORCH_ALLOC_CONF", "PYTORCH_NO_CUDA_MEMORY_CACHING"):
+        monkeypatch.delenv(key, raising=False)
+    settings = allocator_settings(torch)
+    monkeypatch.setenv("PYTORCH_ALLOC_CONF", "expandable_segments:True")
+    expanded = allocator_settings(torch)
+    assert expanded["expandable_segments_requested"] and expanded != settings
+    ref = json.loads(check.asset_path("reports/field-hardware.json").read_text())["paired"]["candidate"]
+    a, b = dict(ref, allocator=expanded, condition="robot-bounded"), dict(ref, allocator=settings)
+    with pytest.raises(ValueError, match="expandable segments"):
+        check.compare(dict(a, allocator=settings), b)
+    with pytest.raises(ValueError, match="allocator"):
+        check.compare(a, b)
+    with pytest.raises(ValueError, match="allocator"):
+        check.compare(a, ref)
+    assert check.compare(a, dict(b, allocator=expanded))["compatible"]
+
+
+def test_bounded_fresh_control_options_require_all_receipts(tmp_path):
+    with pytest.raises(SystemExit) as exc:
+        check.main(["--bounded", "--stock-dir", str(tmp_path), "--run-dir", str(tmp_path),
+                    "--export", "sample.jsonl", "--output", "check.json"])
+    assert exc.value.code == 2
