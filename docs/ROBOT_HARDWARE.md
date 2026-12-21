@@ -1,5 +1,8 @@
 # Three-camera FLORA hardware validation
 
+This report covers the original four-GPU implementation. The
+[three-GPU study](FLORA_MEMORY.md) uses these same recordings and labels.
+
 [Play the recordings](https://flora-rollout-review.aymanftw.chatgpt.site/#gpu) · [Predictions](../reports/field-captions.json) · [Dataset labels](../reports/field-outcomes.json) · [Measurements](../reports/field-hardware.json)
 
 ## What to check in the video

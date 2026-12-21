@@ -109,10 +109,11 @@ It contains absolute paths and hashes. Generate it where the files reside.
 the [native environment and model checks](QUICKSTART.md#prepare-the-native-environment-and-hardware)
 with this version of `bir`. Use four RTX 3090s for the
 [robot check](ROBOT_HARDWARE.md). The earlier three-card setup ran out of
-memory on the first cube transfer caption.
+memory on the first cube transfer caption. For three cards, see the
+[bounded rule and its limits](FLORA_MEMORY.md).
 
 ```sh
-bir annotate --source third_party/Flora --manifest .local/robot.jsonl \
+bir annotate --source "$FLORA_SOURCE" --manifest .local/robot.jsonl \
   --run-dir .local/robot-run --condition robot-stream --captioner-headroom-gib 8
 bir status --run-dir .local/robot-run
 bir export --run-dir .local/robot-run --output .local/robot-labels.jsonl

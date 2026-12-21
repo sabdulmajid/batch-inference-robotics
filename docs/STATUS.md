@@ -2,15 +2,17 @@
 
 ## FLORA Captioner memory
 
-The [three-card pilot](FLORA_MEMORY.md#three-card-pilot) completed the
-original cube transfer on three RTX 3090s. All six inputs, both captions,
-intervals and frame plans matched the four-card reference. Both stages
-resumed on CPU with zero model calls. The run also requested expandable
-CUDA segments. A separate comparison tests the effect of windowing.
+The [three-GPU comparison](FLORA_MEMORY.md#three-recording-comparison)
+finished. The original rule ran out of memory on all three caption
+stages. The bounded run matched all 13 inputs, five captions, intervals
+and plans from the four-GPU reference. The isolated CPU resume restored
+six stages with zero new model calls. The job retained the control's
+failure. The exact layer map for that process is unavailable.
 
-The pilot used 0.250833 GPU-hours. Cumulative use is 20.380556 of 24.
-The three-recording comparison is submission 21 of 22. It reserves 1.50
-GPU-hours. One slot and 1.20 GPU-hours remain protected for reproduction.
+The pilot used 0.250833 GPU-hours and the comparison used 0.701667.
+Cumulative use is 21.082222 of 24 GPU-hours. The final independent
+reproduction reserves 1.20 GPU-hours. All 22 submission slots are used.
+
 The [Linux first-layer replay](FLORA_MEMORY.md#cpu-evidence) failed
 exact agreement on the real 11,426-token input. All three result hashes
 differed. The [diagnostic](../reports/field-gdn-diagnostic.json) reproduced
@@ -19,9 +21,9 @@ changed 193,104 of 58,501,120 projected values. The two CPU runs used
 2.424444 and 2.927778 core-hours. Cumulative CPU-only use is 10.687778
 of 32 core-hours. GPU caption agreement remains a separate result.
 
-The CPU suite passed 404 tests. The two skipped policy tests passed in
-the separate trainer environment. All 39 web tests passed. Earlier
-results below retain their scope.
+The CPU suite passed 426 tests. It skipped two optional trainer tests
+that require robomimic. The packaged evidence check also passed.
+Earlier results below retain their scope.
 
 ## Policy data selection
 

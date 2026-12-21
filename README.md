@@ -5,7 +5,12 @@ Give the engine an overhead video and two wrist videos per attempt.
 It runs NVIDIA FLORA, saves each stage and exports one JSONL record
 per interval. Each record identifies the source videos and the model output.
 
-[**Watch a real cube transfer attempt**](https://flora-rollout-review.aymanftw.chatgpt.site/#gpu) · [Read the labels](reports/field-labels.json) · [Check the hardware results](docs/ROBOT_HARDWARE.md)
+On three RTX 3090s, our original FLORA configuration ran out of memory
+on all three ArmnetBench recordings. **The bounded mode finished all
+three on the same GPUs.** It processes the Captioner input in smaller
+windows. The five captions matched the four-GPU run.
+
+[**Watch a real cube transfer attempt**](https://flora-rollout-review.aymanftw.chatgpt.site/#gpu) · [Read the labels](reports/field-labels.json) · [Check the three-GPU results](docs/FLORA_MEMORY.md)
 
 ## What did the robot do?
 
@@ -30,9 +35,15 @@ The browser plays saved results without an account or GPU.
 
 | Test | Result |
 |---|---|
-| Three physical robot attempts on four RTX 3090s | [Five captions in 280.31 s](docs/ROBOT_HARDWARE.md). Streaming and cached runs agreed on all 13 model inputs, intervals and captions. The time difference was 1.27% in one pair. |
-| Resume after completion | The engine restored all six stages in 1.32 s on CPU with zero new model calls. |
-| Same cube video on three RTX 3090s | The [three-card pilot](docs/FLORA_MEMORY.md#three-card-pilot) finished the recording that previously ran out of memory. All six model inputs, both captions and their intervals matched the four-card reference. The pilot also requested expandable CUDA segments. A separate [CPU check](docs/FLORA_MEMORY.md#cpu-evidence) found different first-layer values at the byte level. |
+| [Three RTX 3090s](docs/FLORA_MEMORY.md#three-recording-comparison) | The bounded run took 369.87 s. All 13 model inputs, five captions, intervals and plans matched the four-GPU reference. |
+| Resume on CPU | Restored all six stages in 1.41 s with zero new model calls. |
+| [Four RTX 3090s](docs/ROBOT_HARDWARE.md) | The original streaming path completed all three recordings in 280.31 s in an earlier run. |
+
+The incomplete control prevents a speed comparison.
+Both three-GPU processes used the same placement settings.
+The failed process did not save its exact layer map. A [separate CPU
+test](docs/FLORA_MEMORY.md#cpu-evidence) found numerical differences
+inside the first layer. The bounded mode remains optional.
 
 The engine keeps each model loaded across recordings. It prepares the
 next video window while the GPU processes the current one. On 12 real
@@ -49,6 +60,7 @@ the same three recordings as the GPU run. No model download is required.
 python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install '.[field]'
+python scripts/field_memory_check.py
 git clone https://github.com/NVIDIA/Flora.git third_party/Flora
 git -C third_party/Flora checkout --detach 129a2ada74c526ee4692f3d1b111bea6ca19d5b7
 python scripts/field_media.py --root .local/field-media/media --download-only
@@ -56,22 +68,27 @@ python scripts/field_sample.py --count 3 --output .local/robot.jsonl
 bir inspect --source third_party/Flora --manifest .local/robot.jsonl
 ```
 
-Expect three episodes and zero model calls. For your own [supported
+The first check compares saved evidence and needs no media. The final
+command should report three episodes and zero model calls. For your own [supported
 inputs](docs/QUICKSTART.md), keep the camera order and source clocks intact.
 
 ## Generate labels on GPUs
 
-Use a separate [pinned Linux environment and model snapshots](docs/REPRODUCTION.md#1-source-and-environment).
-The tested three-camera setup used four RTX 3090s on one machine.
-Generate the manifest on that machine so its video paths resolve there.
+Follow the [Linux setup and hardware checks](docs/QUICKSTART.md#prepare-the-native-environment-and-hardware)
+to prepare the models and set `FLORA_SOURCE`. Run the media download and
+`field_sample.py` commands above in that checkout so the manifest paths
+resolve there. Use three RTX 3090s on one machine.
 
 ```sh
-bir annotate --source third_party/Flora --manifest .local/robot.jsonl \
-  --run-dir .local/robot-run --condition robot-stream --captioner-headroom-gib 8
+unset PYTORCH_CUDA_ALLOC_CONF PYTORCH_NO_CUDA_MEMORY_CACHING
+export PYTORCH_ALLOC_CONF=expandable_segments:True
+bir annotate --source "$FLORA_SOURCE" --manifest .local/robot.jsonl \
+  --run-dir .local/robot-run --condition robot-bounded --captioner-headroom-gib 4
 bir status --run-dir .local/robot-run
 bir export --run-dir .local/robot-run --output .local/robot-labels.jsonl
 ```
 
+For the original rule, follow the [four-GPU instructions](docs/FIELD_MEDIA.md#prepare-a-gpu-annotation-run).
 Repeat the annotation command with the same code and environment to resume.
 Use a new directory for a different condition. Keep prior checkouts to resume
 old runs. The earlier [six-video result](docs/PHASE2_RESULTS.md) measured

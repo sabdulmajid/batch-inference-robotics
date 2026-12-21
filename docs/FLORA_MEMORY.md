@@ -1,9 +1,61 @@
 # Can FLORA caption three camera views on three 24 GiB GPUs?
 
-**Yes, for one real cube transfer.** The [original three-card run](../reports/field-hardware.json)
-loaded all weights but failed during the first caption. It requested
-270 MiB with 251.94 MiB free on device 1. The new run processed the same
-three camera views and completed both captions.
+**Yes, on three recorded robot attempts.** With three RTX 3090s,
+`robot-stream` ran out of memory on the first caption of each recording.
+`robot-bounded` finished all three. It kept the overhead camera and
+both wrist cameras. It used the same model weights and frame plans.
+
+## Three-recording comparison
+
+The [comparison report](../reports/field-gdn-pair.json) covers 84.45 s
+of ArmnetBench video. The [four-GPU reference](ROBOT_HARDWARE.md) fixes
+the three recordings and their order. Each condition ran in a fresh
+process. Each process loaded TempSeg once and Captioner once. The original
+rule ran first. Each row below is one episode in that shared workload.
+
+| Physical attempt | Original rule, requested / free on GPU 1 | Bounded rule | Four-GPU agreement |
+|---|---:|---:|---|
+| Cube transfer 3 | 268 / 197.94 MiB | 2 captions | 6 of 6 inputs, both captions |
+| Lamp door 3 | 136 / 57.94 MiB | 2 captions | 4 of 4 inputs, both captions |
+| Candle insertion 4 | 124 / 35.94 MiB | 1 caption | 3 of 3 inputs, one caption |
+
+Both processes completed all eight segmentation requests. The original
+rule reached three of the five caption requests. All 11 inputs it
+reached matched the corresponding bounded inputs. The bounded run
+matched the four-GPU reference on all 13 inputs, all five intervals,
+all five captions and the processing plans. Each of the 48 Gated
+DeltaNet layers processed 54,068 input tokens in 29 windows.
+
+Both processes used the same devices, 4 GiB placement headroom, batch
+size one and the native PyTorch allocator. Both requested expandable
+CUDA segments. Neither logged a rejection. Both passed the GPU residency
+check. The live tensor byte counts on each GPU matched just before
+unloading Captioner. The failed process saved no Captioner layer map.
+We cannot verify identical layer placement or isolate the effect of
+windowing alone.
+
+The bounded process took **369.87 s** through exit, including 181.56 s
+loading and 136.39 s generating. Peak tensor memory was 22.89, 22.20
+and 22.69 GiB in GPU order. PyTorch reserved up to 23.19, 22.63 and
+22.69 GiB. GPU 0 reported only 51.94 MiB free before model cleanup,
+with some memory held in the allocator cache. Longer inputs can still
+exhaust memory. An isolated CPU resume restored six stages in 1.41 s
+with no new model calls or attempts. The original files stayed intact.
+
+The job returned the original process's exit code 1 after completing
+the bounded checks. We charged all 842 seconds on three GPUs, or
+0.701667 GPU-hours. **There is no speed or cost ratio.** The original
+process did less work. Agreement with the four-GPU run also preserves
+its [caption mistakes](ROBOT_HARDWARE.md#what-to-check-in-the-video).
+
+From the repository root, run the following check with the lightweight
+package installed. It compares the published input hashes, intervals,
+labels and failures. It checks the saved resume and allocation totals.
+It needs no videos, model files or GPU.
+
+```sh
+python scripts/field_memory_check.py
+```
 
 ## Three-card pilot
 
@@ -24,11 +76,10 @@ DeltaNet layers processed 22,903 input tokens in 12 windows.
 | Isolated CPU resume | 1.14 s, two stages restored, zero model calls or new attempts |
 | Entire allocation including checks | 301 s on three GPUs, 0.250833 GPU-hours |
 
-GPU 0 exposed 23.56 GiB. The small margin matters for longer recordings.
-The pilot used bounded windows and requested expandable CUDA segments.
-The three-recording comparison gives the original and bounded versions
-the same allocation setting. Until that comparison
-finishes, we cannot attribute the fit to windowing or claim a speedup.
+The [original three-card trial](../reports/field-hardware.json) requested
+270 MiB with 251.94 MiB free on device 1. The pilot changed both the rule
+and the allocator request. The comparison above kept the allocator
+request fixed.
 
 ## How the new mode works
 
@@ -222,17 +273,18 @@ Use a fresh directory for each run. A change to any engine source file
 or the condition invalidates the resume contract. Old runs can still
 be inspected and exported. Resume them with their original engine.
 
-For the one-recording pilot use three RTX 3090s in one authorized SLURM
+For the complete sample use three RTX 3090s in one authorized SLURM
 allocation. The wrappers measure inference and do not submit jobs.
+For the earlier pilot use `--count 1` and a separate output directory.
 
 ```sh
 set -eu
 export PYTHONPATH="$PWD/src"
 unset PYTORCH_CUDA_ALLOC_CONF PYTORCH_NO_CUDA_MEMORY_CACHING
 export PYTORCH_ALLOC_CONF=expandable_segments:True
-D=.local/gdn-pilot
+D=.local/gdn-full
 mkdir "$D"
-python scripts/field_sample.py --count 1 --output "$D/inputs.jsonl"
+python scripts/field_sample.py --count 3 --output "$D/inputs.jsonl"
 python scripts/framework_smoke.py --output "$D/framework.json"
 python scripts/field_gpu_run.py --condition robot-bounded --source "$FLORA_SOURCE" \
   --manifest "$D/inputs.jsonl" --gpus 3 --captioner-headroom-gib 4 \
@@ -246,15 +298,17 @@ python scripts/verify_workflow_resume.py --python "$(command -v python)" --code-
   --captioner-headroom-gib 4 --state-dir "$D/run" --output-dir "$D/resume"
 ```
 
-For the fresh comparison use `--count 3`. Unset
+For a paired comparison use the same three recordings. Unset
 `PYTORCH_CUDA_ALLOC_CONF` and `PYTORCH_NO_CUDA_MEMORY_CACHING`.
 Set `PYTORCH_ALLOC_CONF=expandable_segments:True` for both processes.
 Record warnings if CUDA rejects this request. A matching setting is
 evidence of the request only. Run `robot-stream` then `robot-bounded`
-in separate processes. Save separate GPU reports and label exports.
-Give the bounded checker the additional `--stock-dir`, `--stock-export`
-and `--stock-gpu-report` arguments. An incomplete stock run precludes
-a timing comparison. Retain its failure and allocation time.
+in separate processes. Save each GPU report, log and exit code. If both
+finish, give the bounded checker the additional `--stock-dir`,
+`--stock-export` and `--stock-gpu-report` arguments. If the original
+process runs out of memory, preserve its nonzero exit and check the
+bounded run separately. Count the entire allocation. An incomplete
+control cannot establish a timing comparison.
 
 The hardware checker requires all model inputs, intervals, captions and
 plans to match the historical reference. It checks cumulative window counts

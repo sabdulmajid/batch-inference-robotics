@@ -1,15 +1,16 @@
 # Annotate, review, and export video labels
 
-For three-camera video, use the [four-GPU workflow](ROBOT_HARDWARE.md#reproduce-the-hardware-checks).
-The [bounded Captioner experiment](FLORA_MEMORY.md) has a separate execution identity.
+For three-camera video, choose the [original four-GPU workflow](ROBOT_HARDWARE.md#reproduce-the-hardware-checks)
+or the [experimental three-GPU workflow](FLORA_MEMORY.md#gpu-validation-procedure).
+Each needs its own run directory.
 
 For the two-task CPU policy comparison, [export training masks](POLICY_STUDY.md#use-the-training-masks).
 For physical recordings, start with [LeRobot inspection](FIELD_DATA.md).
 For video bundles and CPU RL, see the [rollout guide](ROLLOUT_QUICKSTART.md).
 The [three-camera instructions](FIELD_MEDIA.md#prepare-a-gpu-annotation-run)
 cover the tested `robot-stream` mode. We used four same-node RTX 3090s
-with 8 GiB of placement headroom per device. Three cards ran out of memory
-on the first robot caption. The instructions below cover single-view video.
+with 8 GiB of placement headroom per device. On three cards, only
+`robot-bounded` completed this sample. The instructions below cover single-view video.
 
 Use this tool to turn short manipulation videos into timestamped FLORA captions.
 Check the video and correct labels before using them in research. A completed
