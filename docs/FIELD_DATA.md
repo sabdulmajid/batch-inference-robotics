@@ -86,7 +86,7 @@ empty selections. It makes no downloads. The full
 [LeRobotDataset reader](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/dataset_reader.py)
 also checks for cached media. We did not load video, train or run a policy.
 
-Use the [README walkthrough](../README.md#choose-training-data-on-cpu) first.
+Use the [README walkthrough](OTHER_STUDIES.md#choose-training-data-on-cpu) first.
 It creates `.local/rollout-demo/curated/selection.json`. To test your own
 choices instead, pass the selection file that `bir curate` produced and
 point `--dataset` at the same source directory that you reviewed.

@@ -4,7 +4,15 @@
 
 The [memory study](FLORA_MEMORY.md) targets the three-card failure on
 the original cube recording. The new condition is experimental.
-GPU submissions remain paused. Earlier results below retain their scope.
+The CPU test at 11,426 tokens produced identical output and final state.
+Peak process memory was 3.75 GiB for the stock operator and 1.87 GiB for
+the new operator. This result covers one operation with generated inputs.
+The real first-layer Linux replay is pending. GPU submissions remain
+paused. The full three-card path remains unverified.
+
+The CPU suite passed 401 tests. The two skipped policy tests passed in
+the separate trainer environment. All 39 web tests passed. Earlier
+results below retain their scope.
 
 ## Policy data selection
 
@@ -54,7 +62,7 @@ behavior cloning policy on two simulator tasks.
 
 ## Version 0.5.0 · Recorded rollout walkthrough (historical)
 
-- The [README](../README.md#choose-training-data-on-cpu) follows a recorded YAM
+- The [README](OTHER_STUDIES.md#choose-training-data-on-cpu) follows a recorded YAM
   operator takeover. The [CPU script](../scripts/field_demo.py) checked
   189,312 rows. We replayed the browser download and verified the same
   two episodes in LeRobot. All 8,184 selected rows matched the source.

@@ -1,5 +1,8 @@
 # Annotate, review, and export video labels
 
+For three-camera video, use the [four-GPU workflow](ROBOT_HARDWARE.md#reproduce-the-hardware-checks).
+The [bounded Captioner experiment](FLORA_MEMORY.md) has a separate execution identity.
+
 For the two-task CPU policy comparison, [export training masks](POLICY_STUDY.md#use-the-training-masks).
 For physical recordings, start with [LeRobot inspection](FIELD_DATA.md).
 For video bundles and CPU RL, see the [rollout guide](ROLLOUT_QUICKSTART.md).

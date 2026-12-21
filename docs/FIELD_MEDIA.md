@@ -80,7 +80,7 @@ python -B scripts/field_media.py --root .local/field-media/media --output .local
 ## Prepare a GPU annotation run
 
 First use the pinned FLORA checkout and the 32.91 MB download above.
-Use the [field environment](../README.md#choose-training-data-on-cpu) for these
+Use the [field environment](OTHER_STUDIES.md#choose-training-data-on-cpu) for these
 CPU checks. Start in the repository root. Choose unused output paths.
 
 ```sh

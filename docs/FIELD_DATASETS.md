@@ -64,7 +64,7 @@ establish live detection accuracy or review time saved.
 
 Open [the takeover timeline](https://flora-rollout-review.aymanftw.chatgpt.site/#yam).
 Select episode 36. Expand **Check this episode against the source video**.
-If you ran the [walkthrough](../README.md#choose-training-data-on-cpu) with `--video`,
+If you ran the [walkthrough](OTHER_STUDIES.md#choose-training-data-on-cpu) with `--video`,
 select `.local/field/yam/videos/observation.images.egocentric/chunk-000/file-002.mp4`.
 You can paste the path into the file picker. Otherwise download the original
 egocentric recording from its source and select it locally.

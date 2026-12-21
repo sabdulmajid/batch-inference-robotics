@@ -1,0 +1,57 @@
+{
+  "schema": "bir.gdn.cpu.v1",
+  "profile": "full",
+  "scope": "Synthetic tensors, one cold operator call per CPU process. Peak RSS includes imports and inputs. No GPU or full-model measurement.",
+  "metadata": {
+    "shape": [
+      1,
+      11426,
+      48,
+      128
+    ],
+    "seed": 1729,
+    "device": "cpu",
+    "threads": 1,
+    "python": "3.13.7",
+    "os": "Darwin",
+    "arch": "arm64",
+    "torch": "2.11.0",
+    "transformers": "5.8.1",
+    "fallback_sha256": "b0541ee0e4e9d1a5c719faa1f544a4bb4561229337418e2263253df38cd691e9",
+    "adapter_sha256": "18a4b85e3f4e8dc685ee8529dc5651df13fb3374aa532e38c9347e3409bf9ab8",
+    "input_dtypes": [
+      "torch.bfloat16",
+      "torch.bfloat16",
+      "torch.bfloat16",
+      "torch.float32",
+      "torch.bfloat16"
+    ],
+    "input_sha256": [
+      "b2a1b33cec3528efbd849d123ef217b21c2072dab8e7784edc2c4d85762019b0",
+      "5e27d6ef7739e5830c6f669fd9fb8a8158c7e35d94d2f6c54de4ae33a9cac67b",
+      "aabca93be9eafd49ab33811f3dc5053da0a318b1fe20fb9c1333ab76345e6a6f",
+      "28abb5a6e7f0e19c93878a534a736f7d3ef21886d6669bc3bf525942ebb5ff3e",
+      "2ef3c0bfaf3e9dcdfe8c6ac791d5c34b815efe8247ccc7a8877b9939e04c8a79"
+    ],
+    "output_dtype": "torch.bfloat16",
+    "state_dtype": "torch.float32"
+  },
+  "cases": {
+    "stock": {
+      "peak_rss_before_call_bytes": 707346432,
+      "peak_rss_through_call_bytes": 4026744832,
+      "call_seconds": 4.090063625015318,
+      "output_sha256": "dfc13b15b063e9e258432e13fd83602dfa508d7290d199d86602a2b800396652",
+      "state_sha256": "bbbb03fe8dcf893141eb9366d51a7af74bec189f52c593bb185ad7c818bb2399"
+    },
+    "bounded": {
+      "peak_rss_before_call_bytes": 747995136,
+      "peak_rss_through_call_bytes": 2010447872,
+      "call_seconds": 1.2684971250128,
+      "output_sha256": "dfc13b15b063e9e258432e13fd83602dfa508d7290d199d86602a2b800396652",
+      "state_sha256": "bbbb03fe8dcf893141eb9366d51a7af74bec189f52c593bb185ad7c818bb2399"
+    }
+  },
+  "output_equal": true,
+  "state_equal": true
+}

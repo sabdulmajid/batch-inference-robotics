@@ -183,7 +183,7 @@ guarantee that a particular input fits.
 
 ## Reproduce the hardware checks
 
-Start from the repository root. The [CPU walkthrough](../README.md#choose-training-data-on-cpu)
+Start from the repository root. The [CPU walkthrough](OTHER_STUDIES.md#choose-training-data-on-cpu)
 provides the pinned YAM data and selection. Use the
 [separate reader environment](FIELD_DATA.md#check-the-selection-on-cuda) to
 run the CUDA check. Use the [media setup](FIELD_MEDIA.md#reproduce-from-the-repository-root)

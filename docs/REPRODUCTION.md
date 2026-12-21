@@ -1,5 +1,8 @@
 # Reproduce the field results and engine checks
 
+For three-camera video, use the [four-GPU workflow](ROBOT_HARDWARE.md#reproduce-the-hardware-checks).
+The [bounded Captioner experiment](FLORA_MEMORY.md) has a separate execution identity.
+
 To train and evaluate the three selections in simulation, use the
 [policy study](POLICY_STUDY.md#use-the-training-masks). Its 96 trials are
 separate from the physical recordings.

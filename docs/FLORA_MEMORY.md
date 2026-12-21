@@ -64,3 +64,108 @@ on one device does not guarantee identical results on other devices.
 
 No changes to the original policy study, selection rules or benchmark
 results are part of this experiment.
+
+## CPU evidence
+
+The [operator report](../reports/field-gdn-cpu.json) compares one
+cold call per process using generated tensors. The shape was
+`[1, 11426, 48, 128]`. The macOS Arm64 process peaked at **3.75 GiB**
+for stock and **1.87 GiB** for bounded execution. The BF16 outputs
+and FP32 final states matched byte for byte. Peak resident memory
+includes imports and input allocation. These numbers describe one CPU
+operation. They give no GPU memory or end-to-end speed estimate.
+
+The [recorded-video check](../reports/field-reuse-macos.json) explains
+why we did not add a Captioner image cache. Of 240 frame positions,
+13 reused a source index from an earlier request. Only five had matching
+normalized RGB pixels. None of 120 consecutive pairs or nine complete
+video blocks repeated across requests. The existing TempSeg stream
+can reuse more. Of 1,376 pairs, 248 repeated across initial windows.
+The check includes padding and ends before visual encoding.
+
+**Run comparisons on the same host.** The cube recording produced
+the same frame indices but different images across the
+[earlier Linux and Mac decodes](FIELD_MEDIA.md#prepare-a-gpu-annotation-run).
+FLORA chooses a common image scale using compressed image size.
+For the first caption, the Mac replay selected 0.7 and produced 7,318
+tokens. The historical Linux run selected 0.9 and produced 11,426.
+The replay guard rejected the Mac result before comparing model outputs.
+A matching file hash alone cannot establish equivalent model input.
+
+## Repeat the checks
+
+Use the [field setup](FIELD_MEDIA.md#reproduce-from-the-repository-root)
+for the pinned videos and FLORA tree. From the repository root run
+
+```sh
+export PYTHONPATH="$PWD/src"
+python scripts/field_reuse.py --source third_party/Flora --root .local/field-media/media
+```
+
+For the operator check use a separate CPU environment with PyTorch
+2.11.0, Transformers 5.8.1, NumPy and PyYAML. The default is a small
+test. The full shape needs several GiB of free memory.
+
+```sh
+python scripts/benchmark_gdn.py
+python scripts/benchmark_gdn.py --full
+```
+
+For the real input check use the original [Linux environment and
+model cache](REPRODUCTION.md#1-source-and-environment). Use the pinned
+media on that machine. The script verifies the full 102 GiB checkpoint
+before it loads the selected tensors. Use an authorized CPU allocation.
+
+```sh
+CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=4 HF_HUB_OFFLINE=1 \
+python scripts/field_gdn_replay.py --source "$FLORA_SOURCE" \
+  --root .local/field-media/media --checkpoint "$FLORA_MODEL_CACHE/captioner" \
+  --output .local/gdn-first-layer.json
+```
+
+## GPU validation procedure
+
+This procedure is pending. Use the full source checkout and the
+[native environment](QUICKSTART.md#prepare-the-native-environment-and-hardware).
+Use a fresh directory for each run. A change to any engine source file
+or the condition invalidates the resume contract. Old runs can still
+be inspected and exported. Resume them with their original engine.
+
+For the one-recording pilot use three RTX 3090s in one authorized SLURM
+allocation. The wrappers measure inference and do not submit jobs.
+
+```sh
+set -eu
+export PYTHONPATH="$PWD/src"
+D=.local/gdn-pilot
+mkdir "$D"
+python scripts/field_sample.py --count 1 --output "$D/inputs.jsonl"
+python scripts/framework_smoke.py --output "$D/framework.json"
+python scripts/field_gpu_run.py --condition robot-bounded --source "$FLORA_SOURCE" \
+  --manifest "$D/inputs.jsonl" --gpus 3 --captioner-headroom-gib 4 \
+  --run-dir "$D/run" --output "$D/gpu.json"
+bir status --run-dir "$D/run"
+bir export --run-dir "$D/run" --output "$D/labels.jsonl"
+python scripts/field_native_check.py --bounded --run-dir "$D/run" \
+  --export "$D/labels.jsonl" --gpu-report "$D/gpu.json" --output "$D/check.json"
+python scripts/verify_workflow_resume.py --python "$(command -v python)" --code-root "$PWD" \
+  --source-root "$FLORA_SOURCE" --manifest "$D/inputs.jsonl" --condition robot-bounded \
+  --captioner-headroom-gib 4 --state-dir "$D/run" --output-dir "$D/resume"
+```
+
+For the fresh comparison use `--count 3`. Unset
+`PYTORCH_CUDA_ALLOC_CONF` and `PYTORCH_NO_CUDA_MEMORY_CACHING`.
+Set `PYTORCH_ALLOC_CONF=expandable_segments:True` for both processes.
+Record warnings if CUDA rejects this request. A matching setting is
+evidence of the request only. Run `robot-stream` then `robot-bounded`
+in separate processes. Save separate GPU reports and label exports.
+Give the bounded checker the additional `--stock-dir`, `--stock-export`
+and `--stock-gpu-report` arguments. An incomplete stock run precludes
+a timing comparison. Retain its failure and allocation time.
+
+The hardware checker requires all model inputs, intervals, captions and
+plans to match the historical reference. It checks cumulative window counts
+per request and per layer. The three-episode sample requires 54,068 tokens
+and 29 windows per layer. Only `comparison.full_sample_pass` covers all
+three episodes with device measurements. Check scheduler completion
+and the separate resume receipt before claiming a reproduction.

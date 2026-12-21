@@ -1,0 +1,61 @@
+{
+  "schema": "bir.field.reuse.v1",
+  "manifest_sha256": "cfb4f871a5034fa9aa2c684a5c10777a619429e31aee7f1ff2d7943831b8e4ae",
+  "captions_sha256": "d0c2f1b1153f62d33dbb49c6020be91c302670ea12780969c10c983689d0ad73",
+  "system": "Darwin",
+  "arch": "arm64",
+  "av": "16.0.1",
+  "pillow": "12.3.0",
+  "caption_scales": [
+    {
+      "id": "transfer_cube/act/000003",
+      "factors": [
+        0.7,
+        0.7
+      ]
+    },
+    {
+      "id": "insert_candle/act/000004",
+      "factors": [
+        0.8
+      ]
+    },
+    {
+      "id": "open_lamp_door/act/000003",
+      "factors": [
+        0.8,
+        0.6
+      ]
+    }
+  ],
+  "paired_plan_sha256": "b0d6bc20bf9c9b152af49b4a5c5e9f6f1278ab0461e9cb8106f52110de6cfefc",
+  "flora_revision": "129a2ada74c526ee4692f3d1b111bea6ca19d5b7",
+  "model_calls": 0,
+  "repeat_scope": "earlier requests within stage and episode, including padding",
+  "tempseg": {
+    "episodes": 12,
+    "rgb": "initial mosaics",
+    "requests": 43,
+    "indices": 2752,
+    "repeated_indices": 496,
+    "frames": 2752,
+    "repeated_frames": 496,
+    "pairs": 1376,
+    "repeated_pairs": 248,
+    "blocks": 43,
+    "repeated_blocks": 0
+  },
+  "captioner": {
+    "episodes": 3,
+    "rgb": "normalized mosaics",
+    "requests": 5,
+    "indices": 240,
+    "repeated_indices": 13,
+    "frames": 240,
+    "repeated_frames": 5,
+    "pairs": 120,
+    "repeated_pairs": 0,
+    "blocks": 9,
+    "repeated_blocks": 0
+  }
+}
