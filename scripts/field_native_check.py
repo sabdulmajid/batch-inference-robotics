@@ -2,6 +2,7 @@
 
 The optional GPU receipts time fresh annotation processes through shutdown.
 JSONL export, verification and queue time fall outside that boundary.
+Use --bounded for a content comparison against the published four-card run.
 """
 import argparse
 from collections import defaultdict
@@ -11,6 +12,7 @@ import math
 from pathlib import Path
 import re
 
+from bir import bounded_gdn
 from bir.assets import asset_path
 from bir.manifest import canonical_json, file_sha256
 from bir.native import MODEL_REVISIONS, UPSTREAM_COMMIT, _json_digest
@@ -27,6 +29,9 @@ STAGES = ("segment", "caption")
 MODELS = ("tempseg", "captioner")
 SAMPLE = ["transfer_cube/act/000003", "open_lamp_door/act/000003", "insert_candle/act/000004"]
 LOCK = json.loads(asset_path("configs/native-models.json").read_text())
+HARDWARE_PIN = "f8e2c95c086144370b3db7579a0c46f1ddc5d9c7cf158b458316aaf4b1c045a3"
+BOUNDED = dict(version=1, window_tokens=2048)
+GDN_LAYERS = [i for i in range(64) if i % 4 != 3]
 
 
 def require(ok, message):
@@ -68,9 +73,11 @@ def runtime_breakdown(path):
                 generation_s=sum(generation), generation_calls=len(generation))
 
 
-def traces(path, sources):
+def traces(path, sources, *, bounded_snapshots=None):
     """Recompute each tensor metadata digest and bind it to a stage and ordinal."""
     result = defaultdict(list)
+    bounded = bounded_snapshots is not None
+    calls = tokens = windows = 0
     order = ("native_request_start", "generation_start", "generation_end", "native_request_end")
     step = 0
     request_order = []
@@ -93,6 +100,19 @@ def traces(path, sources):
                     request_order.append(key)
                 else:
                     require(key == active and event["status"] == "complete", "Request failed")
+                    if bounded and key[1] == "caption":
+                        # All 48 layers share the same prefill length. Only the last
+                        # window in each request can be shorter than the bound.
+                        calls += 1
+                        tokens += identity[1]
+                        windows += math.ceil(identity[1] / BOUNDED["window_tokens"])
+                        expected = dict(**BOUNDED, group_tokens=64, layers=GDN_LAYERS,
+                                        calls=[calls] * 48, tokens=[tokens] * 48, windows=[windows] * 48)
+                        require(canonical_json(event.get("bounded_gdn")) == canonical_json(expected),
+                                "Missing or incorrect bounded GDN request counters")
+                        bounded_snapshots[key[0]] = expected
+                    else:
+                        require("bounded_gdn" not in event, "Unexpected bounded GDN request")
                     result[key].append(identity)
             elif step == 1:
                 tensors = event["input_tensors"]
@@ -100,6 +120,10 @@ def traces(path, sources):
                         all(re.fullmatch("[0-9a-f]{64}", t["sha256"]) for t in tensors.values())
                         and _json_digest(tensors) == event["input_tensor_digest"], "Invalid tensor digest")
                 identity = [event["input_tensor_digest"], event["input_tokens"], event["output_limit"]]
+                if bounded and active[1] == "caption":
+                    require(type(identity[1]) is int and identity[1] > 0
+                            and tensors["input_ids"].get("shape") == [1, identity[1]],
+                            "Invalid bounded prefill length")
             else:
                 require(event["complete"] is True and event["generated_tokens"] > 0 and
                         [event["input_tokens"], event["output_limit"]] == identity[1:], "Generation failed")
@@ -111,9 +135,10 @@ def traces(path, sources):
     return result
 
 
-def placement(engine):
+def placement(engine, *, bounded=False):
     placement_info = engine["placement"]["captioner"]
-    require(engine["mode"] == "placement_adapted_native" and engine["request_batch_size"] == 1
+    mode = "bounded_gdn_v1" if bounded else "placement_adapted_native"
+    require(engine["mode"] == mode and ("bounded_gdn" in engine) == bounded and engine["request_batch_size"] == 1
             and placement_info["feasibility"] == "passed" and placement_info["policy"] == "placement_only",
             "Wrong placement policy")
     audit = engine["model_verification"]
@@ -142,7 +167,7 @@ def placement(engine):
     return weights
 
 
-def episode(identity, segment, caption, requests, streaming):
+def episode(identity, segment, caption, requests, streaming, *, bounded=False):
     name, hashes = identity["id"], identity["source_sha256"]
     engine = caption["engine"]
     body = {k: v for k, v in segment.items() if k != "stage_digest"}
@@ -178,7 +203,7 @@ def episode(identity, segment, caption, requests, streaming):
                   temporal_windows=len(windows), native_inputs=len(windows) + len(texts),
                   native_inputs_sha256=digest(inputs), intervals_sha256=digest(intervals),
                   captions_sha256=digest(texts), pipeline_sha256=digest(pipeline),
-                  parameter_bytes_by_device=placement(engine),
+                  parameter_bytes_by_device=placement(engine, bounded=bounded),
                   placement_sha256=digest(engine["residency"]),
                   stage_elapsed_s={k: seconds(engine["stage_elapsed_s"][k]) for k in MODELS})
     stats = engine.get("robot_stream")
@@ -197,13 +222,22 @@ def verify(directory, export, condition, gpu_report=None):
 
     metadata, summary = read("run-metadata.json"), read("summary.json")
     contract = metadata["contract"]
+    bounded = condition == "robot-bounded"
     require(digest(contract) == metadata["contract_sha256"] == summary["contract_sha256"]
             and contract["native_model_lock"] == LOCK
             and contract["condition"] == summary["condition"] == condition and contract["batch_size"] == 1,
             "Unexpected native contract")
+    if bounded:
+        require(canonical_json(contract.get("bounded_gdn")) == canonical_json(BOUNDED)
+                and contract["engine_source_sha256"].get("bounded_gdn.py") == file_sha256(Path(bounded_gdn.__file__)),
+                "Unexpected bounded GDN contract or implementation")
+    else:
+        require("bounded_gdn" not in contract, "Unexpected bounded GDN contract")
     frozen = read("workflow-inputs.json")["identities"]
     known = cameras()
     sources = {i["id"]: i["source_sha256"] for i in frozen}
+    if bounded:
+        require(list(sources) in (SAMPLE[:1], SAMPLE), "Use the first pilot episode or the full sample")
     require(sources and list(sources) == SAMPLE[:len(frozen)] and len(sources) == len(frozen)
             and all(known[i["id"]] == i["source_sha256"] and i["profile"] == "yam"
                     and i["yam32"] is False and i["instruction"] == "" for i in frozen), "Unexpected workload")
@@ -226,18 +260,32 @@ def verify(directory, export, condition, gpu_report=None):
     require(labels and all(r["inference_status"] == "complete" and not r["review_revision"] for r in labels)
             and export.read_bytes() == "".join(canonical_json(r) + "\n" for r in labels).encode(),
             "Incomplete, edited or mismatched export")
-    log = traces(directory / "inference.log", sources)
+    snapshots = {} if bounded else None
+    log = traces(directory / "inference.log", sources, bounded_snapshots=snapshots)
     payloads = {(r["request_id"], r["stage"]): json.loads(r["payload_json"]) for r in attempts}
     episodes = []
     for rid, identity in expected.items():
         caption = payloads[rid, "caption"]
         require(read(f"annotations/{rid}.caption.json") == caption, "Serialized caption differs from database")
-        episodes.append(episode(identity, payloads[rid, "segment"], caption, log, condition == "robot-stream"))
+        if bounded:
+            engine = caption["engine"]
+            require(canonical_json(engine.get("bounded_gdn")) == canonical_json(snapshots[identity["id"]]),
+                    "Bounded GDN episode counters differ from trace")
+            require(engine["placement"]["captioner"].get("headroom_gib") == contract["captioner_headroom_gib"],
+                    "Bounded placement headroom differs from contract")
+        episodes.append(episode(identity, payloads[rid, "segment"], caption, log, bounded or condition == "robot-stream",
+                                bounded=bounded))
     require(len({r["placement_sha256"] for r in episodes}) == 1, "Placement changed across episodes")
     result = dict(condition=condition, episodes=episodes, export_sha256=file_sha256(export),
                   shared_contract_sha256=digest({k: v for k, v in contract.items() if k != "condition"}),
                   workload_sha256=digest(frozen), cli_workflow_s=seconds(summary["total_cli_workflow_s"]),
                   captions=len(labels), native_inputs=sum(e["native_inputs"] for e in episodes))
+    if bounded:
+        audit = snapshots[frozen[-1]["id"]]
+        require(audit["windows"][0] > audit["calls"][0], "No prefill exceeded the GDN window")
+        result.update(headroom_gib=contract["captioner_headroom_gib"], runtime_sha256=digest(contract["runtime"]),
+                      bounded_gdn=dict(**BOUNDED, layers=len(GDN_LAYERS), calls_per_layer=audit["calls"][0],
+                                       tokens_per_layer=audit["tokens"][0], windows_per_layer=audit["windows"][0]))
     if gpu_report:
         result["timing"] = runtime_breakdown(directory / "inference.log")
         require(result["timing"]["generation_calls"] == result["native_inputs"],
@@ -270,26 +318,69 @@ def compare(candidate, baseline):
     return result
 
 
-def main():
+def compare_bounded(candidate):
+    """Check output identity only. A historical run cannot measure a speedup."""
+    path = asset_path("reports/field-hardware.json")
+    require(file_sha256(path) == HARDWARE_PIN, "Changed four-card reference")
+    published = json.loads(path.read_text())
+    paired = published["paired"]
+    reference = paired["candidate"]
+    rows = candidate["episodes"]
+    ids = [r["id"] for r in rows]
+    require(candidate["condition"] == "robot-bounded" and ids in (SAMPLE[:1], SAMPLE)
+            and reference["condition"] == "robot-stream" and paired["manifest_sha256"] == PIN
+            and paired["flora_revision"] == UPSTREAM_COMMIT and paired["model_revisions"] == MODEL_REVISIONS,
+            "Unexpected bounded comparison or reference")
+    # The pilot covers only the first item. Use its published workload hash
+    # but always take content digests from the paired four-card process.
+    pilot = len(rows) == 1
+    workload = published["pilot"]["candidate"] if pilot else reference
+    fields = ("id", "source_sha256", "duration_s", "captions", "temporal_windows", "native_inputs",
+              "native_inputs_sha256", "intervals_sha256", "captions_sha256", "pipeline_sha256")
+    pairs = list(zip(rows, reference["episodes"][:len(rows)], strict=True))
+    matches = {field: all(a[field] == b[field] for a, b in pairs) for field in fields}
+    matches.update(workload=candidate["workload_sha256"] == workload["workload_sha256"],
+                   runtime=candidate["runtime_sha256"] == digest(reference["runtime"]),
+                   parameter_bytes=all(sum(a["parameter_bytes_by_device"][kind].values()) ==
+                                       sum(b["parameter_bytes_by_device"][kind].values())
+                                       for a, b in pairs for kind in MODELS))
+    count = len(rows[0]["parameter_bytes_by_device"]["captioner"])
+    headroom = candidate["headroom_gib"]
+    return dict(compatible=all(matches.values()), matches=matches, scope="pilot" if pilot else "sample",
+                reference_sha256=HARDWARE_PIN, reference_condition=reference["condition"],
+                target_three_gpus_4_gib=count == 3 and headroom == 4,
+                placement_changed=rows[0]["placement_sha256"] != reference["episodes"][0]["placement_sha256"],
+                gpu_count_delta=count - len(reference["devices"]),
+                headroom_gib_delta=headroom - reference["headroom_gib"])
+
+
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     for flag in ("run-dir", "export", "baseline-dir", "baseline-export", "output"):
         parser.add_argument("--" + flag, type=Path, required=not flag.startswith("baseline"))
     parser.add_argument("--gpu-report", type=Path, help="Candidate field_gpu_run.py receipt")
     parser.add_argument("--baseline-gpu-report", type=Path, help="Baseline field_gpu_run.py receipt")
-    args = parser.parse_args()
+    parser.add_argument("--bounded", action="store_true",
+                        help="Verify robot-bounded content against the published robot-stream run")
+    args = parser.parse_args(argv)
+    if args.bounded and (args.baseline_dir or args.baseline_export or args.baseline_gpu_report):
+        parser.error("--bounded uses the frozen four-card reference. Omit baseline options.")
     if bool(args.baseline_dir) != bool(args.baseline_export):
         parser.error("Supply both baseline arguments together")
     if bool(args.baseline_gpu_report) != bool(args.baseline_dir and args.gpu_report):
         parser.error("Use matching GPU report options for paired runs")
     report = dict(schema="bir.field.native.v1", manifest_sha256=PIN, flora_revision=UPSTREAM_COMMIT,
                   model_revisions=MODEL_REVISIONS,
-                  candidate=verify(args.run_dir, args.export, "robot-stream", args.gpu_report))
-    if args.baseline_dir:
+                  candidate=verify(args.run_dir, args.export,
+                                   "robot-bounded" if args.bounded else "robot-stream", args.gpu_report))
+    if args.bounded:
+        report["comparison"] = compare_bounded(report["candidate"])
+    elif args.baseline_dir:
         report["baseline"] = verify(args.baseline_dir, args.baseline_export, "optimized", args.baseline_gpu_report)
         report["comparison"] = compare(report["candidate"], report["baseline"])
     with args.output.open("x") as stream:
         stream.write(json.dumps(report, indent=2, allow_nan=False) + "\n")
-    if args.baseline_dir and not report["comparison"]["compatible"]:
+    if "comparison" in report and not report["comparison"]["compatible"]:
         raise SystemExit("Native comparison differs. See the saved report.")
 
 

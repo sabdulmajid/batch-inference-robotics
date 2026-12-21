@@ -144,7 +144,8 @@ def run(args):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--captioner-headroom-gib', type=float, default=4.0)
-    parser.add_argument('--condition', choices=('accelerated', 'robot-stream', 'optimized'), default='accelerated')
+    parser.add_argument('--condition', choices=('accelerated', 'robot-stream', 'robot-bounded', 'optimized'),
+                        default='accelerated')
     for name in ('python', 'code-root', 'source-root', 'manifest', 'state-dir', 'output-dir'):
         parser.add_argument('--' + name, type=Path, required=True)
     return run(parser.parse_args(argv))

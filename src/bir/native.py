@@ -133,11 +133,13 @@ class PreparedEpisode:
 
 class PersistentSession:
     """Reuse exactly one upstream model until the engine changes stages."""
-    def __init__(self, models, *, captioner_headroom_gib=4.0):
+    def __init__(self, models, *, captioner_headroom_gib=4.0, bounded_gdn=False):
         self.native = models.Session()
         self._native_close = self.native.close
         self.kind = None
         self.headroom = captioner_headroom_gib
+        self.bounded_gdn = bounded_gdn
+        self.gdn_audit = None
         self.placement_audit = {}
         self.residency_audit = {}
         self.load_counts = {'tempseg': 0, 'captioner': 0}
@@ -184,6 +186,7 @@ class PersistentSession:
         started = time.monotonic()
         previous_kind = self.kind
         self.kind = None
+        self.gdn_audit = None
         placement = {}
         context = captioner_placement(self.headroom, placement) if kind == 'captioner' else nullcontext()
         try:
@@ -192,6 +195,10 @@ class PersistentSession:
             # Validate all diagnostics before upstream starts model inference.
             self.audit
             self.residency_audit[kind] = verify_residency(result[0])
+            if kind == 'captioner' and self.bounded_gdn:
+                from .bounded_gdn import install
+                self.gdn_audit = install(result[0])
+                _json_audit(self.gdn_audit)
             if placement:
                 self.placement_audit[kind] = placement
             _synchronize_cuda()
@@ -244,9 +251,12 @@ class NativeBackend:
     """
     def __init__(self, source_root, *, captioner_headroom_gib=4.0,
                  decoded_frame_cache=None, frame_cache_bytes=0, progress=None,
-                 preparation_mode='upstream', preparation_prefetch=1, profile_native=False):
+                 preparation_mode='upstream', preparation_prefetch=1, profile_native=False,
+                 bounded_gdn=False):
         if preparation_mode not in ('upstream', 'direct', 'robot-stream'):
             raise ValueError('Choose upstream, direct or robot-stream native preparation')
+        if type(bounded_gdn) is not bool or (bounded_gdn and preparation_mode != 'robot-stream'):
+            raise ValueError('Bounded GDN requires robot-stream preparation')
         if type(preparation_prefetch) is not int or preparation_prefetch not in (0, 1):
             raise ValueError('Native preparation prefetch must be zero or one')
         from .native_profile import NativeProfile
@@ -268,7 +278,8 @@ class NativeBackend:
             self.models = importlib.import_module('batch_utils.models')
             self.media = importlib.import_module('batch_utils.media')
             self.config = importlib.import_module('batch_utils.config')
-        self.session = PersistentSession(self.models, captioner_headroom_gib=captioner_headroom_gib)
+        self.session = PersistentSession(self.models, captioner_headroom_gib=captioner_headroom_gib,
+                                         bounded_gdn=bounded_gdn)
         if decoded_frame_cache is None and frame_cache_bytes:
             from .frame_cache import DecodedFrameCache
             decoded_frame_cache = DecodedFrameCache(frame_cache_bytes)
@@ -321,12 +332,20 @@ class NativeBackend:
                     try:
                         result = original_generate(*args, **kwargs)
                     except BaseException as error:
-                        _runtime_event('native_request_end', status='failed', error_type=type(error).__name__, **identity)
+                        _runtime_event('native_request_end', status='failed', error_type=type(error).__name__,
+                                       **identity, **self._gdn_snapshot(stage))
                         raise
-                    _runtime_event('native_request_end', status='complete', **identity)
+                    _runtime_event('native_request_end', status='complete', **identity, **self._gdn_snapshot(stage))
                     return result
                 hooks.enter_context(patch.object(self.pipeline, 'generate', new=generate))
             yield
+
+    def _gdn_snapshot(self, stage):
+        # The per-model counters continue to change as later requests run.
+        session = getattr(self, 'session', None)
+        if stage == 'caption' and getattr(session, 'bounded_gdn', False):
+            return {'bounded_gdn': _json_audit(session.gdn_audit)}
+        return {}
 
     def _binding(self, prepared):
         return {key: prepared.metadata[key] for key in
@@ -385,6 +404,7 @@ class NativeBackend:
                     0 <= row['start_s'] < row['end_s'] <= prepared.metadata['duration_s'] + 0.001):
                 raise RuntimeError('Native pipeline returned an invalid caption interval')
         caption_elapsed = time.monotonic() - started
+        gdn = self._gdn_snapshot('caption')
         return {
             'schema_version': 'flora_demo_annotation_v1', 'duration_s': prepared.metadata['duration_s'],
             'segments': captions, 'elapsed_s': segmentation['elapsed_s'] + caption_elapsed,
@@ -392,7 +412,8 @@ class NativeBackend:
             'camera_roles': list(prepared.videos), 'profile': prepared.profile,
             'model_revisions': self.config.MODELS, 'input_sha256': prepared.metadata['input_sha256'],
             'pipeline': {'temporal_windows': segmentation['temporal_audit'], 'caption_inputs': audit},
-            'engine': {'source_commit': UPSTREAM_COMMIT, 'mode': 'placement_adapted_native',
+            'engine': {'source_commit': UPSTREAM_COMMIT,
+                       'mode': 'bounded_gdn_v1' if gdn else 'placement_adapted_native', **gdn,
                        **{k: v for k, v in segmentation.get('engine', {}).items() if k == 'robot_stream'},
                        'request_batch_size': 1, 'stage_elapsed_s': {'tempseg': segmentation['elapsed_s'],
                        'captioner': caption_elapsed}, 'model_load_counts': dict(self.session.load_counts),

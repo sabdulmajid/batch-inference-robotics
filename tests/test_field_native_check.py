@@ -34,6 +34,12 @@ class Backend:
         self.engine = engine()
         if kwargs.get("preparation_mode") == "robot-stream":
             self.engine["robot_stream"] = dict(hits=1, planned_windows=1, fallbacks=0)
+        self.bounded = kwargs.get("bounded_gdn", False)
+        if self.bounded:
+            self.engine["mode"] = "bounded_gdn_v1"
+            self.engine["placement"]["captioner"]["headroom_gib"] = kwargs["captioner_headroom_gib"]
+            self.engine["bounded_gdn"] = dict(version=1, window_tokens=2048, group_tokens=64,
+                layers=[i for i in range(64) if i % 4 != 3], calls=[0]*48, tokens=[0]*48, windows=[0]*48)
 
     def prepare(self, job):
         self.source = {role: sha256(Path(job["video" if role == "main" else role]).read_bytes()).hexdigest()
@@ -49,11 +55,18 @@ class Backend:
         print("FLORA_RUNTIME", json.dumps(dict(event="manifest_full_verification", elapsed_s=.001)))
         tag = dict(episode_id=job["id"], source_sha256=self.source, request_ordinal=0, stage=stage)
         tensors = {k: dict(sha256="a" * 64) for k in ("input_ids", "attention_mask", "pixel_values_videos", "video_grid_thw")}
+        length = 2049 if stage == "caption" else 1
+        tensors["input_ids"]["shape"] = [1, length]
         print("BIR_RUNTIME", json.dumps(dict(event="native_request_start", **tag)))
-        print("FLORA_RUNTIME", json.dumps(dict(event="generation_start", input_tokens=1, output_limit=2,
+        print("FLORA_RUNTIME", json.dumps(dict(event="generation_start", input_tokens=length, output_limit=2,
                                                 input_tensors=tensors, input_tensor_digest=_json_digest(tensors))))
         print("FLORA_RUNTIME", json.dumps(dict(event="generation_end", generated_tokens=1, complete=True, elapsed_s=.02,
-                                                input_tokens=1, output_limit=2)))
+                                                input_tokens=length, output_limit=2)))
+        if self.bounded and stage == "caption":
+            receipt = self.engine["bounded_gdn"]
+            for key, increment in (("calls", 1), ("tokens", length), ("windows", 2)):
+                receipt[key] = [x + increment for x in receipt[key]]
+            tag["bounded_gdn"] = receipt
         print("BIR_RUNTIME", json.dumps(dict(event="native_request_end", status="complete", **tag)))
 
     def segment(self, job):
@@ -81,11 +94,12 @@ def run(tmp_path, monkeypatch):
         item["video" if role == "main" else role] = role
         source[role] = sha256(role.encode()).hexdigest()
     manifest = tmp_path / "input.jsonl"
-    manifest.write_text(json.dumps(dict(item, profile="yam")) + "\n")
     monkeypatch.setattr(cli, "NativeBackend", Backend)
-    monkeypatch.setattr(check, "cameras", lambda: {item["id"]: source})
+    monkeypatch.setattr(check, "cameras", lambda: dict.fromkeys(check.SAMPLE, source))
 
-    def create(condition):
+    def create(condition, count=1):
+        manifest.write_text("".join(json.dumps(dict(item, id=name, profile="yam")) + "\n"
+                                    for name in check.SAMPLE[:count]))
         directory, export = tmp_path / condition, tmp_path / (condition + ".jsonl")
         args = cli.build_parser().parse_args(["annotate", "--manifest", str(manifest), "--condition", condition,
                                              "--run-dir", str(directory), "--source", str(tmp_path)])
@@ -197,3 +211,84 @@ def test_missing_stage_order_cannot_pass_by_matching_per_stage_ordinals(run):
     path.write_text("".join(lines[starts[1]:ends[1]] + lines[starts[0]:ends[0]]))
     with pytest.raises(ValueError, match="Reordered native requests"):
         check.verify(directory, export, condition)
+
+
+def test_bounded_trace_counts_all_episodes_and_keeps_placement_separate(run):
+    candidate = check.verify(*run("robot-bounded", 3))
+    assert candidate["bounded_gdn"] == dict(version=1, window_tokens=2048, layers=48,
+            calls_per_layer=3, tokens_per_layer=6147, windows_per_layer=6)
+    assert candidate["headroom_gib"] == 4
+    assert not check.compare_bounded(candidate)["compatible"]  # Fixture data differ from the real recordings.
+
+
+@pytest.mark.parametrize("count", [1, 3])
+def test_historical_comparison_checks_content_without_claiming_speed(count):
+    published = json.loads(check.asset_path("reports/field-hardware.json").read_text())
+    ref = published["paired"]["candidate"]
+    workload = published["pilot" if count == 1 else "paired"]["candidate"]
+    rows = ref["episodes"][:count]
+    for row in rows:
+        row["placement_sha256"] = "1" * 64
+        weights = row["parameter_bytes_by_device"]["captioner"]
+        weights["cuda:2"] += weights.pop("cuda:3")
+    candidate = dict(condition="robot-bounded", headroom_gib=4, episodes=rows, subprocess_seconds=1,
+                     workload_sha256=workload["workload_sha256"], runtime_sha256=check.digest(ref["runtime"]))
+    result = check.compare_bounded(candidate)
+    assert result["compatible"] and result["placement_changed"] and result["target_three_gpus_4_gib"]
+    assert result["gpu_count_delta"] == -1 and result["headroom_gib_delta"] == -4
+    assert "baseline_over_candidate_time" not in result
+    for key in ("source_sha256", "native_inputs_sha256", "captions_sha256", "intervals_sha256", "pipeline_sha256"):
+        old = rows[-1][key]
+        rows[-1][key] = "c" * 64
+        assert not check.compare_bounded(candidate)["compatible"]
+        rows[-1][key] = old
+    for key in ("workload_sha256", "runtime_sha256"):
+        assert not check.compare_bounded({**candidate, key: "f"*64})["compatible"]
+    rows[-1]["parameter_bytes_by_device"]["tempseg"]["cuda:0"] += 1
+    assert not check.compare_bounded(candidate)["compatible"]
+
+
+@pytest.mark.parametrize("field", ["layers", "calls", "tokens", "windows"])
+def test_bounded_rejects_one_wrong_layer_in_any_request(run, field):
+    directory, export, condition = run("robot-bounded", 3)
+    path = directory / "inference.log"
+    lines = path.read_text().splitlines()
+    events = [i for i, line in enumerate(lines) if '"bounded_gdn"' in line]
+    # The final receipt still has correct totals. Alter the second one only.
+    index = events[1]
+    event = json.loads(lines[index].split(" ", 1)[1])
+    event["bounded_gdn"][field][-1] -= 1
+    lines[index] = "BIR_RUNTIME " + json.dumps(event)
+    path.write_text("\n".join(lines))
+    with pytest.raises(ValueError, match="request counters"):
+        check.verify(directory, export, condition)
+
+
+def test_bounded_rejects_wrong_episode_snapshot(run, monkeypatch):
+    original = Backend.caption
+
+    def stale(self, *args):
+        payload = original(self, *args)
+        payload["engine"]["bounded_gdn"]["calls"][0] = 0
+        return payload
+
+    monkeypatch.setattr(Backend, "caption", stale)
+    with pytest.raises(ValueError, match="episode counters"):
+        check.verify(*run("robot-bounded"))
+
+
+def test_bounded_rejects_unplanned_subset(run):
+    with pytest.raises(ValueError, match="first pilot episode or the full sample"):
+        check.verify(*run("robot-bounded", 2))
+
+
+def test_bounded_cli_rejects_conflicts_and_saves_differences(run, tmp_path):
+    directory, export, _ = run("robot-bounded")
+    output = tmp_path / "receipt.json"
+    args = ["--bounded", "--run-dir", str(directory), "--export", str(export), "--output", str(output)]
+    with pytest.raises(SystemExit) as exc:
+        check.main([*args, "--baseline-export", str(export)])
+    assert exc.value.code == 2 and not output.exists()
+    with pytest.raises(SystemExit, match="comparison differs"):
+        check.main(args)
+    assert not json.loads(output.read_text())["comparison"]["compatible"]

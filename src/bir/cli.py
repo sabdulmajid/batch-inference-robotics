@@ -69,10 +69,14 @@ def build_execution_contract(*, model_lock=asset_path("configs/native-models.jso
     # Include adapter changes even in an uncommitted checkout. Paths and device
     # locations are not part of output identity. Placement headroom is explicit.
     code = {path.name: file_sha256(path) for path in sorted(Path(__file__).parent.glob("*.py"))}
-    return dict(engine_version=__version__, engine_source_sha256=code,
-                runtime=runtime_identity(),
-                native_model_lock=_model_lock(model_lock), condition=condition,
-                captioner_headroom_gib=captioner_headroom_gib, batch_size=batch_size)
+    contract = dict(engine_version=__version__, engine_source_sha256=code,
+                    runtime=runtime_identity(),
+                    native_model_lock=_model_lock(model_lock), condition=condition,
+                    captioner_headroom_gib=captioner_headroom_gib, batch_size=batch_size)
+    if condition == "robot-bounded":
+        from .bounded_gdn import WINDOW_TOKENS
+        contract["bounded_gdn"] = dict(version=1, window_tokens=WINDOW_TOKENS)
+    return contract
 
 
 def _contract(args, condition):
@@ -90,7 +94,8 @@ def _native_options(parser, *, manifest=True):
     parser.add_argument("--batch-size", type=int, default=1)
 
 
-CONDITIONS = ("reference", "persistent", "optimized", "accelerated", "robot-stream")
+ROBOT_CONDITIONS = ("robot-stream", "robot-bounded")
+CONDITIONS = ("reference", "persistent", "optimized", "accelerated", *ROBOT_CONDITIONS)
 
 
 def build_parser():
@@ -184,9 +189,9 @@ def execute_run(args, started):
     reject_restarted_execution()
     contract = _contract(args, args.condition)
     jobs = load_manifest(args.manifest, contract=contract)
-    robot = args.condition == "robot-stream"
+    robot = args.condition in ROBOT_CONDITIONS
     if robot and any(job.profile != "yam" or job.yam32 or not job.left_wrist for job in jobs):
-        raise ValueError("robot-stream requires three-camera YAM inputs with 16-second windows")
+        raise ValueError(f"{args.condition} requires three-camera YAM inputs with 16-second windows")
     directory = args.run_dir.expanduser().resolve()
     fingerprint = hashlib.sha256(canonical_json(contract).encode()).hexdigest()
     # The stage selector is intentionally excluded: segmentation and captioning
@@ -203,9 +208,11 @@ def execute_run(args, started):
             atomic_json(metadata_path, metadata)
         store = RunStore(directory / "run.sqlite")
         try:
-            optimized = args.condition in {"optimized", "accelerated", "robot-stream"}
+            optimized = robot or args.condition in {"optimized", "accelerated"}
             direct = args.condition == "accelerated"
             options = {"preparation_mode": "direct" if direct else "robot-stream"} if direct or robot else {}
+            if args.condition == "robot-bounded":
+                options["bounded_gdn"] = True
             cache_bytes = 256 * 1024**2 if optimized else 0
             factory = lambda: NativeBackend(args.source, captioner_headroom_gib=args.captioner_headroom_gib,
                                              frame_cache_bytes=cache_bytes, **options)

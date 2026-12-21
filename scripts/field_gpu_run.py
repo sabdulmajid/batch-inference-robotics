@@ -14,7 +14,7 @@ import sys
 from threading import Event, Thread
 from time import monotonic
 
-from bir.cli import atomic_json
+from bir.cli import ROBOT_CONDITIONS, atomic_json
 from bir.manifest import file_sha256
 from bir.resource_ledger import reject_restarted_execution
 
@@ -92,7 +92,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("manifest", "source", "run-dir", "output"):
         parser.add_argument("--" + key, type=Path, required=True)
-    parser.add_argument("--condition", choices=("optimized", "robot-stream"), required=True)
+    parser.add_argument("--condition", choices=("optimized", *ROBOT_CONDITIONS), required=True)
     parser.add_argument("--gpus", type=int, choices=(3, 4), default=3)
     parser.add_argument("--captioner-headroom-gib", type=float, default=4.0)
     parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
