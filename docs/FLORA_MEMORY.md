@@ -118,13 +118,27 @@ The run used four CPU cores for 2,182 seconds, or 2.424444 core-hours.
 It stopped before generating any text. The GPU pilot measured agreement
 of inputs, plans and captions. It did not compare internal layer values.
 
-The follow-up diagnostic repeats the stock layer to check stability.
-It compares the five rule inputs and measures differences in query and
-key normalization. It counts unequal bit patterns and unequal numerical
-values separately, then reports the maximum absolute error and the L2
-norm of the difference divided by the stock L2 norm. The diagnostic
-preserves the exact check. No numerical tolerance can turn a failure
-into a pass.
+The [follow-up diagnostic](../reports/field-gdn-diagnostic.json) at
+[b06643e](https://github.com/sabdulmajid/batch-inference-robotics/tree/b06643e)
+reproduced all six output hashes from the first replay. The five inputs
+to the rule matched across all runs in the diagnostic. Running the stock
+layer twice gave identical results. The bounded version changed 0.33%
+of the projected values. The exact check again failed with exit code 1.
+
+| First layer on CPU | Values that changed | Maximum absolute error | Relative L2 error |
+|---|---:|---:|---:|
+| Rule output (BF16) | 22,201 of 70,201,344 | 0.015625 | 0.00007213 |
+| Final state (FP32) | 270,335 of 786,432 | 0.013013 | 0.00025468 |
+| Projected output (BF16) | 193,104 of 58,501,120 | 0.125 | 0.00004259 |
+
+Relative L2 error divides the length of the difference vector by the
+length of the stock result. Every changed bit pattern also changed
+the numerical value. A separate check normalized the query and key
+tensors in one pass and in windows. Both first differed at token index
+2,856, counting from zero. The rule and projected outputs first differed
+there too. This identifies a possible source of the discrepancy. It
+does not isolate the cause or measure differences inside the GPU model.
+The diagnostic used four CPU cores for 2,635 seconds, or 2.927778 core-hours.
 
 The [operator report](../reports/field-gdn-cpu.json) compares one
 cold call per process using generated tensors. The shape was

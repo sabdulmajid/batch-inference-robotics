@@ -30,6 +30,32 @@ def test_linux_replay_preserves_failed_exact_agreement():
     assert linux["caption_scales"] != mac["caption_scales"]
 
 
+def test_diagnostic_reproduces_original_replay_and_localizes_differences():
+    reports = Path(__file__).resolve().parents[1] / "reports"
+    original = json.loads((reports / "field-gdn-replay.json").read_text())
+    repeat = json.loads((reports / "field-gdn-diagnostic.json").read_text())
+    diag = repeat.pop("diagnostic")
+    stock_repeat = repeat["sha256"].pop("stock_repeat")
+    assert stock_repeat == original["sha256"]["stock"]
+    assert repeat == original
+    assert diag["stock_repeat_exact"] and diag["same_rule_inputs"]
+    inputs = diag["rule_inputs"]
+    assert set(inputs["stock"]) == {"query", "key", "value", "g", "beta"}
+    assert inputs["stock"] == inputs["stock_repeat"] == inputs["bounded"]
+    for item in diag["differences"]["stock_repeat"].values():
+        assert item["bitwise_different_elements"] == item["numerically_different_elements"] == 0
+        assert item["max_abs_error"] == item["relative_l2_error"] == 0
+    changed = diag["differences"]["bounded"] | diag["normalization"]
+    for name, count in {"rule_output": 22201, "state": 270335, "projected_output": 193104,
+                        "query": 2698, "key": 3771}.items():
+        item = changed[name]
+        assert item["bitwise_different_elements"] == item["numerically_different_elements"] == count
+        assert 0 < item["relative_l2_error"] < math.inf
+        assert 0 < item["max_abs_error"] < math.inf
+        if name != "state":
+            assert item["first_bitwise_difference_token_zero_based"] == 2856
+
+
 @pytest.mark.parametrize("dtype", ["bfloat16", "float32"])
 def test_difference_counts_keep_signed_zero_and_token_offsets(dtype):
     torch = pytest.importorskip("torch")

@@ -13,8 +13,11 @@ The three-recording comparison is submission 21 of 22. It reserves 1.50
 GPU-hours. One slot and 1.20 GPU-hours remain protected for reproduction.
 The [Linux first-layer replay](FLORA_MEMORY.md#cpu-evidence) failed
 exact agreement on the real 11,426-token input. All three result hashes
-differed. It used 2.424444 core-hours, bringing CPU-only use to 7.76 of
-32 core-hours. GPU caption agreement remains a separate result.
+differed. The [diagnostic](../reports/field-gdn-diagnostic.json) reproduced
+the failure. The original layer repeated exactly. The bounded version
+changed 193,104 of 58,501,120 projected values. The two CPU runs used
+2.424444 and 2.927778 core-hours. Cumulative CPU-only use is 10.687778
+of 32 core-hours. GPU caption agreement remains a separate result.
 
 The CPU suite passed 404 tests. The two skipped policy tests passed in
 the separate trainer environment. All 39 web tests passed. Earlier
