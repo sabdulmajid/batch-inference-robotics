@@ -1,5 +1,11 @@
 # Project status
 
+## FLORA Captioner memory
+
+The [memory study](FLORA_MEMORY.md) targets the three-card failure on
+the original cube recording. The new condition is experimental.
+GPU submissions remain paused. Earlier results below retain their scope.
+
 ## Policy data selection
 
 The [fixed comparison](POLICY_STUDY.md) is complete. The shorter half
