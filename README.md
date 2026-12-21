@@ -5,10 +5,11 @@ Give the engine an overhead video and two wrist videos per attempt.
 It runs NVIDIA FLORA, saves each stage and exports one JSONL record
 per interval. Each record identifies the source videos and the model output.
 
-On three RTX 3090s, our original FLORA configuration ran out of memory
-on all three ArmnetBench recordings. **The bounded mode finished all
-three on the same GPUs.** It processes the Captioner input in smaller
-windows. The five captions matched the four-GPU run.
+**We ran FLORA on three RTX 3090s with all three camera views.**
+Our original configuration ran out of memory on each of three ArmnetBench
+recordings. The optional `robot-bounded` mode processes the Captioner
+input in smaller windows. It finished all three recordings twice.
+Both runs produced the same five captions as the four-GPU reference.
 
 [**Watch a real cube transfer attempt**](https://flora-rollout-review.aymanftw.chatgpt.site/#gpu) · [Read the labels](reports/field-labels.json) · [Check the three-GPU results](docs/FLORA_MEMORY.md)
 
@@ -35,8 +36,8 @@ The browser plays saved results without an account or GPU.
 
 | Test | Result |
 |---|---|
-| [Three RTX 3090s](docs/FLORA_MEMORY.md#three-recording-comparison) | The bounded run took 369.87 s. All 13 model inputs, five captions, intervals and plans matched the four-GPU reference. |
-| Resume on CPU | Restored all six stages in 1.41 s with zero new model calls. |
+| [Three RTX 3090s](docs/FLORA_MEMORY.md#three-recording-comparison) | The first run took 369.87 s and the [fresh run](docs/FLORA_MEMORY.md#fresh-reproduction) took 310.90 s. Both matched all 13 model inputs, five captions, intervals and plans. |
+| Resume on CPU | Restored all six stages in 1.41 s and 1.10 s. Neither resume called a model. |
 | [Four RTX 3090s](docs/ROBOT_HARDWARE.md) | The original streaming path completed all three recordings in 280.31 s in an earlier run. |
 
 The incomplete control prevents a speed comparison.

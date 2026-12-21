@@ -1,0 +1,354 @@
+{
+  "schema": "bir.field.gdn-repro.v1",
+  "code_commit": "d6c4eae5e00d158bb8bd5f4215aa42ec37447111",
+  "allocation": {
+    "cpu_count": 4,
+    "elapsed_seconds": 321,
+    "exit_code": "0:0",
+    "gpu_count": 3,
+    "restart_index": 0,
+    "state": "COMPLETED"
+  },
+  "allocated_gpu_hours": 0.2675,
+  "framework": {
+    "status": "complete",
+    "torch_version": "2.11.0+cu128",
+    "cuda_runtime": "12.8",
+    "visible_device_count": 3
+  },
+  "cuda_bf16_correct": [
+    true,
+    true,
+    true
+  ],
+  "fresh": {
+    "schema": "bir.field.native.v1",
+    "manifest_sha256": "cfb4f871a5034fa9aa2c684a5c10777a619429e31aee7f1ff2d7943831b8e4ae",
+    "flora_revision": "129a2ada74c526ee4692f3d1b111bea6ca19d5b7",
+    "model_revisions": {
+      "tempseg": "114a1076f70eb53f4a58ac045505db3087e79347",
+      "captioner": "fef0bbfe11829ca7f3539d58da7a6a2c2f109dc6",
+      "tempseg_base": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+    },
+    "candidate": {
+      "condition": "robot-bounded",
+      "episodes": [
+        {
+          "id": "transfer_cube/act/000003",
+          "duration_s": 40.65,
+          "source_sha256": {
+            "left_wrist": "ef408f8f353cb2654c587a1c3f3219b7b8f33de19dcdaca1000b29211fbd1ba7",
+            "main": "1aa13586dd104773d93506a741fd974b74e4e49cb16dac40cca9c9369aec2418",
+            "right_wrist": "d8cdd14ad557e8a34415d2cad9681470792256d7393dc12521ad6df01d77fe47"
+          },
+          "captions": 2,
+          "temporal_windows": 4,
+          "native_inputs": 6,
+          "native_inputs_sha256": "360e4a4690239d4e2cd3619835b495329437780fbeaac4a2ec00486704ac2711",
+          "intervals_sha256": "41ce2797d9789be93aa9f1c998ae537a5a7dd9feac073df3bdc03de468f2b2e5",
+          "captions_sha256": "6dc4374ea382d8c7eea81928d6ab8a8396eb9dc2e0f2fe7d8a5463529ffaadea",
+          "pipeline_sha256": "7455f40e8e3af33fecc74b0078eda3fb9f56f792393e7ddb178c094f1c7f35af",
+          "parameter_bytes_by_device": {
+            "tempseg": {
+              "cuda:0": 19165857248
+            },
+            "captioner": {
+              "cuda:0": 16407404128,
+              "cuda:1": 19031447424,
+              "cuda:2": 19274614784
+            }
+          },
+          "placement_sha256": "930ed4747c7551edc67441d68e90944c10f12c1553df36b250c9387658ccece6",
+          "stage_elapsed_s": {
+            "tempseg": 77.05217256490141,
+            "captioner": 141.940360060893
+          },
+          "stream": {
+            "hits": 4,
+            "fallbacks": 0,
+            "planned_windows": 4
+          }
+        },
+        {
+          "id": "open_lamp_door/act/000003",
+          "duration_s": 23.25,
+          "source_sha256": {
+            "left_wrist": "3cd2d07f5fdab1961edfa84c56a2fa11c54fd1141ef6e93271404d05d7237ddc",
+            "main": "7592ae8d15ede8290bb0c552c169b44559eb071b2a16d257052e49e7aa3e2a32",
+            "right_wrist": "588488e5be781b01f75d2c0b9fa8d8490c44b2a40837c93a81e49dbd065c77b4"
+          },
+          "captions": 2,
+          "temporal_windows": 2,
+          "native_inputs": 4,
+          "native_inputs_sha256": "25f85cc75b143d13e029e9e18e4e261e2f18c4862de0bfb9bf06fdb1c9a72732",
+          "intervals_sha256": "770c4451fd33429f80c44049c59abcec3806369294a58d3ffad47233500e4bfa",
+          "captions_sha256": "b0dc4e96a9b0a67b38818fc358715fa1aa7cb2d0ff896e07e1055079856337b6",
+          "pipeline_sha256": "5645280de889c852a26a28d298e8c8cf4b70e9407e00e633c817e727618b9a07",
+          "parameter_bytes_by_device": {
+            "tempseg": {
+              "cuda:0": 19165857248
+            },
+            "captioner": {
+              "cuda:0": 16407404128,
+              "cuda:1": 19031447424,
+              "cuda:2": 19274614784
+            }
+          },
+          "placement_sha256": "930ed4747c7551edc67441d68e90944c10f12c1553df36b250c9387658ccece6",
+          "stage_elapsed_s": {
+            "tempseg": 12.846952743828297,
+            "captioner": 42.2962283603847
+          },
+          "stream": {
+            "hits": 2,
+            "fallbacks": 0,
+            "planned_windows": 2
+          }
+        },
+        {
+          "id": "insert_candle/act/000004",
+          "duration_s": 20.55,
+          "source_sha256": {
+            "left_wrist": "18f4a779467babcefb80f74d2ad63b9f94fdd482af02603146c8a63d7c895d23",
+            "main": "dc57eecbdc990be144ae0d83dd244506454a17c0538cda4b37ca8879040c002f",
+            "right_wrist": "69f70e93c9bdb7ce516d1712e5c44b35960f89289ce7b3577c0da551857c14ff"
+          },
+          "captions": 1,
+          "temporal_windows": 2,
+          "native_inputs": 3,
+          "native_inputs_sha256": "97393cfeec330934542f85fee00957b435dd935bc20613be3c98235786b9bede",
+          "intervals_sha256": "2901fd329e5a2c7b594fe12f97888c5652effec414e147701e9103257ce16221",
+          "captions_sha256": "0c8013cb88715661376d319d12732631f30ba73f303e261cea7be681e525c626",
+          "pipeline_sha256": "b27f42823713d2fe832afc70d779171e6d93112333a97695d342f36a951489b0",
+          "parameter_bytes_by_device": {
+            "tempseg": {
+              "cuda:0": 19165857248
+            },
+            "captioner": {
+              "cuda:0": 16407404128,
+              "cuda:1": 19031447424,
+              "cuda:2": 19274614784
+            }
+          },
+          "placement_sha256": "930ed4747c7551edc67441d68e90944c10f12c1553df36b250c9387658ccece6",
+          "stage_elapsed_s": {
+            "tempseg": 11.245924883056432,
+            "captioner": 18.212023324798793
+          },
+          "stream": {
+            "hits": 2,
+            "fallbacks": 0,
+            "planned_windows": 2
+          }
+        }
+      ],
+      "export_sha256": "b0f39fdf4e78c63d73fc0ef8746b2b4485388f6b931a1b76a0e2b2a420abb90a",
+      "shared_contract_sha256": "45b5f92c974e9e02b71c57772b3af355b3652242c882ed0449ec787d050f9229",
+      "workload_sha256": "8d58f550dd8e6dd23abc18d9ac0fff4ef7986d7297f2ed4fa31135104d4bc245",
+      "cli_workflow_s": 307.49941545911133,
+      "captions": 5,
+      "native_inputs": 13,
+      "headroom_gib": 4.0,
+      "runtime_sha256": "27d47d637874b641f03557d5bd06ad2944596343f71882d00184f5d9da7fecd1",
+      "bounded_gdn": {
+        "version": 1,
+        "window_tokens": 2048,
+        "layers": 48,
+        "calls_per_layer": 5,
+        "tokens_per_layer": 54068,
+        "windows_per_layer": 29
+      },
+      "timing": {
+        "load_s": {
+          "tempseg": 53.71266101766378,
+          "captioner": 98.25049526197836
+        },
+        "manifest_verification_within_load_s": 75.56800000000001,
+        "generation_s": 117.44,
+        "generation_calls": 13
+      },
+      "allocator": {
+        "backend": "native",
+        "expandable_segments_requested": true,
+        "settings_sha256": "bf5f6231fe23e99d0a4fa21f8a989e1a007720c7bfbf1285c65777b0507b3296"
+      },
+      "devices": [
+        {
+          "device": 0,
+          "max_used_mib": 24073,
+          "mean_utilization_pct": 18.19,
+          "model": "NVIDIA GeForce RTX 3090",
+          "peak_allocated_bytes": 24580505600,
+          "peak_reserved_bytes": 24899485696,
+          "sample_errors": 0,
+          "samples": 149,
+          "total_bytes": 25296044032
+        },
+        {
+          "device": 1,
+          "max_used_mib": 23493,
+          "mean_utilization_pct": 9.05,
+          "model": "NVIDIA GeForce RTX 3090",
+          "peak_allocated_bytes": 23841650176,
+          "peak_reserved_bytes": 24295505920,
+          "sample_errors": 0,
+          "samples": 149,
+          "total_bytes": 25296044032
+        },
+        {
+          "device": 2,
+          "max_used_mib": 23269,
+          "mean_utilization_pct": 7.75,
+          "model": "NVIDIA GeForce RTX 3090",
+          "peak_allocated_bytes": 24360223744,
+          "peak_reserved_bytes": 24366809088,
+          "sample_errors": 0,
+          "samples": 149,
+          "total_bytes": 25296044032
+        }
+      ],
+      "subprocess_seconds": 310.90479107992724,
+      "gpu_capacity_seconds": 932.7143732397817,
+      "gpu_report_sha256": "b268a1bb1a0b7e8f2710649a38dcb176b02ba94e97696c8ccf59c80223c2032c"
+    },
+    "comparison": {
+      "compatible": true,
+      "matches": {
+        "id": true,
+        "source_sha256": true,
+        "duration_s": true,
+        "captions": true,
+        "temporal_windows": true,
+        "native_inputs": true,
+        "native_inputs_sha256": true,
+        "intervals_sha256": true,
+        "captions_sha256": true,
+        "pipeline_sha256": true,
+        "workload": true,
+        "runtime": true,
+        "parameter_bytes": true
+      },
+      "scope": "sample",
+      "measured_target_pass": true,
+      "full_sample_pass": true,
+      "reference_sha256": "f8e2c95c086144370b3db7579a0c46f1ddc5d9c7cf158b458316aaf4b1c045a3",
+      "reference_condition": "robot-stream",
+      "target_three_gpus_4_gib": true,
+      "placement_changed": true,
+      "gpu_count_delta": -1,
+      "headroom_gib_delta": -4.0
+    }
+  },
+  "bounded_before_captioner_close": {
+    "allocated_bytes": [
+      16417036800,
+      19039984128,
+      19283149824
+    ],
+    "reserved_bytes": [
+      24899485696,
+      24295505920,
+      24060624896
+    ],
+    "free_bytes": [
+      54460416,
+      662634496,
+      897515520
+    ]
+  },
+  "ordered_inputs": {
+    "transfer_cube/act/000003": {
+      "segment": [
+        [
+          "5e2febc63ca90385205fe3e3d97dee5a2215ec0f0964327082a69d57de07b202",
+          5493,
+          1024
+        ],
+        [
+          "83bee5cf83975ebc98f718ed1f61cb3ff2075ee6b9b2b783327c54823970ab22",
+          5492,
+          1024
+        ],
+        [
+          "9f03edcd6be4ff95c291b1b7e28d77aedda9d2a3335a0c0efcbc778263217d52",
+          5492,
+          1024
+        ],
+        [
+          "8845b9f01988b42020f74a64ff7abf0939be822ff73adb2825648058a5004191",
+          5492,
+          1024
+        ]
+      ],
+      "caption": [
+        [
+          "dda831fb09c04e4ce9951d7771d1a4e478d77c24bfa73f7d45b9abd5b3613e5b",
+          11426,
+          512
+        ],
+        [
+          "347fbb1c80db1632eb8573b1dc39ca05be543f030981fa4acb732d2be648bf75",
+          11477,
+          512
+        ]
+      ]
+    },
+    "open_lamp_door/act/000003": {
+      "segment": [
+        [
+          "ef3fe88dbf5b25e2d00704289db4c5989314c20f04d30f8d504926858f47aac0",
+          5493,
+          1024
+        ],
+        [
+          "052ced8c68b3d55bc3bbe36c1a5a0797ce47f9615b38bac31e40da0c8666a453",
+          5492,
+          1024
+        ]
+      ],
+      "caption": [
+        [
+          "02201c2e38c5db5ecaf2168c335388f79b9822e229d6df39544c9fd91007acf2",
+          11554,
+          512
+        ],
+        [
+          "132a7f5f293ac6e35338cea771b37a14933cecefa3618085f1fb96efe1bb558e",
+          9072,
+          512
+        ]
+      ]
+    },
+    "insert_candle/act/000004": {
+      "segment": [
+        [
+          "e8670a99578f263c44bb72c0283c2579ace15080646cef3cc4f1f0707dfd4742",
+          5493,
+          1024
+        ],
+        [
+          "69e4220933b6fe0728baa1de3b0eb4312105fba944cfdc5802fe3a8a3f82b7ad",
+          5492,
+          1024
+        ]
+      ],
+      "caption": [
+        [
+          "3fc55fcb7356c690ea4a676d560883354cfda2420f3cf6372f043de7e0ee7fe4",
+          10539,
+          512
+        ]
+      ]
+    }
+  },
+  "resume": {
+    "status": "complete",
+    "returncode": 0,
+    "original_evidence_unchanged": true,
+    "fresh_model_calls": 0,
+    "fresh_stage_attempts": 0,
+    "resumed_stages": 6,
+    "elapsed_seconds": 1.0968115092255175
+  },
+  "scope": "Fresh bounded annotation with isolated CPU resume. Same inputs, plans, intervals, outputs and device map as the bounded condition in the comparison."
+}

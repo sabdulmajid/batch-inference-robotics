@@ -2,14 +2,13 @@
 
 ## Mission and authority
 
-Active work is the FLORA Captioner memory experiment in docs/FLORA_MEMORY.md.
+The FLORA Captioner memory study in docs/FLORA_MEMORY.md is complete.
 Preserve the previous policy study, all old results and review history.
 Keep the experimental robot-bounded path opt-in. Preserve native defaults.
-The last hardware study ended at 19 submissions and 20.129722 of
-24 GPU-hours. Only the three-card FLORA memory test may use slots
-20 through 22. Reserve one for final reproduction. Carry
-forward the project ledger. Keep substantial remote CPU work in SLURM.
-Do not start policy training or Rewarder experiments in this phase.
+All 22 GPU submissions are used. The project used 21.349722 of
+24 GPU-hours. Carry forward the project ledger. No more jobs are
+authorized for this study. Keep substantial remote CPU work in SLURM.
+Do not start policy training or Rewarder experiments.
 
 Work autonomously on routine implementation, dependency setup, bounded experiments, debugging, review, commits, and pushes within the user's launch authorization and configs/resource_policy.yaml. Respect actual account, filesystem, scheduler, and host-tool restrictions.
 

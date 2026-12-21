@@ -2,7 +2,7 @@
 
 **Yes, on three recorded robot attempts.** With three RTX 3090s,
 `robot-stream` ran out of memory on the first caption of each recording.
-`robot-bounded` finished all three. It kept the overhead camera and
+`robot-bounded` finished all three in two separate runs. It kept the overhead camera and
 both wrist cameras. It used the same model weights and frame plans.
 
 ## Three-recording comparison
@@ -48,10 +48,38 @@ the bounded checks. We charged all 842 seconds on three GPUs, or
 process did less work. Agreement with the four-GPU run also preserves
 its [caption mistakes](ROBOT_HARDWARE.md#what-to-check-in-the-video).
 
+## Fresh reproduction
+
+The [second run](../reports/field-gdn-repro.json) started with an empty
+run directory in a separate allocation. It used the same
+[engine revision](https://github.com/sabdulmajid/batch-inference-robotics/tree/d6c4eae5e00d158bb8bd5f4215aa42ec37447111)
+and the same three recordings. **All three finished again.** The process
+took 310.90 s, including 151.96 s for loading and 117.44 s for generation.
+The allocation lasted 321 s on three RTX 3090s, or 0.267500 GPU-hours.
+
+Both bounded runs used the same layer placement and reached the same
+peak allocated and reserved memory on each GPU. All 48 layers again
+processed 54,068 tokens in 29 windows each. All 13 ordered inputs,
+all five captions and intervals, and the processing plans matched
+both the first bounded run and the four-GPU reference.
+
+When comparing fresh exports, join on episode and interval index.
+The request IDs matched. The generated record IDs changed because the
+payload includes timing data. A separate CPU resume restored all six
+stages in 1.10 s. It started no new attempts, called no models and
+left the original files unchanged.
+
+The pilot, comparison and reproduction used **1.220000 GPU-hours**
+in total. This includes the failed control, setup and idle time.
+The study used the last three of the project's 22 submissions.
+
+## Check the saved evidence
+
 From the repository root, run the following check with the lightweight
-package installed. It compares the published input hashes, intervals,
-labels and failures. It checks the saved resume and allocation totals.
-It needs no videos, model files or GPU.
+package installed. It compares both runs with the four-GPU reference
+and checks the saved input hashes, labels, failures, memory peaks,
+resumes and allocation totals. It needs no videos, model files or GPU.
+To run the models, follow the [GPU procedure](#gpu-validation-procedure).
 
 ```sh
 python scripts/field_memory_check.py
@@ -138,12 +166,11 @@ on one device does not guarantee identical results on other devices.
    speedup or cost reduction from historical timings or card count.
    If the simpler stock setup succeeds, report it as an alternative.
 
-The Linux replay checks the first layer independently. Only the GPU
-pilot can test complete caption generation. The project allows three
-more GPU submissions for this study. The maximum requests are 20 minutes
-for the pilot, 30 for the pair and 24 for reproduction. With three cards
-these total 3.70 GPU-hours. Prior use was 20.129722 of 24 GPU-hours.
-Protect the reproduction slot and 1.20 GPU-hours before the pilot.
+The Linux replay checked the first layer independently. The GPU runs
+tested complete caption generation. The limits were 20 minutes for
+the pilot, 30 for the pair and 24 for reproduction. With three cards
+these totaled 3.70 GPU-hours. Prior use was 20.129722 of 24 GPU-hours.
+We reserved one submission and 1.20 GPU-hours for reproduction.
 The pilot spent 56.895 s generating. For three episodes we counted the
 rest of the allocation once and tripled generation time. Adding 25%
 and rounding up gave 519 s per run. The 1,038 s estimate for two runs

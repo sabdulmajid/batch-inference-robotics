@@ -73,7 +73,8 @@ def check_bounded(run, labels):
     require(candidate["bounded_gdn"] == dict(version=1, window_tokens=2048, layers=48,
             calls_per_layer=5, tokens_per_layer=54068, windows_per_layer=29), "Different window counts")
     resume = run["resume"]
-    require(resume["status"] == "complete" and resume["original_evidence_unchanged"] is True
+    require(resume["status"] == "complete" and resume["elapsed_seconds"] > 0
+            and resume["original_evidence_unchanged"] is True
             and resume["resumed_stages"] == 6 and resume["fresh_stage_attempts"] == 0
             and resume["fresh_model_calls"] == 0 and resume["returncode"] == 0, "Resume check failed")
     parent = run["allocation"]
@@ -115,8 +116,28 @@ def check_pair(pair, labels):
     return bounded
 
 
+def check_reproduction(pair, repro, labels):
+    """Check both fresh runs against the four-GPU reference and each other."""
+    first = check_pair(pair, labels)
+    parent = repro["allocation"]
+    require(repro["schema"] == "bir.field.gdn-repro.v1"
+            and parent["state"] == "COMPLETED" and parent["exit_code"] == "0:0",
+            "Expected a completed reproduction")
+    second = check_bounded(repro, labels)
+    require(first["gpu_report_sha256"] != second["gpu_report_sha256"],
+            "Reused GPU report")
+    require(pair["ordered_inputs"] == repro["ordered_inputs"], "Different ordered inputs")
+    # Placement and parameter bytes were checked against the same pilot above.
+    for a, b in zip(first["devices"], second["devices"], strict=True):
+        require(all(a[k] == b[k] for k in ("total_bytes", "peak_allocated_bytes", "peak_reserved_bytes")),
+                "Published device capacities or memory peaks differ")
+    return first, second
+
+
 if __name__ == "__main__":
-    check_pair(report("gdn-pair"), report("labels"))
+    first, second = check_reproduction(report("gdn-pair"), report("gdn-repro"), report("labels"))
     print("Stock: 0/3 caption stages completed (GPU memory). All 11 attempted inputs matched.")
-    print("Bounded: 3/3 completed. All 13 inputs, 5 captions, intervals and plans match the four-GPU reference.")
-    print("CPU resume: 6 stages, 0 model calls. These checks use saved evidence.")
+    print(f"Bounded: 3/3 completed twice ({first['subprocess_seconds']:.2f} s and "
+          f"{second['subprocess_seconds']:.2f} s). Same placement and memory peaks.")
+    print("Both runs match the four-GPU reference on all 13 inputs, 5 captions, intervals and plans.")
+    print("Each CPU resume restored 6 stages with 0 new model calls. These checks use saved evidence.")
