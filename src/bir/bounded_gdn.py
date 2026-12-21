@@ -27,8 +27,14 @@ def bounded_rule(rule, query, key, value, g, beta, chunk_size=GROUP,
 
     state = initial_state
     result = None
-    for start in range(0, length, WINDOW_TOKENS):
+    start = 0
+    while start < length:
         stop = min(start + WINDOW_TOKENS, length)
+        # Avoid a separate short tail. A single-token slice produced
+        # different BF16 results on Linux. Shift a whole scan group
+        # so that only the last call pads, as in the stock rule.
+        if 0 < length - stop < GROUP:
+            stop -= GROUP
         need_state = stop < length or output_final_state
         part, state = rule(
             *(x[:, start:stop] for x in inputs),
@@ -46,6 +52,7 @@ def bounded_rule(rule, query, key, value, g, beta, chunk_size=GROUP,
                 result = part.new_empty(value.shape)
             result[:, start:stop].copy_(part)
             del part
+        start = stop
     if audit is not None:
         audit["calls"][layer] += 1
         audit["windows"][layer] += (length + WINDOW_TOKENS - 1) // WINDOW_TOKENS

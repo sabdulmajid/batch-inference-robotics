@@ -18,7 +18,7 @@
     "torch": "2.11.0",
     "transformers": "5.8.1",
     "fallback_sha256": "b0541ee0e4e9d1a5c719faa1f544a4bb4561229337418e2263253df38cd691e9",
-    "adapter_sha256": "18a4b85e3f4e8dc685ee8529dc5651df13fb3374aa532e38c9347e3409bf9ab8",
+    "adapter_sha256": "501690e6bd70cac9fc8f0186f0ab2b335e30f11525af0a2382a327283030d88e",
     "input_dtypes": [
       "torch.bfloat16",
       "torch.bfloat16",
@@ -38,16 +38,16 @@
   },
   "cases": {
     "stock": {
-      "peak_rss_before_call_bytes": 707346432,
-      "peak_rss_through_call_bytes": 4026744832,
-      "call_seconds": 4.090063625015318,
+      "peak_rss_before_call_bytes": 749125632,
+      "peak_rss_through_call_bytes": 3187212288,
+      "call_seconds": 6.471129333018325,
       "output_sha256": "dfc13b15b063e9e258432e13fd83602dfa508d7290d199d86602a2b800396652",
       "state_sha256": "bbbb03fe8dcf893141eb9366d51a7af74bec189f52c593bb185ad7c818bb2399"
     },
     "bounded": {
-      "peak_rss_before_call_bytes": 747995136,
-      "peak_rss_through_call_bytes": 2010447872,
-      "call_seconds": 1.2684971250128,
+      "peak_rss_before_call_bytes": 748519424,
+      "peak_rss_through_call_bytes": 1969192960,
+      "call_seconds": 2.2855806670850143,
       "output_sha256": "dfc13b15b063e9e258432e13fd83602dfa508d7290d199d86602a2b800396652",
       "state_sha256": "bbbb03fe8dcf893141eb9366d51a7af74bec189f52c593bb185ad7c818bb2399"
     }

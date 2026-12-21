@@ -5,12 +5,12 @@
 The [memory study](FLORA_MEMORY.md) targets the three-card failure on
 the original cube recording. The new condition is experimental.
 The CPU test at 11,426 tokens produced identical output and final state.
-Peak process memory was 3.75 GiB for the stock operator and 1.87 GiB for
+Peak process memory was 2.97 GiB for the stock operator and 1.83 GiB for
 the new operator. This result covers one operation with generated inputs.
 The real first-layer Linux replay is pending. GPU submissions remain
 paused. The full three-card path remains unverified.
 
-The CPU suite passed 401 tests. The two skipped policy tests passed in
+The CPU suite passed 404 tests. The two skipped policy tests passed in
 the separate trainer environment. All 39 web tests passed. Earlier
 results below retain their scope.
 

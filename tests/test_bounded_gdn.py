@@ -24,7 +24,8 @@ def limited_threads():
 
 @pytest.mark.parametrize("length,with_state,return_state,normalize", [
     (63, False, False, False), (2048, True, True, True),
-    (2049, False, True, True), (4096, True, False, False), (4161, True, True, True),
+    (2049, False, True, True), (2111, False, True, True), (2112, False, True, True),
+    (4096, True, False, False), (4097, True, True, True), (4161, True, True, True),
 ])
 @torch.inference_mode()
 def test_matches_torch_recurrence(limited_threads, length, with_state, return_state, normalize):
@@ -50,6 +51,9 @@ def test_matches_torch_recurrence(limited_threads, length, with_state, return_st
     assert result.dtype == expected.dtype
     assert sum(sizes) == length and max(sizes) <= WINDOW_TOKENS
     assert all(size % 64 == 0 for size in sizes[:-1])
+    if length > WINDOW_TOKENS:
+        assert sizes[-1] >= 64
+        assert len(sizes) == (length + WINDOW_TOKENS - 1) // WINDOW_TOKENS
     if return_state:
         assert last.dtype == torch.float32 and torch.equal(last, final)
     else:

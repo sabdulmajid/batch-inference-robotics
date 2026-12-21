@@ -17,8 +17,9 @@ This is consistent with the allocation failure. The old log has no stack
 trace to identify which allocation failed.
 
 The experimental `robot-bounded` condition runs the same PyTorch rule on
-2,048 tokens at a time. Each window contains 32 complete groups. Only
-the last group can need padding. The FP32 recurrent state passes to the
+at most 2,048 tokens at a time. A window has up to 32 groups. If
+the last window would have fewer than 64 tokens, the preceding window
+gives it one full group. Only the last group can need padding. The FP32 recurrent state passes to the
 next window. One padded FP32 array now needs at most 48 MiB at batch
 size one. This bound excludes weights, the full inputs and output,
 convolution, cache and the rest of the model.
@@ -69,11 +70,21 @@ results are part of this experiment.
 
 The [operator report](../reports/field-gdn-cpu.json) compares one
 cold call per process using generated tensors. The shape was
-`[1, 11426, 48, 128]`. The macOS Arm64 process peaked at **3.75 GiB**
-for stock and **1.87 GiB** for bounded execution. The BF16 outputs
+`[1, 11426, 48, 128]`. The macOS Arm64 process peaked at **2.97 GiB**
+for stock and **1.83 GiB** for bounded execution. The BF16 outputs
 and FP32 final states matched byte for byte. Peak resident memory
 includes imports and input allocation. These numbers describe one CPU
 operation. They give no GPU memory or end-to-end speed estimate.
+
+[Linux CI](https://github.com/sabdulmajid/batch-inference-robotics/actions/runs/50709564417)
+found a BF16 mismatch on a 2,049-token test. The initial implementation
+left one token in the last window. The revised split is 1,984 + 65.
+The check still requires exact equality. All five recorded caption
+lengths keep the original splits. The queued Linux first-layer replay
+uses the earlier code at `b752b72` with the same 11,426-token split.
+The [initial Mac run](../reports/field-gdn-cpu-initial.json) measured
+3.75 and 1.87 GiB. The variation between runs limits the precision of
+these process measurements.
 
 The [recorded-video check](../reports/field-reuse-macos.json) explains
 why we did not add a Captioner image cache. Of 240 frame positions,
