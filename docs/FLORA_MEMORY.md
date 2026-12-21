@@ -1,12 +1,36 @@
 # Can FLORA caption three camera views on three 24 GiB GPUs?
 
-A lab with three GPUs could run the full model if the temporary tensors fit.
-The existing [four-card run](ROBOT_HARDWARE.md) provides a reference.
-The [three-card run](../reports/field-hardware.json) loaded all weights.
-It failed on the first caption for a real ArmnetBench cube transfer.
-It requested 270 MiB with 251.94 MiB free on device 1.
+**Yes, for one real cube transfer.** The [original three-card run](../reports/field-hardware.json)
+loaded all weights but failed during the first caption. It requested
+270 MiB with 251.94 MiB free on device 1. The new run processed the same
+three camera views and completed both captions.
 
-## Proposed change
+## Three-card pilot
+
+The [pilot report](../reports/field-gdn-pilot.json) covers one 40.65 s
+[ArmnetBench recording](https://flora-rollout-review.aymanftw.chatgpt.site/#gpu).
+The [frozen engine](https://github.com/sabdulmajid/batch-inference-robotics/tree/d6c4eae)
+ran both models in stages on three RTX 3090s. All parameters and nonempty
+buffers stayed on GPUs during inference. The four segmentation inputs,
+two caption inputs, frame plans, intervals and generated text matched
+the [four-card reference](ROBOT_HARDWARE.md). Each of the 48 Gated
+DeltaNet layers processed 22,903 input tokens in 12 windows.
+
+| Measurement | Result |
+|---|---|
+| Peak allocated tensor memory on GPUs 0, 1 and 2 | 22.84, 22.17 and 22.69 GiB |
+| Peak memory reserved by PyTorch | 23.19, 22.62 and 22.69 GiB |
+| Fresh annotation process through exit | 286.39 s, including 204.67 s loading and 56.895 s generating |
+| Isolated CPU resume | 1.14 s, two stages restored, zero model calls or new attempts |
+| Entire allocation including checks | 301 s on three GPUs, 0.250833 GPU-hours |
+
+GPU 0 exposed 23.56 GiB. The small margin matters for longer recordings.
+The pilot used bounded windows and requested expandable CUDA segments.
+The three-recording comparison gives the original and bounded versions
+the same allocation setting. Until that comparison
+finishes, we cannot attribute the fit to windowing or claim a speedup.
+
+## How the new mode works
 
 FLORA's Captioner uses Qwen3.5. The pinned [PyTorch implementation](https://github.com/huggingface/transformers/blob/v5.8.1/src/transformers/models/qwen3_5/modeling_qwen3_5.py#L234-L313)
 of Gated DeltaNet (GDN) processes 64 tokens at a time but first creates
@@ -69,7 +93,10 @@ more GPU submissions for this study. The maximum requests are 20 minutes
 for the pilot, 30 for the pair and 24 for reproduction. With three cards
 these total 3.70 GPU-hours. Prior use was 20.129722 of 24 GPU-hours.
 Protect the reproduction slot and 1.20 GPU-hours before the pilot.
-Check the budget again with measured pilot costs before the pair.
+The pilot spent 56.895 s generating. For three episodes we counted the
+rest of the allocation once and tripled generation time. Adding 25%
+and rounding up gave 519 s per run. The 1,038 s estimate for two runs
+fits the 30-minute limit. This estimate only determines whether to run.
 
 No changes to the original policy study, selection rules or benchmark
 results are part of this experiment.

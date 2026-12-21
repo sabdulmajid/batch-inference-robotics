@@ -1,0 +1,245 @@
+{
+  "schema": "bir.field.gdn-pilot.v1",
+  "code_commit": "d6c4eae5e00d158bb8bd5f4215aa42ec37447111",
+  "scope": "One ArmnetBench cube transfer, three cameras, batch one. Both the CUDA allocator request and Captioner implementation changed from the previous failed trial. No matched control or speed comparison in this run.",
+  "allocation": {
+    "cpu_count": 4,
+    "elapsed_seconds": 301,
+    "exit_code": "0:0",
+    "gpu_count": 3,
+    "restart_index": 0,
+    "state": "COMPLETED"
+  },
+  "allocated_gpu_hours": 0.25083333333333335,
+  "framework": {
+    "torch_version": "2.11.0+cu128",
+    "cuda_runtime": "12.8",
+    "visible_device_count": 3,
+    "status": "complete"
+  },
+  "cuda_bf16_correct": [
+    true,
+    true,
+    true
+  ],
+  "topology": "Three RTX 3090 GPUs on one node. All three pairwise links reported PHB.",
+  "loads": {
+    "captioner": 1,
+    "tempseg": 1
+  },
+  "cuda_resident": {
+    "captioner": true,
+    "tempseg": true
+  },
+  "captioner_gdn": {
+    "all_runtime_fp32": true,
+    "all_values_equal_saved_checkpoint": true,
+    "checked_after_final_device_placement": true,
+    "tensors": 96
+  },
+  "fresh": {
+    "schema": "bir.field.native.v1",
+    "manifest_sha256": "cfb4f871a5034fa9aa2c684a5c10777a619429e31aee7f1ff2d7943831b8e4ae",
+    "flora_revision": "129a2ada74c526ee4692f3d1b111bea6ca19d5b7",
+    "model_revisions": {
+      "tempseg": "114a1076f70eb53f4a58ac045505db3087e79347",
+      "captioner": "fef0bbfe11829ca7f3539d58da7a6a2c2f109dc6",
+      "tempseg_base": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+    },
+    "candidate": {
+      "condition": "robot-bounded",
+      "episodes": [
+        {
+          "id": "transfer_cube/act/000003",
+          "duration_s": 40.65,
+          "source_sha256": {
+            "left_wrist": "ef408f8f353cb2654c587a1c3f3219b7b8f33de19dcdaca1000b29211fbd1ba7",
+            "main": "1aa13586dd104773d93506a741fd974b74e4e49cb16dac40cca9c9369aec2418",
+            "right_wrist": "d8cdd14ad557e8a34415d2cad9681470792256d7393dc12521ad6df01d77fe47"
+          },
+          "captions": 2,
+          "temporal_windows": 4,
+          "native_inputs": 6,
+          "native_inputs_sha256": "360e4a4690239d4e2cd3619835b495329437780fbeaac4a2ec00486704ac2711",
+          "intervals_sha256": "41ce2797d9789be93aa9f1c998ae537a5a7dd9feac073df3bdc03de468f2b2e5",
+          "captions_sha256": "6dc4374ea382d8c7eea81928d6ab8a8396eb9dc2e0f2fe7d8a5463529ffaadea",
+          "pipeline_sha256": "7455f40e8e3af33fecc74b0078eda3fb9f56f792393e7ddb178c094f1c7f35af",
+          "parameter_bytes_by_device": {
+            "tempseg": {
+              "cuda:0": 19165857248
+            },
+            "captioner": {
+              "cuda:0": 16407404128,
+              "cuda:1": 19031447424,
+              "cuda:2": 19274614784
+            }
+          },
+          "placement_sha256": "930ed4747c7551edc67441d68e90944c10f12c1553df36b250c9387658ccece6",
+          "stage_elapsed_s": {
+            "tempseg": 94.8566904971376,
+            "captioner": 184.13616896001622
+          },
+          "stream": {
+            "hits": 4,
+            "fallbacks": 0,
+            "planned_windows": 4
+          }
+        }
+      ],
+      "export_sha256": "8b2e46d4e3a15e1cd0fbc2233afff5c2263b51c4602b00e05fedc92fedb2d9db",
+      "shared_contract_sha256": "45b5f92c974e9e02b71c57772b3af355b3652242c882ed0449ec787d050f9229",
+      "workload_sha256": "1b9d89a015fc16d37b637664593f4e885440e7c236e000677c7750222f622fdf",
+      "cli_workflow_s": 282.7098830258474,
+      "captions": 2,
+      "native_inputs": 6,
+      "headroom_gib": 4.0,
+      "runtime_sha256": "27d47d637874b641f03557d5bd06ad2944596343f71882d00184f5d9da7fecd1",
+      "bounded_gdn": {
+        "version": 1,
+        "window_tokens": 2048,
+        "layers": 48,
+        "calls_per_layer": 2,
+        "tokens_per_layer": 22903,
+        "windows_per_layer": 12
+      },
+      "timing": {
+        "load_s": {
+          "tempseg": 69.52046842919663,
+          "captioner": 135.15140709280968
+        },
+        "manifest_verification_within_load_s": 102.452,
+        "generation_s": 56.894999999999996,
+        "generation_calls": 6
+      },
+      "allocator": {
+        "backend": "native",
+        "expandable_segments_requested": true,
+        "settings_sha256": "bf5f6231fe23e99d0a4fa21f8a989e1a007720c7bfbf1285c65777b0507b3296"
+      },
+      "devices": [
+        {
+          "device": 0,
+          "max_used_mib": 24069,
+          "mean_utilization_pct": 10.59,
+          "model": "NVIDIA GeForce RTX 3090",
+          "peak_allocated_bytes": 24521496576,
+          "peak_reserved_bytes": 24897388544,
+          "sample_errors": 0,
+          "samples": 136,
+          "total_bytes": 25296044032
+        },
+        {
+          "device": 1,
+          "max_used_mib": 23489,
+          "mean_utilization_pct": 4.82,
+          "model": "NVIDIA GeForce RTX 3090",
+          "peak_allocated_bytes": 23809880576,
+          "peak_reserved_bytes": 24291311616,
+          "sample_errors": 0,
+          "samples": 136,
+          "total_bytes": 25296044032
+        },
+        {
+          "device": 2,
+          "max_used_mib": 23265,
+          "mean_utilization_pct": 3.95,
+          "model": "NVIDIA GeForce RTX 3090",
+          "peak_allocated_bytes": 24360223744,
+          "peak_reserved_bytes": 24366809088,
+          "sample_errors": 0,
+          "samples": 136,
+          "total_bytes": 25296044032
+        }
+      ],
+      "subprocess_seconds": 286.39229622110724,
+      "gpu_capacity_seconds": 859.1768886633217,
+      "gpu_report_sha256": "683f96bc372f4f5cb19413caf6444e5d002e0ec934c998fb19975ad6eabf95bc"
+    },
+    "comparison": {
+      "compatible": true,
+      "matches": {
+        "id": true,
+        "source_sha256": true,
+        "duration_s": true,
+        "captions": true,
+        "temporal_windows": true,
+        "native_inputs": true,
+        "native_inputs_sha256": true,
+        "intervals_sha256": true,
+        "captions_sha256": true,
+        "pipeline_sha256": true,
+        "workload": true,
+        "runtime": true,
+        "parameter_bytes": true
+      },
+      "scope": "pilot",
+      "measured_target_pass": true,
+      "full_sample_pass": false,
+      "reference_sha256": "f8e2c95c086144370b3db7579a0c46f1ddc5d9c7cf158b458316aaf4b1c045a3",
+      "reference_condition": "robot-stream",
+      "target_three_gpus_4_gib": true,
+      "placement_changed": true,
+      "gpu_count_delta": -1,
+      "headroom_gib_delta": -4.0
+    }
+  },
+  "ordered_inputs": {
+    "segment": [
+      [
+        "5e2febc63ca90385205fe3e3d97dee5a2215ec0f0964327082a69d57de07b202",
+        5493,
+        1024
+      ],
+      [
+        "83bee5cf83975ebc98f718ed1f61cb3ff2075ee6b9b2b783327c54823970ab22",
+        5492,
+        1024
+      ],
+      [
+        "9f03edcd6be4ff95c291b1b7e28d77aedda9d2a3335a0c0efcbc778263217d52",
+        5492,
+        1024
+      ],
+      [
+        "8845b9f01988b42020f74a64ff7abf0939be822ff73adb2825648058a5004191",
+        5492,
+        1024
+      ]
+    ],
+    "caption": [
+      [
+        "dda831fb09c04e4ce9951d7771d1a4e478d77c24bfa73f7d45b9abd5b3613e5b",
+        11426,
+        512
+      ],
+      [
+        "347fbb1c80db1632eb8573b1dc39ca05be543f030981fa4acb732d2be648bf75",
+        11477,
+        512
+      ]
+    ]
+  },
+  "intervals_s": [
+    [
+      0.0,
+      7.2
+    ],
+    [
+      7.2,
+      40.65
+    ]
+  ],
+  "captions": [
+    "Pick up the orange block from the table with the left hand.",
+    "Pick up the orange block from the table with the left hand."
+  ],
+  "resume": {
+    "status": "complete",
+    "returncode": 0,
+    "original_evidence_unchanged": true,
+    "fresh_model_calls": 0,
+    "fresh_stage_attempts": 0,
+    "resumed_stages": 2,
+    "elapsed_seconds": 1.1428446099162102
+  }
+}

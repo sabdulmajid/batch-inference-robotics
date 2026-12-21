@@ -2,19 +2,16 @@
 
 ## FLORA Captioner memory
 
-The [memory study](FLORA_MEMORY.md) targets the three-card failure on
-the original cube recording. The new condition is experimental.
-The CPU test at 11,426 tokens produced identical output and final state.
-Peak process memory was 2.97 GiB for the stock operator and 1.83 GiB for
-the new operator. This result covers one operation with generated inputs.
-The Linux replay and the three-card GPU pilot are pending. The pilot
-uses [the frozen code](https://github.com/sabdulmajid/batch-inference-robotics/tree/d6c4eae)
-on the original cube transfer. It must reproduce six model inputs and
-two captions. No GPU memory reduction has been established.
+The [three-card pilot](FLORA_MEMORY.md#three-card-pilot) completed the
+original cube transfer on three RTX 3090s. All six inputs, both captions,
+intervals and frame plans matched the four-card reference. Both stages
+resumed on CPU with zero model calls. The run also requested expandable
+CUDA segments. A separate comparison tests the effect of windowing.
 
-The pilot is submission 20 of 22. Prior use was 20.129722 GPU-hours.
-The pilot reserves 1 GPU-hour. We protect another 1.20 GPU-hours and
-one submission for reproduction. The 24 GPU-hour limit is unchanged.
+The pilot used 0.250833 GPU-hours. Cumulative use is 20.380556 of 24.
+The three-recording comparison is submission 21 of 22. It reserves 1.50
+GPU-hours. One slot and 1.20 GPU-hours remain protected for reproduction.
+The Linux CPU replay of the first layer is pending.
 
 The CPU suite passed 404 tests. The two skipped policy tests passed in
 the separate trainer environment. All 39 web tests passed. Earlier

@@ -335,3 +335,30 @@ def test_bounded_fresh_control_options_require_all_receipts(tmp_path):
         check.main(["--bounded", "--stock-dir", str(tmp_path), "--run-dir", str(tmp_path),
                     "--export", "sample.jsonl", "--output", "check.json"])
     assert exc.value.code == 2
+
+
+def test_published_three_card_pilot_matches_frozen_reference():
+    report = json.loads((Path(__file__).resolve().parents[1] / "reports/field-gdn-pilot.json").read_text())
+    fresh = report["fresh"]
+    candidate = fresh["candidate"]
+    comparison = check.compare_bounded(candidate)
+    assert comparison == fresh["comparison"]
+    assert comparison["measured_target_pass"] and not comparison["full_sample_pass"]
+    row, = candidate["episodes"]
+    inputs = [report["ordered_inputs"][stage] for stage in check.STAGES]
+    assert [len(stage) for stage in inputs] == [4, 2]
+    assert check.digest(inputs) == row["native_inputs_sha256"]
+    assert check.digest(report["intervals_s"]) == row["intervals_sha256"]
+    assert check.digest(report["captions"]) == row["captions_sha256"]
+    assert candidate["bounded_gdn"] == dict(version=1, layers=48, window_tokens=2048,
+                                             calls_per_layer=2, tokens_per_layer=22903, windows_per_layer=12)
+    assert candidate["allocator"]["expandable_segments_requested"]
+    assert report["cuda_bf16_correct"] == [True] * 3
+    assert report["cuda_resident"] == {"tempseg": True, "captioner": True}
+    resume = report["resume"]
+    assert resume["original_evidence_unchanged"] and resume["resumed_stages"] == 2
+    assert resume["fresh_model_calls"] == resume["fresh_stage_attempts"] == 0
+    parent = report["allocation"]
+    assert parent["state"] == "COMPLETED" and parent["exit_code"] == "0:0"
+    assert parent["gpu_count"] == 3 and parent["elapsed_seconds"] >= candidate["subprocess_seconds"]
+    assert report["allocated_gpu_hours"] == parent["gpu_count"] * parent["elapsed_seconds"] / 3600
