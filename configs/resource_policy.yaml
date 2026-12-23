@@ -2,16 +2,17 @@
 # Existing stricter user/account limits take precedence.
 # Do not silently increase these ceilings.
 version: 1
-policy_date: "2026-10-31"
+policy_date: "2026-12-23"
 coordination:
   gpu_job_submitters: 1
   max_pending_or_running_gpu_jobs: 1
   max_pending_or_running_cpu_only_jobs: 1
   scheduler_poll_interval_seconds: 120
 gpu:
-  total_allocated_gpu_hours: 24
-  # Slots 20 through 22 are for the FLORA three-card memory test only.
-  max_gpu_submissions: 22
+  # Cumulative across releases. Keep all previous usage and failed jobs.
+  # The extension covers FLORA annotation benchmarking and reproduction only.
+  total_allocated_gpu_hours: 48
+  max_gpu_submissions: 30
   max_gpus_per_job: 4
   max_nodes_per_gpu_job: 1
   multi_gpu_allowed_for: "documented native model placement or measured batching need"

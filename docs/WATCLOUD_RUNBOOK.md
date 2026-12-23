@@ -36,7 +36,12 @@ Before submission, record:
 - Requested nodes, GPUs/shards, CPUs, host RAM, temporary disk, and wall time.
 - Budget reservation and persistent output/log locations.
 
-Use configs/resource_policy.yaml for every limit. The current project envelope includes 24 aggregate allocated GPU-hours, at most four same-node GPUs per job when justified, 22 cumulative GPU submissions (slots 20 through 22 are for the three-card FLORA memory test only), and a two-hour maximum for later jobs. These are project caps, not cluster entitlements.
+Use [the resource policy](../configs/resource_policy.yaml) for every limit.
+The project allows 48 cumulative GPU-hours and 30 cumulative submissions.
+The increase covers FLORA annotation benchmarking and reproduction only.
+Carry forward all previous usage. Use at most four GPUs on one node when
+justified. Later jobs have a two-hour limit. Cluster access and availability
+remain subject to the scheduler.
 
 Reserve GPU count multiplied by requested wall hours before submitting. Conservatively charge a shard allocation as one physical device for this budget. Pending jobs retain their reservation until resolved. Reconcile actual allocated elapsed time after completion, including failed and idle allocations.
 

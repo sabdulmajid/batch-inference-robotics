@@ -1,5 +1,31 @@
 # Project status
 
+## Next decision · Three GPUs or four?
+
+Can a lab caption the same recordings with one fewer GPU and spend
+fewer GPU-hours per minute of video? The [memory study](FLORA_MEMORY.md)
+established feasibility on three attempts. The cost comparison is pending.
+
+1. Use all [12 ArmnetBench recordings](../manifests/field-media.json)
+   across four tasks. Report the three previous GPU cases and the nine
+   new GPU cases separately. The nine include three longer towel folds.
+2. Record layer placement before inference, even if a request later fails.
+   Compare fresh four-GPU `robot-stream` and three-GPU `robot-bounded`
+   runs with the same files, camera order, decoding and model versions.
+   Include startup. Repeat in reverse order if the measured cost fits.
+3. Report completions out of 12, peak memory, elapsed time and allocated
+   GPU-seconds per completed source minute. Count each attempt's duration
+   once across its cameras. Include failed and idle time. Check all inputs,
+   intervals, plans and captions. Publish differences and failures. Only
+   claim savings for equivalent, complete work. With fixed GPU counts,
+   three GPUs break even at 4/3 of the four-GPU allocation time.
+
+On 2026-12-23 the [project limits](../configs/resource_policy.yaml)
+increased to 48 cumulative GPU-hours and 30 submissions. The ledger
+retains 21.349722 GPU-hours and 22 submissions used. Keep one submission
+and at least 1.20 GPU-hours for reproduction. Size that allowance again
+from measurements before the comparison. No new jobs were submitted.
+
 ## FLORA Captioner memory
 
 The [three-GPU comparison](FLORA_MEMORY.md#three-recording-comparison)
@@ -11,9 +37,9 @@ memory on all three caption stages. Its exact layer map is unavailable.
 The incomplete control prevents a speed or cost comparison.
 
 The pilot used 0.250833 GPU-hours, the comparison used 0.701667 and
-the reproduction used 0.267500. Cumulative use is 21.349722 of
-24 GPU-hours. All 22 submission slots are used. All 34 allocations
-are reconciled. No jobs or reservations remain.
+the reproduction used 0.267500. The study closed at 21.349722 of
+24 GPU-hours and 22 of 22 submissions under the previous limits.
+All 34 allocations were reconciled. No jobs or reservations remained.
 
 The [Linux first-layer replay](FLORA_MEMORY.md#cpu-evidence) failed
 exact agreement on the real 11,426-token input. All three result hashes
@@ -125,7 +151,7 @@ robot replay contains 59 clock-matched frames rendered with OSMesa/llvmpipe.
 Native robot captions and Rewarder results remain unavailable. The historical
 human example supplies 15 precomputed native captions and editable review history.
 
-GPU work remains paused. The carried ledger retains **18.563889/24 GPU-hours**
+At that release, GPU work was paused. The ledger showed **18.563889/24 GPU-hours**
 and **16/16 GPU submissions**. CPU-only allocated use is **5.034444 core-hours**,
 including the failed CMake setup and successful replay retry. No active jobs or
 reservations remain. Measured task storage is about **138.22 GiB**, below the

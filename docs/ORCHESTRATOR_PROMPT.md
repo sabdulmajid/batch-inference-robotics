@@ -86,7 +86,12 @@ No more than one pending or running GPU allocation for this project. Detect exis
 
 Use configs/resource_policy.yaml, or stricter pre-existing authorized limits.
 
-The conservative project defaults are 24 aggregate allocated GPU-hours, at most four GPUs on one node when justified, one GPU allocation at a time, at most 16 GPU submissions, 15 minutes for the first framework smoke, at most 60 minutes for an initial native probe, and at most two hours for later jobs.
+The original plan used 24 aggregate GPU-hours and 16 GPU submissions.
+See [the current policy](../configs/resource_policy.yaml) for cumulative
+limits and the scope of later extensions. Keep one GPU allocation at a time
+and at most four GPUs on one node when justified. Allow 15 minutes for the
+first framework smoke test, 60 minutes for an initial native probe and two
+hours for later jobs.
 
 Use the minimum justified CPU/RAM/disk request, with explicit values. Keep large caches off home. Reserve requested GPU-hours and CPU-only core-hours before submission, count failures/idle allocations, and reconcile actual use afterward. Allow one pending/running CPU-only preparation job. Prepare large assets before reserving expensive GPUs.
 

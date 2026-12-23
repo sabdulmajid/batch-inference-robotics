@@ -71,7 +71,8 @@ left the original files unchanged.
 
 The pilot, comparison and reproduction used **1.220000 GPU-hours**
 in total. This includes the failed control, setup and idle time.
-The study used the last three of the project's 22 submissions.
+The study used submissions 20 through 22. This exhausted the limit
+in effect at the time.
 
 ## Check the saved evidence
 
