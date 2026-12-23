@@ -6,6 +6,8 @@ run and JSONL export to assess result fidelity separately.
 from __future__ import annotations
 
 import argparse
+from collections import Counter
+from contextlib import contextmanager, nullcontext
 import json
 import os
 from pathlib import Path
@@ -13,9 +15,11 @@ import subprocess
 import sys
 from threading import Event, Thread
 from time import monotonic
+from unittest.mock import patch
 
 from bir.cli import ROBOT_CONDITIONS, atomic_json
 from bir.manifest import file_sha256
+from bir.native import PersistentSession
 from bir.resource_ledger import reject_restarted_execution
 from bir.workflow import digest
 
@@ -57,6 +61,47 @@ def allocator_settings(torch):
                     and options["PYTORCH_NO_CUDA_MEMORY_CACHING"] is None))
 
 
+def tensor_devices(model, audit, visible):
+    """Read tensor metadata only. The loader's device map may group whole subtrees."""
+    parameters, sizes = {}, Counter()
+    for name, tensor in model.named_parameters():
+        device = str(tensor.device)
+        parameters[name] = device
+        sizes[device] += tensor.numel() * tensor.element_size()
+    buffers = {name: str(t.device) for name, t in model.named_buffers() if t.numel()}
+    if (audit["all_parameters_and_nonempty_buffers_on_cuda"] is not True
+            or not sizes or not (set(sizes) | set(buffers.values())) <= visible
+            or dict(sizes) != audit["parameter_bytes_by_device"]
+            or dict(Counter(buffers.values())) != audit["buffer_devices"]):
+        raise ValueError("Inconsistent placement after loading the model")
+    return dict(parameters=parameters, buffers=buffers)
+
+
+@contextmanager
+def record_placement(path, condition, gpu_count):
+    """Persist each verified cold load before the upstream pipeline can generate."""
+    original = PersistentSession.load
+    visible = {f"cuda:{i}" for i in range(gpu_count)}
+    captured = {}
+
+    def load(session, kind):
+        result = original(session, kind)
+        if session.load_counts[kind] != 1:
+            raise ValueError("Expected one cold load per model")
+        if kind not in captured:
+            residency = session.residency_audit
+            devices = tensor_devices(result[0], residency[kind], visible)
+            atomic_json(path, dict(schema="bir.field.placement.v1", condition=condition,
+                        gpu_count=gpu_count, residency=residency, placement_sha256=digest(residency),
+                        load_counts=session.load_counts, tensor_devices={**captured, kind: devices}))
+            captured[kind] = devices
+        return result
+
+    # A plain function avoids retaining references to tensors after unloading.
+    with patch.object(PersistentSession, "load", new=load):
+        yield
+
+
 def execute(args):
     from bir.cli import main as cli
     import torch
@@ -81,9 +126,12 @@ def execute(args):
     code = 1
     start = monotonic()
     try:
-        code = cli(["annotate", "--manifest", str(args.manifest), "--source", str(args.source),
-                    "--run-dir", str(args.run_dir), "--condition", args.condition,
-                    "--captioner-headroom-gib", str(args.captioner_headroom_gib)])
+        observer_context = (record_placement(args.placement, args.condition, args.gpus)
+                            if args.placement else nullcontext())
+        with observer_context:
+            code = cli(["annotate", "--manifest", str(args.manifest), "--source", str(args.source),
+                        "--run-dir", str(args.run_dir), "--condition", args.condition,
+                        "--captioner-headroom-gib", str(args.captioner_headroom_gib)])
         return code
     finally:
         wall = monotonic() - start
@@ -94,8 +142,11 @@ def execute(args):
             row["peak_reserved_bytes"] = torch.cuda.max_memory_reserved(i)
             total = row.pop("utilization_sum")
             row["mean_utilization_pct"] = round(total / row["samples"], 2) if row["samples"] else None
-        atomic_json(args.output, dict(schema="bir.field.gpu.v1", condition=args.condition,
-                    cli_exit=code, cli_seconds=wall, gpu_memory=stats, allocator=allocator_settings(torch)))
+        report = dict(schema="bir.field.gpu.v1", condition=args.condition,
+                      cli_exit=code, cli_seconds=wall, gpu_memory=stats, allocator=allocator_settings(torch))
+        if args.placement and args.placement.is_file():
+            report["placement_file_sha256"] = file_sha256(args.placement)
+        atomic_json(args.output, report)
 
 
 def main():
@@ -106,11 +157,15 @@ def main():
     parser.add_argument("--condition", choices=("optimized", *ROBOT_CONDITIONS), required=True)
     parser.add_argument("--gpus", type=int, choices=(3, 4), default=3)
     parser.add_argument("--captioner-headroom-gib", type=float, default=4.0)
+    parser.add_argument("--record-placement", action="store_true",
+                        help="Write <condition>.placement.json beside the GPU report before inference")
     parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
     if not os.environ.get("SLURM_JOB_ID"):
         parser.error("Use inside an authorized GPU allocation")
-    if any(p.exists() or p.is_symlink() for p in (args.run_dir, args.output)):
+    args.placement = args.output.with_name(args.condition + ".placement.json") if args.record_placement else None
+    paths = [args.run_dir, args.output] + ([args.placement] if args.placement else [])
+    if len(set(paths)) != len(paths) or any(p.exists() or p.is_symlink() for p in paths):
         parser.error("Use fresh output paths")
     if args.worker:
         return execute(args)

@@ -3,9 +3,10 @@
 The optional GPU receipts time fresh annotation processes through shutdown.
 JSONL export, verification and queue time fall outside that boundary.
 Use --bounded for a content comparison against the published four-card run.
+Use --cost-panel for one fresh 12-episode run, without a historical comparison.
 """
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 from hashlib import sha256
 import json
 import math
@@ -32,6 +33,8 @@ LOCK = json.loads(asset_path("configs/native-models.json").read_text())
 HARDWARE_PIN = "f8e2c95c086144370b3db7579a0c46f1ddc5d9c7cf158b458316aaf4b1c045a3"
 BOUNDED = dict(version=1, window_tokens=2048)
 GDN_LAYERS = [i for i in range(64) if i % 4 != 3]
+# (visible cards, placement headroom in GiB) for the two measured deployments.
+COST_PLACEMENTS = {"robot-stream": (4, 8), "robot-bounded": (3, 4)}
 
 
 def require(ok, message):
@@ -73,7 +76,7 @@ def runtime_breakdown(path):
                 generation_s=sum(generation), generation_calls=len(generation))
 
 
-def traces(path, sources, *, bounded_snapshots=None):
+def traces(path, sources, *, bounded_snapshots=None, cost_panel=False):
     """Recompute each tensor metadata digest and bind it to a stage and ordinal."""
     result = defaultdict(list)
     bounded = bounded_snapshots is not None
@@ -101,8 +104,8 @@ def traces(path, sources, *, bounded_snapshots=None):
                 else:
                     require(key == active and event["status"] == "complete", "Request failed")
                     if bounded and key[1] == "caption":
-                        # All 48 layers share the same prefill length. Only the last
-                        # window in each request can be shorter than the bound.
+                        # Avoiding a short tail redistributes a group between
+                        # the last two windows without changing their count.
                         calls += 1
                         tokens += identity[1]
                         windows += math.ceil(identity[1] / BOUNDED["window_tokens"])
@@ -120,10 +123,13 @@ def traces(path, sources, *, bounded_snapshots=None):
                         all(re.fullmatch("[0-9a-f]{64}", t["sha256"]) for t in tensors.values())
                         and _json_digest(tensors) == event["input_tensor_digest"], "Invalid tensor digest")
                 identity = [event["input_tensor_digest"], event["input_tokens"], event["output_limit"]]
-                if bounded and active[1] == "caption":
+                if cost_panel or (bounded and active[1] == "caption"):
                     require(type(identity[1]) is int and identity[1] > 0
                             and tensors["input_ids"].get("shape") == [1, identity[1]],
-                            "Invalid bounded prefill length")
+                            "Invalid prefill length")
+                if cost_panel:
+                    require(identity[2] == (1024 if active[1] == "segment" else 512),
+                            "Changed native generation limit")
             else:
                 require(event["complete"] is True and event["generated_tokens"] > 0 and
                         [event["input_tokens"], event["output_limit"]] == identity[1:], "Generation failed")
@@ -216,13 +222,45 @@ def episode(identity, segment, caption, requests, streaming, *, bounded=False):
     return report
 
 
-def verify(directory, export, condition, gpu_report=None):
+def cost_placement(path, gpu, episodes):
+    """Bind the pre-generation tensor map to the GPU receipt and all saved captions."""
+    require(path.is_file() and file_sha256(path) == gpu.get("placement_file_sha256"),
+            "Missing or changed placement file")
+    receipt = json.loads(path.read_text())
+    residency = receipt.get("residency", {})
+    devices = receipt.get("tensor_devices", {})
+    placement_hash = digest(residency)
+    require(receipt.get("schema") == "bir.field.placement.v1"
+            and receipt.get("condition") == gpu["condition"]
+            and receipt.get("gpu_count") == len(gpu["gpu_memory"])
+            and receipt.get("load_counts") == dict.fromkeys(MODELS, 1)
+            and set(devices) == set(residency) == set(MODELS)
+            and receipt.get("placement_sha256") == placement_hash
+            and all(row["placement_sha256"] == placement_hash for row in episodes),
+            "Placement receipt differs from the completed run")
+    for model in MODELS:
+        parameters = devices[model].get("parameters", {})
+        buffers = devices[model].get("buffers")
+        audit = residency[model]
+        require(isinstance(parameters, dict) and isinstance(buffers, dict)
+                and len(parameters) == sum(audit["parameter_dtypes"].values())
+                and set(parameters.values()) == set(audit["parameter_bytes_by_device"])
+                and dict(Counter(buffers.values())) == audit["buffer_devices"],
+                "Incomplete or inconsistent tensor placement")
+    return digest(devices)
+
+
+def verify(directory, export, condition, gpu_report=None, *, cost_panel=False):
     def read(name):
         return json.loads((directory / name).read_text())
 
     metadata, summary = read("run-metadata.json"), read("summary.json")
     contract = metadata["contract"]
     bounded = condition == "robot-bounded"
+    if cost_panel:
+        require(gpu_report and condition in COST_PLACEMENTS, "Expected a GPU receipt for a cost panel condition")
+        cards, headroom = COST_PLACEMENTS[condition]
+        require(contract["captioner_headroom_gib"] == headroom, "Unexpected cost panel headroom")
     require(digest(contract) == metadata["contract_sha256"] == summary["contract_sha256"]
             and contract["native_model_lock"] == LOCK
             and contract["condition"] == summary["condition"] == condition and contract["batch_size"] == 1,
@@ -236,9 +274,11 @@ def verify(directory, export, condition, gpu_report=None):
     frozen = read("workflow-inputs.json")["identities"]
     known = cameras()
     sources = {i["id"]: i["source_sha256"] for i in frozen}
-    if bounded:
+    if cost_panel:
+        require(len(known) == 12 and list(sources) == list(known), "Expected all 12 recordings in manifest order")
+    elif bounded:
         require(list(sources) in (SAMPLE[:1], SAMPLE), "Use the first pilot episode or the full sample")
-    require(sources and list(sources) == SAMPLE[:len(frozen)] and len(sources) == len(frozen)
+    require(sources and (cost_panel or list(sources) == SAMPLE[:len(frozen)]) and len(sources) == len(frozen)
             and all(known[i["id"]] == i["source_sha256"] and i["profile"] == "yam"
                     and i["yam32"] is False and i["instruction"] == "" for i in frozen), "Unexpected workload")
     identities = [dict(f, contract=contract) for f in frozen]
@@ -261,7 +301,7 @@ def verify(directory, export, condition, gpu_report=None):
             and export.read_bytes() == "".join(canonical_json(r) + "\n" for r in labels).encode(),
             "Incomplete, edited or mismatched export")
     snapshots = {} if bounded else None
-    log = traces(directory / "inference.log", sources, bounded_snapshots=snapshots)
+    log = traces(directory / "inference.log", sources, bounded_snapshots=snapshots, cost_panel=cost_panel)
     payloads = {(r["request_id"], r["stage"]): json.loads(r["payload_json"]) for r in attempts}
     episodes = []
     for rid, identity in expected.items():
@@ -271,21 +311,28 @@ def verify(directory, export, condition, gpu_report=None):
             engine = caption["engine"]
             require(canonical_json(engine.get("bounded_gdn")) == canonical_json(snapshots[identity["id"]]),
                     "Bounded GDN episode counters differ from trace")
-            require(engine["placement"]["captioner"].get("headroom_gib") == contract["captioner_headroom_gib"],
-                    "Bounded placement headroom differs from contract")
+        if bounded or cost_panel:
+            require(caption["engine"]["placement"]["captioner"].get("headroom_gib") == contract["captioner_headroom_gib"],
+                    "Placement headroom differs from contract")
         episodes.append(episode(identity, payloads[rid, "segment"], caption, log, bounded or condition == "robot-stream",
                                 bounded=bounded))
+        if cost_panel:
+            episodes[-1]["ordered_inputs"] = {stage: log[identity["id"], stage] for stage in STAGES}
     require(len({r["placement_sha256"] for r in episodes}) == 1, "Placement changed across episodes")
+    deployment = {"condition", "bounded_gdn"}
+    if cost_panel:
+        deployment.add("captioner_headroom_gib")
     result = dict(condition=condition, episodes=episodes, export_sha256=file_sha256(export),
-                  shared_contract_sha256=digest({k: v for k, v in contract.items() if k not in ("condition", "bounded_gdn")}),
+                  shared_contract_sha256=digest({k: v for k, v in contract.items() if k not in deployment}),
                   workload_sha256=digest(frozen), cli_workflow_s=seconds(summary["total_cli_workflow_s"]),
                   captions=len(labels), native_inputs=sum(e["native_inputs"] for e in episodes))
+    if bounded or cost_panel:
+        result.update(headroom_gib=contract["captioner_headroom_gib"], runtime_sha256=digest(contract["runtime"]))
     if bounded:
         audit = snapshots[frozen[-1]["id"]]
         require(audit["windows"][0] > audit["calls"][0], "No prefill exceeded the GDN window")
-        result.update(headroom_gib=contract["captioner_headroom_gib"], runtime_sha256=digest(contract["runtime"]),
-                      bounded_gdn=dict(**BOUNDED, layers=len(GDN_LAYERS), calls_per_layer=audit["calls"][0],
-                                       tokens_per_layer=audit["tokens"][0], windows_per_layer=audit["windows"][0]))
+        result["bounded_gdn"] = dict(**BOUNDED, layers=len(GDN_LAYERS), calls_per_layer=audit["calls"][0],
+                                     tokens_per_layer=audit["tokens"][0], windows_per_layer=audit["windows"][0])
     if gpu_report:
         result["timing"] = runtime_breakdown(directory / "inference.log")
         require(result["timing"]["generation_calls"] == result["native_inputs"],
@@ -301,7 +348,7 @@ def verify(directory, export, condition, gpu_report=None):
                 and all("3090" in d["model"] and 0 < d["peak_allocated_bytes"] <= d["peak_reserved_bytes"]
                         for d in gpu["gpu_memory"]) and gpu["allocated_gpu_seconds"] == expected_devices * wall,
                 "GPU receipt does not describe a completed multi-GPU run")
-        if bounded or "allocator" in gpu:
+        if bounded or cost_panel or "allocator" in gpu:
             alloc = gpu.get("allocator", {})
             require(alloc.get("backend") in ("native", "cudaMallocAsync")
                     and re.fullmatch("[0-9a-f]{64}", alloc.get("settings_sha256", ""))
@@ -310,9 +357,28 @@ def verify(directory, export, condition, gpu_report=None):
                             d["peak_reserved_bytes"] <= d["total_bytes"] for d in gpu["gpu_memory"]),
                     "Missing allocator or device telemetry")
             result.update(allocator=alloc, devices=gpu["gpu_memory"])
+        if cost_panel:
+            require(expected_devices == cards, "Wrong number of GPUs for this condition")
+            require(result["allocator"] == expanded_allocator(), "Different cost panel allocator")
+            path = gpu_report.with_name(condition + ".placement.json")
+            result["tensor_devices_sha256"] = cost_placement(path, gpu, episodes)
+            result["placement_file_sha256"] = gpu["placement_file_sha256"]
+            # Keep private identifiers and arbitrary telemetry fields out of public receipts.
+            fields = ("device", "model", "total_bytes", "samples", "sample_errors", "max_used_mib",
+                      "mean_utilization_pct", "peak_allocated_bytes", "peak_reserved_bytes")
+            require(all(d["model"] == "NVIDIA GeForce RTX 3090" and
+                        all(type(d[k]) in (int, float) and math.isfinite(d[k]) for k in fields if k != "model")
+                        for d in result["devices"]), "Unexpected cost panel telemetry")
+            result["devices"] = [{k: d[k] for k in fields} for d in result["devices"]]
         result.update(subprocess_seconds=wall, gpu_capacity_seconds=expected_devices * wall,
                       gpu_report_sha256=file_sha256(gpu_report))
     return result
+
+
+def expanded_allocator():
+    options = dict(PYTORCH_ALLOC_CONF="expandable_segments:True", PYTORCH_CUDA_ALLOC_CONF=None,
+                   PYTORCH_NO_CUDA_MEMORY_CACHING=None)
+    return dict(backend="native", settings_sha256=digest(options), expandable_segments_requested=True)
 
 
 def compare(candidate, baseline):
@@ -326,11 +392,7 @@ def compare(candidate, baseline):
         require(candidate.get("allocator") == baseline.get("allocator"),
                 "Mismatched or unknown CUDA allocator settings")
     if candidate["condition"] == "robot-bounded":
-        expected = dict(PYTORCH_ALLOC_CONF="expandable_segments:True", PYTORCH_CUDA_ALLOC_CONF=None,
-                        PYTORCH_NO_CUDA_MEMORY_CACHING=None)
-        require(baseline["condition"] == "robot-stream" and
-                candidate.get("allocator") == dict(backend="native", settings_sha256=digest(expected),
-                                                  expandable_segments_requested=True),
+        require(baseline["condition"] == "robot-stream" and candidate.get("allocator") == expanded_allocator(),
                 "Expected the stock streaming control with expandable segments requested in both processes")
     if result["compatible"] and "subprocess_seconds" in baseline and "subprocess_seconds" in candidate:
         result["baseline_over_candidate_time"] = baseline["subprocess_seconds"] / candidate["subprocess_seconds"]
@@ -384,11 +446,16 @@ def main(argv=None):
     parser.add_argument("--baseline-gpu-report", type=Path, help="Baseline field_gpu_run.py receipt")
     parser.add_argument("--bounded", action="store_true",
                         help="Verify robot-bounded content against the published robot-stream run")
+    parser.add_argument("--cost-panel", action="store_true",
+                        help="Verify a single 12-recording run using the condition in --gpu-report")
     parser.add_argument("--stock-dir", type=Path, help="Fresh same-hardware robot-stream run to compare with --bounded")
     parser.add_argument("--stock-export", type=Path)
     parser.add_argument("--stock-gpu-report", type=Path)
     args = parser.parse_args(argv)
     stock = (args.stock_dir, args.stock_export, args.stock_gpu_report)
+    if args.cost_panel and (not args.gpu_report or args.bounded or any(stock) or args.baseline_dir
+                            or args.baseline_export or args.baseline_gpu_report):
+        parser.error("--cost-panel requires --gpu-report and excludes --bounded, stock and baseline options")
     if any(stock) and not (args.bounded and all(stock) and args.gpu_report):
         parser.error("Use --bounded, both GPU receipts, --stock-dir and --stock-export together")
     if args.bounded and (args.baseline_dir or args.baseline_export or args.baseline_gpu_report):
@@ -397,10 +464,13 @@ def main(argv=None):
         parser.error("Supply both baseline arguments together")
     if bool(args.baseline_gpu_report) != bool(args.baseline_dir and args.gpu_report):
         parser.error("Use matching GPU report options for paired runs")
-    report = dict(schema="bir.field.native.v1", manifest_sha256=PIN, flora_revision=UPSTREAM_COMMIT,
+    condition = "robot-bounded" if args.bounded else "robot-stream"
+    if args.cost_panel:
+        condition = json.loads(args.gpu_report.read_text())["condition"]
+    report = dict(schema="bir.field.cost-panel.v1" if args.cost_panel else "bir.field.native.v1",
+                  manifest_sha256=PIN, flora_revision=UPSTREAM_COMMIT,
                   model_revisions=MODEL_REVISIONS,
-                  candidate=verify(args.run_dir, args.export,
-                                   "robot-bounded" if args.bounded else "robot-stream", args.gpu_report))
+                  candidate=verify(args.run_dir, args.export, condition, args.gpu_report, cost_panel=args.cost_panel))
     if args.bounded:
         report["comparison"] = compare_bounded(report["candidate"])
         if args.stock_dir:

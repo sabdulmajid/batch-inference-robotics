@@ -1,10 +1,12 @@
 # Project status
 
-## Next decision · Three GPUs or four?
+## Active benchmark · Three GPUs or four?
 
 Can a lab caption the same recordings with one fewer GPU and spend
 fewer GPU-hours per minute of video? The [memory study](FLORA_MEMORY.md)
-established feasibility on three attempts. The cost comparison is pending.
+established feasibility on three attempts. The [cost protocol](FLORA_COST.md)
+fixes the workload and decision rule before inference. All 36 camera files
+passed the local CPU inspection with zero model calls.
 
 1. Use all [12 ArmnetBench recordings](../manifests/field-media.json)
    across four tasks. Report the three previous GPU cases and the nine
@@ -12,7 +14,7 @@ established feasibility on three attempts. The cost comparison is pending.
 2. Record layer placement before inference, even if a request later fails.
    Compare fresh four-GPU `robot-stream` and three-GPU `robot-bounded`
    runs with the same files, camera order, decoding and model versions.
-   Include startup. Repeat in reverse order if the measured cost fits.
+   Include startup. Repeat in reverse order if fidelity and budget permit.
 3. Report completions out of 12, peak memory, elapsed time and allocated
    GPU-seconds per completed source minute. Count each attempt's duration
    once across its cameras. Include failed and idle time. Check all inputs,
@@ -22,9 +24,8 @@ established feasibility on three attempts. The cost comparison is pending.
 
 On 2026-12-23 the [project limits](../configs/resource_policy.yaml)
 increased to 48 cumulative GPU-hours and 30 submissions. The ledger
-retains 21.349722 GPU-hours and 22 submissions used. Keep one submission
-and at least 1.20 GPU-hours for reproduction. Size that allowance again
-from measurements before the comparison. No new jobs were submitted.
+started the comparison with 21.349722 GPU-hours and 22 submissions used.
+Protect one submission and 1.50 GPU-hours for the fresh three-card repeat.
 
 ## FLORA Captioner memory
 

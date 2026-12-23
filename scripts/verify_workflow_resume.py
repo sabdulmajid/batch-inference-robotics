@@ -18,6 +18,23 @@ import sys
 import time
 
 
+def verify_manifest(jobs, condition, headroom, cost_panel):
+    if not cost_panel:
+        if not 1 <= len(jobs) <= 3:
+            raise ValueError('Reproduction uses one to three development episodes')
+        return
+    if __package__:
+        from .field_native_check import COST_PLACEMENTS, cameras
+    else:
+        from field_native_check import COST_PLACEMENTS, cameras
+    expected = cameras()
+    if (condition not in COST_PLACEMENTS or headroom != COST_PLACEMENTS[condition][1]
+            or len(jobs) != 12 or [job.id for job in jobs] != list(expected)
+            or any(job.source_sha256 != expected[job.id] or job.profile != 'yam'
+                   or job.instruction or job.yam32 for job in jobs)):
+        raise ValueError('Use the complete pinned cost panel and its deployment settings')
+
+
 def run(args):
     code = args.code_root.expanduser().resolve(strict=True)
     sys.path.insert(0, str(code / 'src'))
@@ -54,8 +71,7 @@ def run(args):
             raise ValueError('Use the exact engine and runtime that created the fresh run')
         receipt['source_verification'] = verify_source(args.source_root.resolve(strict=True))
         jobs = load_manifest(args.manifest, contract=contract)
-        if not 1 <= len(jobs) <= 3:
-            raise ValueError('Reproduction uses one to three development episodes')
+        verify_manifest(jobs, condition, headroom, getattr(args, 'cost_panel', False))
         fresh = verify_fresh_run(state, len(jobs))
         if set(fresh['outputs']) != {job.id for job in jobs}:
             raise ValueError('Fresh result and reproduction manifest differ')
@@ -143,6 +159,8 @@ def run(args):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--cost-panel', action='store_true',
+                        help='Resume only the complete, pinned 12-recording cost comparison')
     parser.add_argument('--captioner-headroom-gib', type=float, default=4.0)
     parser.add_argument('--condition', choices=('accelerated', 'robot-stream', 'robot-bounded', 'optimized'),
                         default='accelerated')
