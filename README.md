@@ -5,13 +5,13 @@ Give the engine an overhead video and two wrist videos per attempt.
 It runs NVIDIA FLORA, saves each stage and exports one JSONL record
 per interval. Each record identifies the source videos and the model output.
 
-**We ran FLORA on three RTX 3090s with all three camera views.**
-Our original configuration ran out of memory on each of three ArmnetBench
-recordings. The optional `robot-bounded` mode processes the Captioner
-input in smaller windows. It finished all three recordings twice.
-Both runs produced the same five captions as the four-GPU reference.
+**Three RTX 3090s captioned 11 of 12 real robot recordings.**
+The optional `robot-bounded` mode processes the Captioner’s Gated DeltaNet
+calculation in smaller windows. One cube transfer ran out of GPU memory.
+A CPU export recovered 22 saved captions and flagged two missing labels.
+[See the measurements and failure](docs/FLORA_COST_RESULTS.md).
 
-[**Watch a real cube transfer attempt**](https://flora-rollout-review.aymanftw.chatgpt.site/#gpu) · [Read the labels](reports/field-labels.json) · [Check the three-GPU results](docs/FLORA_MEMORY.md)
+[**Watch a real cube transfer attempt**](https://flora-rollout-review.aymanftw.chatgpt.site/#gpu) · [Read the example labels](reports/field-labels.json) · [Inspect all 12 results](reports/field-cost-bounded.json)
 
 ## What did the robot do?
 
@@ -34,16 +34,18 @@ The browser plays saved results without an account or GPU.
 
 ## What fits on lab hardware?
 
+The earlier tests below used only three recordings. On those inputs,
+the original three-card configuration ran out of memory on each attempt.
+The bounded mode finished all three twice.
+
 | Test | Result |
 |---|---|
 | [Three RTX 3090s](docs/FLORA_MEMORY.md#three-recording-comparison) | The first run took 369.87 s and the [fresh run](docs/FLORA_MEMORY.md#fresh-reproduction) took 310.90 s. Both matched all 13 model inputs, five captions, intervals and plans. |
 | Resume on CPU | Restored all six stages in 1.41 s and 1.10 s. Neither resume called a model. |
 | [Four RTX 3090s](docs/ROBOT_HARDWARE.md) | The original streaming path completed all three recordings in 280.31 s in an earlier run. |
 
-The incomplete control prevents a speed comparison.
-Both three-GPU processes used the same placement settings.
-The failed process did not save its exact layer map. A [separate CPU
-test](docs/FLORA_MEMORY.md#cpu-evidence) found numerical differences
+On three cards, both modes used the same placement settings. The original
+run did not record its exact layer map. A [separate CPU test](docs/FLORA_MEMORY.md#cpu-evidence) found numerical differences
 inside the first layer. The bounded mode remains optional.
 
 The engine keeps each model loaded across recordings. It prepares the
@@ -55,7 +57,7 @@ instead of 32.00 s. Model inference was outside that timer.
 
 Run from a clean checkout with Python 3.12, Git and curl. The download
 contains 36 original ArmnetBench videos (32.91 MB). The commands select
-the same three recordings as the GPU run. No model download is required.
+the three recordings from the earlier memory test. No model download is required.
 
 ```sh
 python3.12 -m venv .venv

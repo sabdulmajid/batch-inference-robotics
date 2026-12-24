@@ -2,30 +2,17 @@
 
 ## Active benchmark · Three GPUs or four?
 
-Can a lab caption the same recordings with one fewer GPU and spend
-fewer GPU-hours per minute of video? The [memory study](FLORA_MEMORY.md)
-established feasibility on three attempts. The [cost protocol](FLORA_COST.md)
-fixes the workload and decision rule before inference. All 36 camera files
-passed the local CPU inspection with zero model calls.
-
-1. Use all [12 ArmnetBench recordings](../manifests/field-media.json)
-   across four tasks. Report the three previous GPU cases and the nine
-   new GPU cases separately. The nine include three longer towel folds.
-2. Record layer placement before inference, even if a request later fails.
-   Compare fresh four-GPU `robot-stream` and three-GPU `robot-bounded`
-   runs with the same files, camera order, decoding and model versions.
-   Include startup. Repeat in reverse order if fidelity and budget permit.
-3. Report completions out of 12, peak memory, elapsed time and allocated
-   GPU-seconds per completed source minute. Count each attempt's duration
-   once across its cameras. Include failed and idle time. Check all inputs,
-   intervals, plans and captions. Publish differences and failures. Only
-   claim savings for equivalent, complete work. With fixed GPU counts,
-   three GPUs break even at 4/3 of the four-GPU allocation time.
+The [three-card run](FLORA_COST_RESULTS.md) completed 11 of 12 real
+recordings. Cube transfer 5 ran out of GPU memory during captioning.
+A separate CPU export recovered 22 labels and kept two failed records.
+The allocation used 0.861667 GPU-hours. The [protocol](FLORA_COST.md)
+keeps all 12 recordings in the comparison. The four-card control is
+pending. The three-card failure rules out savings claims and repeats.
 
 On 2026-12-23 the [project limits](../configs/resource_policy.yaml)
 increased to 48 cumulative GPU-hours and 30 submissions. The ledger
 started the comparison with 21.349722 GPU-hours and 22 submissions used.
-Protect one submission and 1.50 GPU-hours for the fresh three-card repeat.
+The reproduction allowance remains protected until the comparison closes.
 
 ## FLORA Captioner memory
 
