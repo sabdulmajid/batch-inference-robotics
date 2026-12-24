@@ -1,16 +1,15 @@
 # Annotate, review, and export video labels
 
-For three-camera video, choose the [original four-GPU workflow](ROBOT_HARDWARE.md#reproduce-the-hardware-checks)
-or the [experimental three-GPU workflow](FLORA_MEMORY.md#gpu-validation-procedure).
-Each needs its own run directory.
+For overhead and wrist videos, use the [12-recording walkthrough](../README.md#run-the-same-recordings).
+The four-card configuration completed all 12 attempts. The experimental
+three-card configuration [completed 11](FLORA_COST_RESULTS.md). Use
+a fresh directory for each configuration. To inspect the full export
+without inference, [run the CPU check](../README.md#get-the-measured-output-on-cpu).
 
 For the two-task CPU policy comparison, [export training masks](POLICY_STUDY.md#use-the-training-masks).
 For physical recordings, start with [LeRobot inspection](FIELD_DATA.md).
 For video bundles and CPU RL, see the [rollout guide](ROLLOUT_QUICKSTART.md).
-The [three-camera instructions](FIELD_MEDIA.md#prepare-a-gpu-annotation-run)
-cover the tested `robot-stream` mode. We used four same-node RTX 3090s
-with 8 GiB of placement headroom per device. On three cards, only
-`robot-bounded` completed this sample. The instructions below cover single-view video.
+The instructions below cover single-view video.
 
 Use this tool to turn short manipulation videos into timestamped FLORA captions.
 Check the video and correct labels before using them in research. A completed
@@ -75,7 +74,7 @@ sidecars, generated artifacts, and review journals are never overwritten.
 
 Native inference needs the pinned Linux environment and downloaded models.
 Follow [the environment and asset setup](REPRODUCTION.md#1-source-and-environment).
-The verified configuration uses Python 3.12.12, PyTorch 2.11.0+cu128,
+The verified single-view configuration uses Python 3.12.12, PyTorch 2.11.0+cu128,
 Transformers 5.8.1, three same-node RTX 3090 GPUs, four CPU cores, and 128 GiB
 requested host RAM. The Captioner does not fit one or two 24 GiB cards under
 the native placement contract. Different hardware or larger inputs need their

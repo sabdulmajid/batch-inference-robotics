@@ -2,13 +2,13 @@
 
 ## Mission and authority
 
-The FLORA Captioner memory study in docs/FLORA_MEMORY.md is complete.
-Preserve the previous policy study, all old results and review history.
-Keep the experimental robot-bounded path opt-in. Preserve native defaults.
-Carry forward the project ledger. The completed study closed at 22
-submissions and 21.349722 GPU-hours. The added budget applies only to
-FLORA annotation benchmarking and reproduction. See docs/STATUS.md.
-Keep the completed study closed. A budget increase alone starts no jobs.
+The FLORA memory study and the 12-recording GPU comparison are complete.
+See docs/FLORA_COST_RESULTS.md and docs/STATUS.md. The three-card
+failure rules out repeats and savings claims under docs/FLORA_COST.md.
+Preserve all results, review history and native defaults. Keep robot-bounded opt-in.
+Carry forward the project ledger at 24 submissions and 23.395833 GPU-hours.
+The added budget applies only to FLORA annotation benchmarking and
+reproduction. Remaining capacity alone does not start new work.
 Keep substantial remote CPU work in SLURM. Do not start policy training
 or Rewarder experiments.
 

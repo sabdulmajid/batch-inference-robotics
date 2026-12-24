@@ -1,17 +1,37 @@
 # FLORA inference for robot video
 
-Turn synchronized robot recordings into timestamped action captions.
-Give the engine an overhead video and two wrist videos per attempt.
-It runs NVIDIA FLORA, saves each stage and exports one JSONL record
-per interval. Each record identifies the source videos and the model output.
+Turn an overhead recording and two synchronized wrist videos into
+timestamped action captions. The engine runs NVIDIA FLORA, saves each
+stage and exports one JSONL row per interval. Use the timestamps to
+find actions in the video and the camera hashes to trace each label
+back to its source.
 
-**Three RTX 3090s captioned 11 of 12 real robot recordings.**
-The optional `robot-bounded` mode processes the Captioner’s Gated DeltaNet
-calculation in smaller windows. One cube transfer ran out of GPU memory.
-A CPU export recovered 22 saved captions and flagged two missing labels.
-[See the measurements and failure](docs/FLORA_COST_RESULTS.md).
+**Four RTX 3090s finished all 12 ArmnetBench recordings.** Three cards
+finished 11. When one caption ran out of GPU memory, the worker
+continued with the next recording. A CPU export recovered the 22 saved
+captions and flagged the two missing labels.
 
-[**Watch a real cube transfer attempt**](https://flora-rollout-review.aymanftw.chatgpt.site/#gpu) · [Read the example labels](reports/field-labels.json) · [Inspect all 12 results](reports/field-cost-bounded.json)
+[Watch a real cube transfer](https://flora-rollout-review.aymanftw.chatgpt.site/#gpu) · [Read all 24 predictions](reports/field-cost-labels.json) · [Check the hardware results](docs/FLORA_COST_RESULTS.md)
+
+## Get the measured output on CPU
+
+Run these commands from the repository root on Linux or macOS with
+Python 3.11 or later. They check the saved evidence and write the
+original four-GPU export. You need no videos, weights or GPU.
+Choose a new output name each time.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .
+mkdir -p .local
+python scripts/field_cost_check.py --export .local/armnet.jsonl
+```
+
+The file contains 24 predictions for 12 three-camera attempts across
+four tasks. Join these two runs on `episode_id` and `interval_index`.
+For your own runs, verify the camera hashes and timestamps before
+joining. Check `inference_status` before using a label.
 
 ## What did the robot do?
 
@@ -27,81 +47,70 @@ The viewer flags the repeated text for review. It keeps both predictions.
 [Try the candle recording](https://flora-rollout-review.aymanftw.chatgpt.site/?recording=insert_candle/act/000004#gpu)
 for another check. The task says “candle.” The caption says “loose screw.”
 
-**Download labels (JSONL)** gives the exact engine export with times, IDs
-and camera hashes. **Download dataset labels** gives the task and recorded
-outcome. Join on `episode_id` in the export and `id` in the outcome file.
-The browser plays saved results without an account or GPU.
+The browser shows the [earlier three recordings](reports/field-labels.json).
+**Download labels (JSONL)** gives those five predictions.
+**Download dataset labels** gives the task and recorded outcome.
+Join on `episode_id` in the export and `id` in the outcome file.
 
-## What fits on lab hardware?
+## Which hardware should I use?
 
-The earlier tests below used only three recordings. On those inputs,
-the original three-card configuration ran out of memory on each attempt.
-The bounded mode finished all three twice.
+For this workload, use **four 24 GiB RTX 3090s on one machine**.
+The engine loads each model once and prepares upcoming video windows
+while inference runs. The optional three-card mode limits memory use
+during the Captioner’s Gated DeltaNet calculation.
 
-| Test | Result |
-|---|---|
-| [Three RTX 3090s](docs/FLORA_MEMORY.md#three-recording-comparison) | The first run took 369.87 s and the [fresh run](docs/FLORA_MEMORY.md#fresh-reproduction) took 310.90 s. Both matched all 13 model inputs, five captions, intervals and plans. |
-| Resume on CPU | Restored all six stages in 1.41 s and 1.10 s. Neither resume called a model. |
-| [Four RTX 3090s](docs/ROBOT_HARDWARE.md) | The original streaming path completed all three recordings in 280.31 s in an earlier run. |
+| Same 36 camera files | Recordings complete | Captions saved | Allocated GPU-hours |
+|---|---:|---:|---:|
+| [Four cards, `robot-stream`](reports/field-cost-stream.json) | 12/12 | 24/24 | 1.1844 |
+| [Three cards, `robot-bounded`](reports/field-cost-bounded.json) | 11/12 | 22/24 | 0.8617 |
 
-On three cards, both modes used the same placement settings. The original
-run did not record its exact layer map. A [separate CPU test](docs/FLORA_MEMORY.md#cpu-evidence) found numerical differences
-inside the first layer. The bounded mode remains optional.
+All 66 inputs reached by both runs and all 22 shared captions matched.
+The three-card failure prevents a savings estimate. An isolated CPU
+resume restored all 24 stages of the four-card run in **1.89 seconds**
+with zero new model calls.
 
-The engine keeps each model loaded across recordings. It prepares the
-next video window while the GPU processes the current one. On 12 real
-ACT recordings, [CPU preparation](docs/FIELD_MEDIA.md) took 19.65 s
-instead of 32.00 s. Model inference was outside that timer.
+## Run the same recordings
 
-## Check the inputs on CPU
-
-Run from a clean checkout with Python 3.12, Git and curl. The download
-contains 36 original ArmnetBench videos (32.91 MB). The commands select
-the three recordings from the earlier memory test. No model download is required.
+With Git and curl installed, use the environment above to fetch the
+36 [pinned videos](docs/FIELD_MEDIA.md) (32.91 MB). The input check runs
+on CPU and should report 12 episodes and zero model calls.
 
 ```sh
-python3.12 -m venv .venv
-. .venv/bin/activate
-python -m pip install '.[field]'
-python scripts/field_memory_check.py
+python -m pip install -e '.[field]'
 git clone https://github.com/NVIDIA/Flora.git third_party/Flora
 git -C third_party/Flora checkout --detach 129a2ada74c526ee4692f3d1b111bea6ca19d5b7
 python scripts/field_media.py --root .local/field-media/media --download-only
-python scripts/field_sample.py --count 3 --output .local/robot.jsonl
-bir inspect --source third_party/Flora --manifest .local/robot.jsonl
+python scripts/field_sample.py --cost-panel --output .local/armnet-12.jsonl
+bir inspect --source third_party/Flora --manifest .local/armnet-12.jsonl
 ```
 
-The first check compares saved evidence and needs no media. The final
-command should report three episodes and zero model calls. For your own [supported
-inputs](docs/QUICKSTART.md), keep the camera order and source clocks intact.
-
-## Generate labels on GPUs
-
-Follow the [Linux setup and hardware checks](docs/QUICKSTART.md#prepare-the-native-environment-and-hardware)
-to prepare the models and set `FLORA_SOURCE`. Run the media download and
-`field_sample.py` commands above in that checkout so the manifest paths
-resolve there. Use three RTX 3090s on one machine.
+For fresh inference, use Python 3.12.12 and follow the [Linux model setup](docs/QUICKSTART.md#prepare-the-native-environment-and-hardware).
+Use the prepared GPU environment and set `FLORA_SOURCE` to the pinned
+source directory. Create the manifest on the machine that holds the
+videos. Its paths are local to that machine.
 
 ```sh
 unset PYTORCH_CUDA_ALLOC_CONF PYTORCH_NO_CUDA_MEMORY_CACHING
 export PYTORCH_ALLOC_CONF=expandable_segments:True
-bir annotate --source "$FLORA_SOURCE" --manifest .local/robot.jsonl \
-  --run-dir .local/robot-run --condition robot-bounded --captioner-headroom-gib 4
+bir annotate --source "$FLORA_SOURCE" --manifest .local/armnet-12.jsonl \
+  --run-dir .local/robot-run --condition robot-stream --captioner-headroom-gib 8
 bir status --run-dir .local/robot-run
 bir export --run-dir .local/robot-run --output .local/robot-labels.jsonl
 ```
 
-For the original rule, follow the [four-GPU instructions](docs/FIELD_MEDIA.md#prepare-a-gpu-annotation-run).
 Repeat the annotation command with the same code and environment to resume.
-Use a new directory for a different condition. Keep prior checkouts to resume
-old runs. The earlier [six-video result](docs/PHASE2_RESULTS.md) measured
-1.57× throughput on single-view video. Memory failures left the full
-eleven-video comparison incomplete.
+Use a fresh directory for a different condition. See the [benchmark protocol](docs/FLORA_COST.md)
+for timing, placement checks and the three-card settings.
 
 ## Research tools and evidence
 
-- [Reproduce the memory checks](docs/FLORA_MEMORY.md) or
-  [the four-card benchmark](docs/ROBOT_HARDWARE.md#reproduce-the-hardware-checks).
+- The [earlier three-recording study](docs/FLORA_MEMORY.md) tested the
+  memory change twice. A separate CPU test found numerical differences
+  inside the first layer. The bounded mode remains optional.
+- [CPU frame preparation](docs/FIELD_MEDIA.md) took 19.65 s instead of
+  32.00 s for the 12 recordings. This excludes model inference.
+- The earlier [single-view benchmark](docs/PHASE2_RESULTS.md) measured
+  1.57× throughput on six videos. The full eleven-video test was incomplete.
 - [Inspect LeRobot data](docs/OTHER_STUDIES.md#choose-training-data-on-cpu),
   [compare simulator policies](docs/POLICY_STUDY.md), or
   [export trajectories for robomimic](docs/ROLLOUT_QUICKSTART.md).

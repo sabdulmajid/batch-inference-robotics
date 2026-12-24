@@ -45,6 +45,7 @@ jobs:
           /tmp/bir-installed/bin/bir --version
           /tmp/bir-installed/bin/bir resources --output-dir /tmp/bir-resources
           /tmp/bir-installed/bin/python -B /tmp/bir-resources/scripts/field_memory_check.py
+          /tmp/bir-installed/bin/python -B /tmp/bir-resources/scripts/field_cost_check.py --export /tmp/armnet.jsonl
           /tmp/bir-installed/bin/bir bundle-check --bundle /tmp/bir-resources/web/examples/human.bir.json
           test -f /tmp/bir-resources/scripts/rl_cpu_smoke.py
           test -f /tmp/bir-resources/configs/native-models.json

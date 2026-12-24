@@ -1,8 +1,10 @@
 # Reproduce the field results and engine checks
 
-For three-camera video, use the [three-GPU bounded workflow](FLORA_MEMORY.md#gpu-validation-procedure)
-or the [four-GPU reference](ROBOT_HARDWARE.md#reproduce-the-hardware-checks).
-Use a separate output directory for each.
+For the 12 three-camera recordings, [check the exported predictions on CPU](FLORA_COST_RESULTS.md#verify-the-saved-runs-on-cpu)
+or [reproduce the GPU run](FLORA_COST.md#reproduce-one-condition).
+Use the four-card configuration for the complete workload. Keep each
+output directory separate. The earlier [three-GPU memory study](FLORA_MEMORY.md)
+and [four-GPU reference](ROBOT_HARDWARE.md) covered three recordings.
 
 To train and evaluate the three selections in simulation, use the
 [policy study](POLICY_STUDY.md#use-the-training-masks). Its 96 trials are
@@ -23,7 +25,7 @@ The execution identity check then rejects the cached run.
 
 ## Earlier native and rollout releases
 
-> Version 0.3.0 adds a CPU rollout integration. See [the rollout quickstart](ROLLOUT_QUICKSTART.md) and [trainer evidence](TRAINER_INTEGRATION.md). GPU work remains paused. Historical native runs below retain their original runtime pins; resume them with their recorded release. Attachments and review exports do not rewrite those results.
+> Version 0.3.0 added a CPU rollout integration. See [the rollout quickstart](ROLLOUT_QUICKSTART.md) and [trainer evidence](TRAINER_INTEGRATION.md). GPU work was paused at that release. Historical native runs below retain their original runtime pins. Resume them with the recorded release. Attachments and review exports do not rewrite those results.
 
 
 These commands separate CPU verification from GPU evidence. A successful CPU

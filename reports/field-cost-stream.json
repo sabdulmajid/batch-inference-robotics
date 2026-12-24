@@ -1,0 +1,959 @@
+{
+  "code_commit": "0dfd1b7a2b5ae9d775ecc18b292dd77a456407a2",
+  "allocation": {
+    "cpu_count": 4,
+    "elapsed_seconds": 1066,
+    "exit_code": "0:0",
+    "gpu_count": 4,
+    "restart_index": 0,
+    "state": "COMPLETED"
+  },
+  "fresh": {
+    "schema": "bir.field.cost-panel.v1",
+    "manifest_sha256": "cfb4f871a5034fa9aa2c684a5c10777a619429e31aee7f1ff2d7943831b8e4ae",
+    "flora_revision": "129a2ada74c526ee4692f3d1b111bea6ca19d5b7",
+    "model_revisions": {
+      "tempseg": "114a1076f70eb53f4a58ac045505db3087e79347",
+      "captioner": "fef0bbfe11829ca7f3539d58da7a6a2c2f109dc6",
+      "tempseg_base": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+    },
+    "candidate": {
+      "condition": "robot-stream",
+      "episodes": [
+        {
+          "id": "transfer_cube/act/000003",
+          "duration_s": 40.65,
+          "source_sha256": {
+            "left_wrist": "ef408f8f353cb2654c587a1c3f3219b7b8f33de19dcdaca1000b29211fbd1ba7",
+            "main": "1aa13586dd104773d93506a741fd974b74e4e49cb16dac40cca9c9369aec2418",
+            "right_wrist": "d8cdd14ad557e8a34415d2cad9681470792256d7393dc12521ad6df01d77fe47"
+          },
+          "captions": 2,
+          "temporal_windows": 4,
+          "native_inputs": 6,
+          "native_inputs_sha256": "360e4a4690239d4e2cd3619835b495329437780fbeaac4a2ec00486704ac2711",
+          "intervals_sha256": "41ce2797d9789be93aa9f1c998ae537a5a7dd9feac073df3bdc03de468f2b2e5",
+          "captions_sha256": "6dc4374ea382d8c7eea81928d6ab8a8396eb9dc2e0f2fe7d8a5463529ffaadea",
+          "pipeline_sha256": "7455f40e8e3af33fecc74b0078eda3fb9f56f792393e7ddb178c094f1c7f35af",
+          "parameter_bytes_by_device": {
+            "tempseg": {
+              "cuda:0": 19165857248
+            },
+            "captioner": {
+              "cuda:0": 11852196960,
+              "cuda:1": 14454204160,
+              "cuda:2": 14454204160,
+              "cuda:3": 13952861056
+            }
+          },
+          "placement_sha256": "1aa54bd4f8a1c576375a12b27ac51528fd213e639acde10b05d8edc65cc9732b",
+          "stage_elapsed_s": {
+            "tempseg": 137.37639928096905,
+            "captioner": 246.40551128657535
+          },
+          "stream": {
+            "hits": 4,
+            "fallbacks": 0,
+            "planned_windows": 4
+          },
+          "ordered_inputs": {
+            "segment": [
+              [
+                "5e2febc63ca90385205fe3e3d97dee5a2215ec0f0964327082a69d57de07b202",
+                5493,
+                1024
+              ],
+              [
+                "83bee5cf83975ebc98f718ed1f61cb3ff2075ee6b9b2b783327c54823970ab22",
+                5492,
+                1024
+              ],
+              [
+                "9f03edcd6be4ff95c291b1b7e28d77aedda9d2a3335a0c0efcbc778263217d52",
+                5492,
+                1024
+              ],
+              [
+                "8845b9f01988b42020f74a64ff7abf0939be822ff73adb2825648058a5004191",
+                5492,
+                1024
+              ]
+            ],
+            "caption": [
+              [
+                "dda831fb09c04e4ce9951d7771d1a4e478d77c24bfa73f7d45b9abd5b3613e5b",
+                11426,
+                512
+              ],
+              [
+                "347fbb1c80db1632eb8573b1dc39ca05be543f030981fa4acb732d2be648bf75",
+                11477,
+                512
+              ]
+            ]
+          }
+        },
+        {
+          "id": "transfer_cube/act/000004",
+          "duration_s": 40.25,
+          "source_sha256": {
+            "left_wrist": "79d44b324039148e5a2677191f630a4f407a1a158b3ebabcb3217f78e9dd0d98",
+            "main": "273f4b32add2a8a1f3d2b3310b271751449f4b62c686db52866037405eb5d9ba",
+            "right_wrist": "71e3f2a410dcd19d91e3bb4c58184edbf2819b4f3ab872030abd89f5ab920917"
+          },
+          "captions": 1,
+          "temporal_windows": 4,
+          "native_inputs": 5,
+          "native_inputs_sha256": "ed5bc0f7f90ed75682c0f6b7fca8e41b497a39b46199ac32c12ae2f3980cf04a",
+          "intervals_sha256": "8c12368bec6fd0797bd5c74248a4d4327248fca7656bab70b3ce42a3ba53edad",
+          "captions_sha256": "c951ffa68c52d0c60f12414b785d1453611ac0877931753b0163c2bd22902cac",
+          "pipeline_sha256": "ae044e8bc7b6ccf06ca62f61b20ba171bbbfb83b526e63540abede599d7ae009",
+          "parameter_bytes_by_device": {
+            "tempseg": {
+              "cuda:0": 19165857248
+            },
+            "captioner": {
+              "cuda:0": 11852196960,
+              "cuda:1": 14454204160,
+              "cuda:2": 14454204160,
+              "cuda:3": 13952861056
+            }
+          },
+          "placement_sha256": "1aa54bd4f8a1c576375a12b27ac51528fd213e639acde10b05d8edc65cc9732b",
+          "stage_elapsed_s": {
+            "tempseg": 20.247574829962105,
+            "captioner": 18.695744280703366
+          },
+          "stream": {
+            "hits": 4,
+            "fallbacks": 0,
+            "planned_windows": 4
+          },
+          "ordered_inputs": {
+            "segment": [
+              [
+                "b5bc45ed1373464d37c47b5f1842bdb3b82a875949ef4bafb2c34365ea810630",
+                5493,
+                1024
+              ],
+              [
+                "fde0be0261fc3f1238bece2fb330873e9d62e7f24df685e2544913b5454667a0",
+                5492,
+                1024
+              ],
+              [
+                "6026c89b82510781e04a4c6e12eba510291d6544c61918436c74d71360f03503",
+                5492,
+                1024
+              ],
+              [
+                "5e93cbb08b3982a22c25eed3478632f477690a1f884327586b5258461b281480",
+                5492,
+                1024
+              ]
+            ],
+            "caption": [
+              [
+                "9d39e09a68e7b1b6ee4ccbee46bd6bf599a9d38ca31a07616897b64e338ebb7d",
+                10554,
+                512
+              ]
+            ]
+          }
+        },
+        {
+          "id": "transfer_cube/act/000005",
+          "duration_s": 38.9,
+          "source_sha256": {
+            "left_wrist": "7e43e9444ae751960cca5b6c4631d2f6f5e83fbcd7cfce48556a75bdb5154834",
+            "main": "db97b2e43f7329bedf3439ed4a7ce5fee1b8b7c5b35d88e7c313cd6a11305e66",
+            "right_wrist": "00b4b44e5c2098bfbe9c2ab9f33b904e6a862957008d28b33b266b57ebe4945b"
+          },
+          "captions": 2,
+          "temporal_windows": 4,
+          "native_inputs": 6,
+          "native_inputs_sha256": "9a3a090553c68fef684df5cc939c267f1662b1a7296982ce58145f1276e0e744",
+          "intervals_sha256": "a907efe87558e24c539f872d8c9c6705ae585270feab1feb30d8f60c27e1bd45",
+          "captions_sha256": "db44df121e795ea9ae18e84d1d03779d0322a57cc95c2718cd3669d96fcec1f6",
+          "pipeline_sha256": "6b145fb9b6471de54d439762df22fa6ac78f11cb5c447ed9aca86c6ccd50d4b5",
+          "parameter_bytes_by_device": {
+            "tempseg": {
+              "cuda:0": 19165857248
+            },
+            "captioner": {
+              "cuda:0": 11852196960,
+              "cuda:1": 14454204160,
+              "cuda:2": 14454204160,
+              "cuda:3": 13952861056
+            }
+          },
+          "placement_sha256": "1aa54bd4f8a1c576375a12b27ac51528fd213e639acde10b05d8edc65cc9732b",
+          "stage_elapsed_s": {
+            "tempseg": 21.708467622753233,
+            "captioner": 39.81213362980634
+          },
+          "stream": {
+            "hits": 4,
+            "fallbacks": 0,
+            "planned_windows": 4
+          },
+          "ordered_inputs": {
+            "segment": [
+              [
+                "b9a95467f79400a32dff8762fafbc4e962dc06b1226b43e91a31ecd87f776431",
+                5493,
+                1024
+              ],
+              [
+                "128c155d07eb6103ea63046f84ee64a58e82ebddcb494684ace12487a4006c24",
+                5492,
+                1024
+              ],
+              [
+                "64448569424472da27abfdaf5f8c2e0415042bd7bbf3c9a04163953f62cda4c6",
+                5492,
+                1024
+              ],
+              [
+                "5fe66ea47d6da7d549ebe8d3b1bec8a6a3a8b8d78d96ddcb11874fa0f253c78d",
+                5490,
+                1024
+              ]
+            ],
+            "caption": [
+              [
+                "6ecdd07f67b1904089fc0c60b1bf82048d9fa6b034ab2f7a03705fe5dc9b8682",
+                12582,
+                512
+              ],
+              [
+                "2d5e55d5a8a05ae31a07aea9274ddbfcebcf6d5f6729acc972c0198d9efed3e5",
+                11474,
+                512
+              ]
+            ]
+          }
+        },
+        {
+          "id": "fold_tea_towel/act/000003",
+          "duration_s": 53.9,
+          "source_sha256": {
+            "left_wrist": "d65e28ca3cd7efb76280d63de57aef5d20a12965851ed7915cdffc00c07737c8",
+            "main": "6401b153e60173a84efa770994dc4f5926c018c89efd61f13ace02e8523a755c",
+            "right_wrist": "58a415dd3bde379ee0c36081c51322f9658f1d7779ef81df2e1341ba2532f4cf"
+          },
+          "captions": 2,
+          "temporal_windows": 5,
+          "native_inputs": 7,
+          "native_inputs_sha256": "667f3ff2539ac0b6d15504062af9f1ba40594f8f072a2b76d6ddbd84f951b5a0",
+          "intervals_sha256": "85e1180a35557cdf1c98533a5268cbc6ca71a9263ae046284afc99fe48651541",
+          "captions_sha256": "43987d852f4155f5e80d5ab80a3be7be88cc5a0c3952dde2378045cb1983da06",
+          "pipeline_sha256": "3f7b34ff3b8f652f6ffe72f50d53fd96a7bdfab7f4c3594a30153acda8dd938d",
+          "parameter_bytes_by_device": {
+            "tempseg": {
+              "cuda:0": 19165857248
+            },
+            "captioner": {
+              "cuda:0": 11852196960,
+              "cuda:1": 14454204160,
+              "cuda:2": 14454204160,
+              "cuda:3": 13952861056
+            }
+          },
+          "placement_sha256": "1aa54bd4f8a1c576375a12b27ac51528fd213e639acde10b05d8edc65cc9732b",
+          "stage_elapsed_s": {
+            "tempseg": 26.882819981314242,
+            "captioner": 39.87171166623011
+          },
+          "stream": {
+            "hits": 5,
+            "fallbacks": 0,
+            "planned_windows": 5
+          },
+          "ordered_inputs": {
+            "segment": [
+              [
+                "13c8673d9e72e2006ae4666be5a2531cefce663d4e8806deff4c98120aa661e3",
+                5493,
+                1024
+              ],
+              [
+                "32e0fd88300aff96134e6fb6dbf2358c7b1c9d305c17fe1d1cf212f5125b760f",
+                5492,
+                1024
+              ],
+              [
+                "8808bc88140fd82f135aa78f0222be53cf2448d1b7817b3c4d68dd65baa2c898",
+                5492,
+                1024
+              ],
+              [
+                "8022322ab2263f69884838aebd9d775c1aa769d4ccfd646e351ed9b56b610a65",
+                5492,
+                1024
+              ],
+              [
+                "24290bc5317543bb95ad3b48dc7b38bf9781aa1af4604e6fb32bdd01a5b9313a",
+                5492,
+                1024
+              ]
+            ],
+            "caption": [
+              [
+                "dbd19781a0c6e5e96b2fbec7718e2bf17054e99b07b0823be768d67916678b7c",
+                11426,
+                512
+              ],
+              [
+                "810645c9d2f2f6248f27154c34a8750c914e9434a01caba00ffd511b5efa7baa",
+                9086,
+                512
+              ]
+            ]
+          }
+        },
+        {
+          "id": "fold_tea_towel/act/000004",
+          "duration_s": 52.65,
+          "source_sha256": {
+            "left_wrist": "285cb7ce5f1db939e98f070c4d498a18d9fa3908c909e8cc5e71aeab767feff5",
+            "main": "c14646642223a7e6978e397f9309447d6d8896da08b61f17e178833161712011",
+            "right_wrist": "967a4190cb45879d7663a1c42825830b58e60da69fa90b55593a3408429e3891"
+          },
+          "captions": 1,
+          "temporal_windows": 5,
+          "native_inputs": 6,
+          "native_inputs_sha256": "b23c48ff261c3d3b316dcea7491e6459c88fe0acb5e40f2b9d36767eeedcdc0d",
+          "intervals_sha256": "1b36700a5bf12a56817cbc718131418cac66f0cfbb79cdf1ff1e738c07c83d46",
+          "captions_sha256": "5e2562694207446993375dc278701f888cfb43052376ce259e4179c7b5132a38",
+          "pipeline_sha256": "c7bd16707911659b568e0460303516828862422c20f7f2bf8740b8016cb36923",
+          "parameter_bytes_by_device": {
+            "tempseg": {
+              "cuda:0": 19165857248
+            },
+            "captioner": {
+              "cuda:0": 11852196960,
+              "cuda:1": 14454204160,
+              "cuda:2": 14454204160,
+              "cuda:3": 13952861056
+            }
+          },
+          "placement_sha256": "1aa54bd4f8a1c576375a12b27ac51528fd213e639acde10b05d8edc65cc9732b",
+          "stage_elapsed_s": {
+            "tempseg": 25.387313799001276,
+            "captioner": 18.085986070800573
+          },
+          "stream": {
+            "hits": 5,
+            "fallbacks": 0,
+            "planned_windows": 5
+          },
+          "ordered_inputs": {
+            "segment": [
+              [
+                "b273b6c77c690f84937a0372c86bdc13b90fada9ad86213ae11f8fb9d93cf33a",
+                5493,
+                1024
+              ],
+              [
+                "c16156e2ca84dc77cf90db18dc9e9a57f58d96b1c716f31c9e1c7eec1ed25392",
+                5492,
+                1024
+              ],
+              [
+                "f91a17d01cb97a5b133ed232b20ade84ee5396c809f3dde49f92197c435dd9dc",
+                5492,
+                1024
+              ],
+              [
+                "911c0a3d23a5b1513c5ee97a73464ff7a15952cc0c0619abc642f98bbbcc3b4f",
+                5492,
+                1024
+              ],
+              [
+                "36c7f73b5c4d3e2b4043af403bc80c267130ea898b207d1cb1adf1c2d0b161e2",
+                5492,
+                1024
+              ]
+            ],
+            "caption": [
+              [
+                "75f218a65c2569360b2b3a10cfa5f2cc57243528d089ba3182305cf829d74f73",
+                10557,
+                512
+              ]
+            ]
+          }
+        },
+        {
+          "id": "fold_tea_towel/act/000005",
+          "duration_s": 52.05,
+          "source_sha256": {
+            "left_wrist": "7473e914acf8fbef7c4d833eabceb930555e93dfedc11c2efc7e3c743963c4a9",
+            "main": "243b1c8146d5c8dd902dd1b1dbcd9d3f63e993bd731001ba2a45f41d6bf1002f",
+            "right_wrist": "a0b66dd3d3b3e6c52fec1f9eeb9518e79d5607ea602d6299ba4c3bc4cf5156c6"
+          },
+          "captions": 6,
+          "temporal_windows": 5,
+          "native_inputs": 11,
+          "native_inputs_sha256": "f26debfb4a9a7f60045e6b89b6742ae1e96f8254da64aa0ce6f4bf5ae1b69168",
+          "intervals_sha256": "fd47efd760d7b943e5b98bb243a2ff4fc9ca36c4bf713f779bbb0a8bc14d4c45",
+          "captions_sha256": "bd6f98d8427b4a5cc2eb4cee17b1b793b9b7e9200c961b997db20df632ab8c64",
+          "pipeline_sha256": "72b68aaa07225ecf9fd93dac5f8d1b1da2f45805f55923dd6d87b7d3a2a3e892",
+          "parameter_bytes_by_device": {
+            "tempseg": {
+              "cuda:0": 19165857248
+            },
+            "captioner": {
+              "cuda:0": 11852196960,
+              "cuda:1": 14454204160,
+              "cuda:2": 14454204160,
+              "cuda:3": 13952861056
+            }
+          },
+          "placement_sha256": "1aa54bd4f8a1c576375a12b27ac51528fd213e639acde10b05d8edc65cc9732b",
+          "stage_elapsed_s": {
+            "tempseg": 31.31129664182663,
+            "captioner": 122.37077542208135
+          },
+          "stream": {
+            "hits": 5,
+            "fallbacks": 0,
+            "planned_windows": 5
+          },
+          "ordered_inputs": {
+            "segment": [
+              [
+                "2002d2e141b4733dfa7be79206859828c36aea0e4fd8874c018a90ea7f4cbe1d",
+                5493,
+                1024
+              ],
+              [
+                "d5b38ba8e87c4a33368b8a9a52da84ec39ff9ef84b52049a8777398a55fd788d",
+                5492,
+                1024
+              ],
+              [
+                "a01704476c46901f1eec56b5b502079241f3a6d10c20faf6cbfb661e17008ad2",
+                5492,
+                1024
+              ],
+              [
+                "b2e3d31940c2ccc9f26ce8ed77361779271987effd798ecdb9dc061818f38bec",
+                5492,
+                1024
+              ],
+              [
+                "6965dfe9d9563a13d2e0f70b2d1edc19ec78ffcee06fcda40bd5b86eabaed281",
+                5492,
+                1024
+              ]
+            ],
+            "caption": [
+              [
+                "3bfedde7c0e9a6f9d2c06b771ccc5faefbb029fdf238301be6646cac6d46ca6c",
+                9056,
+                512
+              ],
+              [
+                "82fae0ac639f4202e4b0698ec1020361f89203ca4a3f461d78ebc69a47baac85",
+                9028,
+                512
+              ],
+              [
+                "01197fb40316dc20c4ed1a716f959ef4a93d08307770a496bed68c5ec6ca8877",
+                10123,
+                512
+              ],
+              [
+                "a4d2901b23832639c85cd238c4214d595b4a9233c08c7c85cfee0d4b8ff70322",
+                11099,
+                512
+              ],
+              [
+                "dfbc5d4cf9ac092c0c4d13154b6254cb4282ee3bdafd50273b1b94d33217fd19",
+                9031,
+                512
+              ],
+              [
+                "722d9c1f5c3c9dd92671379945da24975a2d14df9fec5406b5514e2200c2061c",
+                9095,
+                512
+              ]
+            ]
+          }
+        },
+        {
+          "id": "insert_candle/act/000003",
+          "duration_s": 40.05,
+          "source_sha256": {
+            "left_wrist": "973c6f570a8b3f7560b9cf284cbd399f606ce4869c1b74a0db398585d6760348",
+            "main": "3e22ccec7bc94d5c9db0bd5a85493424796f059826c406afd8b1d30dad2961c0",
+            "right_wrist": "a649bff41fbcb26ecdd60181abd4e5f633c4c657bf55ec6f1ef5d247139fe09d"
+          },
+          "captions": 1,
+          "temporal_windows": 4,
+          "native_inputs": 5,
+          "native_inputs_sha256": "849180fbf88ffc68c6aed72f4370139c253dca2ed85bbd6e9ac23ef335cc0abf",
+          "intervals_sha256": "2848e31ba2c10aedf235d45a9860bc2a8045a5fc37c66a9f3c1eee84a9c93364",
+          "captions_sha256": "72bb5c3160e7f9fc4b93faa3c06e19a310899f70b611d22e5c3bc307d5cd0889",
+          "pipeline_sha256": "b4389c8d4db97006ef6d50d910179161b6fb97817b4add9219262a026fd59e7c",
+          "parameter_bytes_by_device": {
+            "tempseg": {
+              "cuda:0": 19165857248
+            },
+            "captioner": {
+              "cuda:0": 11852196960,
+              "cuda:1": 14454204160,
+              "cuda:2": 14454204160,
+              "cuda:3": 13952861056
+            }
+          },
+          "placement_sha256": "1aa54bd4f8a1c576375a12b27ac51528fd213e639acde10b05d8edc65cc9732b",
+          "stage_elapsed_s": {
+            "tempseg": 20.392946290317923,
+            "captioner": 17.53509080223739
+          },
+          "stream": {
+            "hits": 4,
+            "fallbacks": 0,
+            "planned_windows": 4
+          },
+          "ordered_inputs": {
+            "segment": [
+              [
+                "fb527541d083125894124b9065d696f1c345d62caeb9ceb3f7edb2e88098106c",
+                5493,
+                1024
+              ],
+              [
+                "578d8bb2625d8a1207ce5f99d79511fcfe220d0dc3cf2f61a5998f534e1f24ee",
+                5492,
+                1024
+              ],
+              [
+                "002c0d1242e6d5838f8d07058d79be450337c14db2b762fa6959816044bd6703",
+                5492,
+                1024
+              ],
+              [
+                "c426297785760087dc85e54392b49e80ed519f2bd73ca881d5512e7ba0ad5a38",
+                5492,
+                1024
+              ]
+            ],
+            "caption": [
+              [
+                "beb64bae1b701a9e579b72256441069a11d13806df8a36e19783fe4464d43997",
+                10554,
+                512
+              ]
+            ]
+          }
+        },
+        {
+          "id": "insert_candle/act/000004",
+          "duration_s": 20.55,
+          "source_sha256": {
+            "left_wrist": "18f4a779467babcefb80f74d2ad63b9f94fdd482af02603146c8a63d7c895d23",
+            "main": "dc57eecbdc990be144ae0d83dd244506454a17c0538cda4b37ca8879040c002f",
+            "right_wrist": "69f70e93c9bdb7ce516d1712e5c44b35960f89289ce7b3577c0da551857c14ff"
+          },
+          "captions": 1,
+          "temporal_windows": 2,
+          "native_inputs": 3,
+          "native_inputs_sha256": "97393cfeec330934542f85fee00957b435dd935bc20613be3c98235786b9bede",
+          "intervals_sha256": "2901fd329e5a2c7b594fe12f97888c5652effec414e147701e9103257ce16221",
+          "captions_sha256": "0c8013cb88715661376d319d12732631f30ba73f303e261cea7be681e525c626",
+          "pipeline_sha256": "b27f42823713d2fe832afc70d779171e6d93112333a97695d342f36a951489b0",
+          "parameter_bytes_by_device": {
+            "tempseg": {
+              "cuda:0": 19165857248
+            },
+            "captioner": {
+              "cuda:0": 11852196960,
+              "cuda:1": 14454204160,
+              "cuda:2": 14454204160,
+              "cuda:3": 13952861056
+            }
+          },
+          "placement_sha256": "1aa54bd4f8a1c576375a12b27ac51528fd213e639acde10b05d8edc65cc9732b",
+          "stage_elapsed_s": {
+            "tempseg": 10.526125669013709,
+            "captioner": 17.139406899921596
+          },
+          "stream": {
+            "hits": 2,
+            "fallbacks": 0,
+            "planned_windows": 2
+          },
+          "ordered_inputs": {
+            "segment": [
+              [
+                "e8670a99578f263c44bb72c0283c2579ace15080646cef3cc4f1f0707dfd4742",
+                5493,
+                1024
+              ],
+              [
+                "69e4220933b6fe0728baa1de3b0eb4312105fba944cfdc5802fe3a8a3f82b7ad",
+                5492,
+                1024
+              ]
+            ],
+            "caption": [
+              [
+                "3fc55fcb7356c690ea4a676d560883354cfda2420f3cf6372f043de7e0ee7fe4",
+                10539,
+                512
+              ]
+            ]
+          }
+        },
+        {
+          "id": "insert_candle/act/000005",
+          "duration_s": 38.45,
+          "source_sha256": {
+            "left_wrist": "6a7cf1049cc910fbcbd3cef7c9eecee28e32b18ac5d434b20280f46d1791556f",
+            "main": "ced8cca36c3bd5ff92fdff24fb187cb920a6e3e6311bee9b7e8b8aa59663cce1",
+            "right_wrist": "226167050a9abbd9b79f203ab67d2361cb6f2cb1c894d8ab5906bfddaf289ac4"
+          },
+          "captions": 1,
+          "temporal_windows": 4,
+          "native_inputs": 5,
+          "native_inputs_sha256": "b0159af36c9cfce9360d4767a1032f0b0c1c75f27ba3a230eab310dc1a4cc80e",
+          "intervals_sha256": "4f45ef40892b4d5e869d5b8d386b7a354122ebf79bbedf412fc8556437eb8740",
+          "captions_sha256": "17e37e8860daaa9a6401cb7921f92db286da47448e7cc405eebaad84e6164ba4",
+          "pipeline_sha256": "5f49e68df844b8d2b624021528294a9cae66142453ad80be6d7ca156eab8d19a",
+          "parameter_bytes_by_device": {
+            "tempseg": {
+              "cuda:0": 19165857248
+            },
+            "captioner": {
+              "cuda:0": 11852196960,
+              "cuda:1": 14454204160,
+              "cuda:2": 14454204160,
+              "cuda:3": 13952861056
+            }
+          },
+          "placement_sha256": "1aa54bd4f8a1c576375a12b27ac51528fd213e639acde10b05d8edc65cc9732b",
+          "stage_elapsed_s": {
+            "tempseg": 20.577161719091237,
+            "captioner": 17.48413212131709
+          },
+          "stream": {
+            "hits": 4,
+            "fallbacks": 0,
+            "planned_windows": 4
+          },
+          "ordered_inputs": {
+            "segment": [
+              [
+                "e93a37721ce50b3a81cec18f7817ccbcff61033888215060f90512c4e1ab3dbb",
+                5493,
+                1024
+              ],
+              [
+                "aef96d4617f82dd1a38af62a54604b9da113e4b06bd6b6593268dfd63f782c0f",
+                5492,
+                1024
+              ],
+              [
+                "a6ad2b1707f9af80dc54e819ca313b52938209577c6337ad7361756cac3a517d",
+                5492,
+                1024
+              ],
+              [
+                "eb58a1413478f685f858c2202b9c6335bb41034cfed2609c80a4c5dfa5441f9a",
+                5490,
+                1024
+              ]
+            ],
+            "caption": [
+              [
+                "0f40c18f6d6cd7e32e92aec4c97e446fd6aacbe4bfc3b9d827c9390e2931769f",
+                10554,
+                512
+              ]
+            ]
+          }
+        },
+        {
+          "id": "open_lamp_door/act/000003",
+          "duration_s": 23.25,
+          "source_sha256": {
+            "left_wrist": "3cd2d07f5fdab1961edfa84c56a2fa11c54fd1141ef6e93271404d05d7237ddc",
+            "main": "7592ae8d15ede8290bb0c552c169b44559eb071b2a16d257052e49e7aa3e2a32",
+            "right_wrist": "588488e5be781b01f75d2c0b9fa8d8490c44b2a40837c93a81e49dbd065c77b4"
+          },
+          "captions": 2,
+          "temporal_windows": 2,
+          "native_inputs": 4,
+          "native_inputs_sha256": "25f85cc75b143d13e029e9e18e4e261e2f18c4862de0bfb9bf06fdb1c9a72732",
+          "intervals_sha256": "770c4451fd33429f80c44049c59abcec3806369294a58d3ffad47233500e4bfa",
+          "captions_sha256": "b0dc4e96a9b0a67b38818fc358715fa1aa7cb2d0ff896e07e1055079856337b6",
+          "pipeline_sha256": "5645280de889c852a26a28d298e8c8cf4b70e9407e00e633c817e727618b9a07",
+          "parameter_bytes_by_device": {
+            "tempseg": {
+              "cuda:0": 19165857248
+            },
+            "captioner": {
+              "cuda:0": 11852196960,
+              "cuda:1": 14454204160,
+              "cuda:2": 14454204160,
+              "cuda:3": 13952861056
+            }
+          },
+          "placement_sha256": "1aa54bd4f8a1c576375a12b27ac51528fd213e639acde10b05d8edc65cc9732b",
+          "stage_elapsed_s": {
+            "tempseg": 12.076507988851517,
+            "captioner": 39.591216277331114
+          },
+          "stream": {
+            "hits": 2,
+            "fallbacks": 0,
+            "planned_windows": 2
+          },
+          "ordered_inputs": {
+            "segment": [
+              [
+                "ef3fe88dbf5b25e2d00704289db4c5989314c20f04d30f8d504926858f47aac0",
+                5493,
+                1024
+              ],
+              [
+                "052ced8c68b3d55bc3bbe36c1a5a0797ce47f9615b38bac31e40da0c8666a453",
+                5492,
+                1024
+              ]
+            ],
+            "caption": [
+              [
+                "02201c2e38c5db5ecaf2168c335388f79b9822e229d6df39544c9fd91007acf2",
+                11554,
+                512
+              ],
+              [
+                "132a7f5f293ac6e35338cea771b37a14933cecefa3618085f1fb96efe1bb558e",
+                9072,
+                512
+              ]
+            ]
+          }
+        },
+        {
+          "id": "open_lamp_door/act/000004",
+          "duration_s": 23.9,
+          "source_sha256": {
+            "left_wrist": "32deb059992e6aa4e6413198953e3ae672867a51e835e7b6ae8af48bc302de0b",
+            "main": "966588397dc2c43fe75d70972236a7650ad7d4bda2bc89e284d987b23bcb0691",
+            "right_wrist": "bf2848281ccd89d34db12a499608f242d6faa0863d7124c790801d0793100778"
+          },
+          "captions": 3,
+          "temporal_windows": 2,
+          "native_inputs": 5,
+          "native_inputs_sha256": "8c0a637df8c2c30e4011d0cb2cdfce0a7f77167c058777d93d6617b6522a7070",
+          "intervals_sha256": "d770771463349a45c42ca1b07fc7e8490b1bd63bb62fb04da73405796ea5867a",
+          "captions_sha256": "8d6b21b08406623da1e51210c0fbbf311a349bc171c6ae1616f9e0d1052b1b6c",
+          "pipeline_sha256": "7b20b9ee27e9e7e0665c823b472e76b97f05b8baac8045b5345972d2935d68f4",
+          "parameter_bytes_by_device": {
+            "tempseg": {
+              "cuda:0": 19165857248
+            },
+            "captioner": {
+              "cuda:0": 11852196960,
+              "cuda:1": 14454204160,
+              "cuda:2": 14454204160,
+              "cuda:3": 13952861056
+            }
+          },
+          "placement_sha256": "1aa54bd4f8a1c576375a12b27ac51528fd213e639acde10b05d8edc65cc9732b",
+          "stage_elapsed_s": {
+            "tempseg": 13.388706960715353,
+            "captioner": 53.97975985566154
+          },
+          "stream": {
+            "hits": 2,
+            "fallbacks": 0,
+            "planned_windows": 2
+          },
+          "ordered_inputs": {
+            "segment": [
+              [
+                "357dcba75b70159bf0ec65597e1056f05c6803991918fd9154c59633bc55438f",
+                5493,
+                1024
+              ],
+              [
+                "b9f70fbf8efb48456e99952ae9d7e95a0cce0726a087d403e3ebf1a2d2cff961",
+                5492,
+                1024
+              ]
+            ],
+            "caption": [
+              [
+                "f928c713a60591b9713607cc224ac7980083233b8d6e635e35fa363d5facf099",
+                8470,
+                512
+              ],
+              [
+                "3e3ca427a292b9d7d6b9816255653130d6ba3298d0d93e3d63df1ce852434d62",
+                9009,
+                512
+              ],
+              [
+                "25152a26e394c4258569de9f0bb3e94cef7ec4da6134e05d833c5a54fa6e0f66",
+                8406,
+                512
+              ]
+            ]
+          }
+        },
+        {
+          "id": "open_lamp_door/act/000005",
+          "duration_s": 23.8,
+          "source_sha256": {
+            "left_wrist": "a34e120f8b8c8c846790ea66127e13fbc8d3d11c96cc298e304717196a52e573",
+            "main": "a810ac5785103c3b58d6d429c3fa2c741c2fbaa6cb57cc12483eb7c8439ce2fb",
+            "right_wrist": "e554298e6d79c5463ab05597f7c8f3a7da7eb1ee6e08fa3e3a1f7dfbf96a23df"
+          },
+          "captions": 2,
+          "temporal_windows": 2,
+          "native_inputs": 4,
+          "native_inputs_sha256": "7029656b840bcacf4f1d3653a02de32b324ebb3dea90fe043be6df73f34102f3",
+          "intervals_sha256": "85d7e10fa420583a5ae82682f9a67fd6c4847b58754af9335b16ef4972153b47",
+          "captions_sha256": "7a80cae501bfc25700ab0f671e6a21ac9653d8b7d015edc836b8d3981b030612",
+          "pipeline_sha256": "cb24e0d54a786e2c54fdd4289ce3463af8d72525448485b8fde010ec27f033aa",
+          "parameter_bytes_by_device": {
+            "tempseg": {
+              "cuda:0": 19165857248
+            },
+            "captioner": {
+              "cuda:0": 11852196960,
+              "cuda:1": 14454204160,
+              "cuda:2": 14454204160,
+              "cuda:3": 13952861056
+            }
+          },
+          "placement_sha256": "1aa54bd4f8a1c576375a12b27ac51528fd213e639acde10b05d8edc65cc9732b",
+          "stage_elapsed_s": {
+            "tempseg": 12.004290209151804,
+            "captioner": 38.799630413763225
+          },
+          "stream": {
+            "hits": 2,
+            "fallbacks": 0,
+            "planned_windows": 2
+          },
+          "ordered_inputs": {
+            "segment": [
+              [
+                "778e24ae64eb90c4dd8ec3b2d7a3f1afd23d6869597e1eab843f89b8233e42b5",
+                5493,
+                1024
+              ],
+              [
+                "a7422b20d5296b4ed03bd5c78d26c1c01398e38acc80cd98a12ca62b053eadb8",
+                5492,
+                1024
+              ]
+            ],
+            "caption": [
+              [
+                "e63a98b4dcc7bb2f5bb8230afc548f9a731b10a3f4badbbe0a170711674d3966",
+                11554,
+                512
+              ],
+              [
+                "f8d2066a8a9484ed6acb16bb3b12f29d28f13e2516947b7b76ba6be8929204eb",
+                9072,
+                512
+              ]
+            ]
+          }
+        }
+      ],
+      "export_sha256": "7b060dd9bac2b0a3b735d9d90e03ac1fd60750366f3f9e9e309c72fbf434812f",
+      "shared_contract_sha256": "675163851f85df6fa3b5d180a8de580430deb2aeb820f757075d89d99b7c05bb",
+      "workload_sha256": "428dc55c454c0d6b1ef3cc4aad1aea2847a3a4f5bb2468887bc3d63b69b0f9ed",
+      "cli_workflow_s": 1027.9296313961968,
+      "captions": 24,
+      "native_inputs": 67,
+      "headroom_gib": 8.0,
+      "runtime_sha256": "27d47d637874b641f03557d5bd06ad2944596343f71882d00184f5d9da7fecd1",
+      "timing": {
+        "load_s": {
+          "tempseg": 114.40489328373224,
+          "captioner": 205.2550909370184
+        },
+        "manifest_verification_within_load_s": 184.154,
+        "generation_s": 536.54,
+        "generation_calls": 67
+      },
+      "allocator": {
+        "backend": "native",
+        "expandable_segments_requested": true,
+        "settings_sha256": "bf5f6231fe23e99d0a4fa21f8a989e1a007720c7bfbf1285c65777b0507b3296"
+      },
+      "devices": [
+        {
+          "device": 0,
+          "model": "NVIDIA GeForce RTX 3090",
+          "total_bytes": 25296044032,
+          "samples": 499,
+          "sample_errors": 0,
+          "max_used_mib": 20267,
+          "mean_utilization_pct": 23.09,
+          "peak_allocated_bytes": 20714216448,
+          "peak_reserved_bytes": 20908605440
+        },
+        {
+          "device": 1,
+          "model": "NVIDIA GeForce RTX 3090",
+          "total_bytes": 25296044032,
+          "samples": 499,
+          "sample_errors": 0,
+          "max_used_mib": 20547,
+          "mean_utilization_pct": 7.63,
+          "peak_allocated_bytes": 20874643968,
+          "peak_reserved_bytes": 21206401024
+        },
+        {
+          "device": 2,
+          "model": "NVIDIA GeForce RTX 3090",
+          "total_bytes": 25296044032,
+          "samples": 499,
+          "sample_errors": 0,
+          "max_used_mib": 20447,
+          "mean_utilization_pct": 8.75,
+          "peak_allocated_bytes": 20874643968,
+          "peak_reserved_bytes": 21101543424
+        },
+        {
+          "device": 3,
+          "model": "NVIDIA GeForce RTX 3090",
+          "total_bytes": 25296044032,
+          "samples": 499,
+          "sample_errors": 0,
+          "max_used_mib": 19483,
+          "mean_utilization_pct": 7.01,
+          "peak_allocated_bytes": 19621064704,
+          "peak_reserved_bytes": 20090716160
+        }
+      ],
+      "tensor_devices_sha256": "c1fafe17759028b510c8470d3bdabb371e23727ec7746eba77f46f1a2fc6822f",
+      "placement_file_sha256": "ea6c776ac2586abc2908f104c7f7d4f2ca7eafbb1c137fd6a491c160f5a80722",
+      "subprocess_seconds": 1031.8169963438995,
+      "gpu_capacity_seconds": 4127.267985375598,
+      "gpu_report_sha256": "847f148db19a79280ec9321cc823feb5bfa0698a7a86b0a9bcbae6833a7a1357"
+    }
+  },
+  "resume": {
+    "status": "complete",
+    "returncode": 0,
+    "elapsed_seconds": 1.8903538840822875,
+    "resumed_stages": 24,
+    "fresh_model_calls": 0,
+    "fresh_stage_attempts": 0,
+    "original_evidence_unchanged": true
+  }
+}

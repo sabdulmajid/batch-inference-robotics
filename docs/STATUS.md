@@ -1,18 +1,20 @@
 # Project status
 
-## Active benchmark · Three GPUs or four?
+## Completed benchmark · Three GPUs or four?
 
-The [three-card run](FLORA_COST_RESULTS.md) completed 11 of 12 real
-recordings. Cube transfer 5 ran out of GPU memory during captioning.
-A separate CPU export recovered 22 labels and kept two failed records.
-The allocation used 0.861667 GPU-hours. The [protocol](FLORA_COST.md)
-keeps all 12 recordings in the comparison. The four-card control is
-pending. The three-card failure rules out savings claims and repeats.
+Four RTX 3090s completed all 12 ArmnetBench attempts and exported 24
+captions. An isolated CPU resume restored all 24 stages in 1.89 s with
+zero new attempts or model calls. Three RTX 3090s completed 11 attempts.
+Cube transfer 5 exhausted memory during captioning. A CPU export recovered
+22 labels and flagged the two missing captions. All 66 shared inputs and 22
+shared captions matched. The [protocol](FLORA_COST.md) rules out a
+savings claim and further runs. See the [results and CPU check](FLORA_COST_RESULTS.md).
 
-On 2026-12-23 the [project limits](../configs/resource_policy.yaml)
-increased to 48 cumulative GPU-hours and 30 submissions. The ledger
-started the comparison with 21.349722 GPU-hours and 22 submissions used.
-The reproduction allowance remains protected until the comparison closes.
+Both allocations together used 2.046111 GPU-hours, including the failure.
+At closure on 2026-12-24, cumulative use was 23.395833 of 48 GPU-hours,
+24 of 30 GPU submissions and 10.687778 of 32 CPU-only core-hours.
+All 36 job records were reconciled. No job or pending reservation remains.
+The [project policy](../configs/resource_policy.yaml) retains the prior charges.
 
 ## FLORA Captioner memory
 

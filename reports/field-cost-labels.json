@@ -1,0 +1,650 @@
+[
+  {
+    "effective_caption": "Pick up the loose screw from the table with the right hand.",
+    "end_s": 20.5,
+    "episode_id": "insert_candle/act/000004",
+    "failure": null,
+    "generated_caption": "Pick up the loose screw from the table with the right hand.",
+    "generation": {
+      "contract_sha256": "7b1eda9a87e60d87bfa1d6cbcb0da857e55c24f28142e8c9770ba528d240045b",
+      "payload_sha256": "622fef5284dcebb79b1d09ed72b9cccc7f08fbb1c529f2ac738dbd38fe7b1eba",
+      "precomputed": false
+    },
+    "inference_status": "complete",
+    "interval_index": 0,
+    "profile": "yam",
+    "record_id": "7ec5bd337840bcef7affe2ac72ee6f67af58e0cd1848be932611909016ca5675",
+    "request_id": "1a976e97fd3967ef58cda66b75bf3a8a67b9153a5dede9f0ec2eb8703946a9e2",
+    "review": null,
+    "review_revision": 0,
+    "reviewed_caption": null,
+    "schema_version": "bir_label_v1",
+    "source_sha256": {
+      "left_wrist": "18f4a779467babcefb80f74d2ad63b9f94fdd482af02603146c8a63d7c895d23",
+      "main": "dc57eecbdc990be144ae0d83dd244506454a17c0538cda4b37ca8879040c002f",
+      "right_wrist": "69f70e93c9bdb7ce516d1712e5c44b35960f89289ce7b3577c0da551857c14ff"
+    },
+    "start_s": 0.0
+  },
+  {
+    "effective_caption": "Fold the near half of the beige towel over the far half with both hands.",
+    "end_s": 12.0,
+    "episode_id": "fold_tea_towel/act/000005",
+    "failure": null,
+    "generated_caption": "Fold the near half of the beige towel over the far half with both hands.",
+    "generation": {
+      "contract_sha256": "7b1eda9a87e60d87bfa1d6cbcb0da857e55c24f28142e8c9770ba528d240045b",
+      "payload_sha256": "039da16e6768f4bf59fb63fa2feda84ede4aac884c113bf4625b74fe2397f72e",
+      "precomputed": false
+    },
+    "inference_status": "complete",
+    "interval_index": 0,
+    "profile": "yam",
+    "record_id": "5841b5485507b6aeaf2c7de1d6f1a9991a11df325735e377d60b72d7cb0646b8",
+    "request_id": "383748cc06d3a1b1ef6a5819fe7576e13556f70f8b9f524aec7ad13929600030",
+    "review": null,
+    "review_revision": 0,
+    "reviewed_caption": null,
+    "schema_version": "bir_label_v1",
+    "source_sha256": {
+      "left_wrist": "7473e914acf8fbef7c4d833eabceb930555e93dfedc11c2efc7e3c743963c4a9",
+      "main": "243b1c8146d5c8dd902dd1b1dbcd9d3f63e993bd731001ba2a45f41d6bf1002f",
+      "right_wrist": "a0b66dd3d3b3e6c52fec1f9eeb9518e79d5607ea602d6299ba4c3bc4cf5156c6"
+    },
+    "start_s": 0.0
+  },
+  {
+    "effective_caption": "tuck the label into the folded edge of the towel with the left hand.",
+    "end_s": 21.5,
+    "episode_id": "fold_tea_towel/act/000005",
+    "failure": null,
+    "generated_caption": "tuck the label into the folded edge of the towel with the left hand.",
+    "generation": {
+      "contract_sha256": "7b1eda9a87e60d87bfa1d6cbcb0da857e55c24f28142e8c9770ba528d240045b",
+      "payload_sha256": "039da16e6768f4bf59fb63fa2feda84ede4aac884c113bf4625b74fe2397f72e",
+      "precomputed": false
+    },
+    "inference_status": "complete",
+    "interval_index": 1,
+    "profile": "yam",
+    "record_id": "3b17d6c52cabdc5064aada80a97a18cea8fd01b2612946908c05fa8743ed973f",
+    "request_id": "383748cc06d3a1b1ef6a5819fe7576e13556f70f8b9f524aec7ad13929600030",
+    "review": null,
+    "review_revision": 0,
+    "reviewed_caption": null,
+    "schema_version": "bir_label_v1",
+    "source_sha256": {
+      "left_wrist": "7473e914acf8fbef7c4d833eabceb930555e93dfedc11c2efc7e3c743963c4a9",
+      "main": "243b1c8146d5c8dd902dd1b1dbcd9d3f63e993bd731001ba2a45f41d6bf1002f",
+      "right_wrist": "a0b66dd3d3b3e6c52fec1f9eeb9518e79d5607ea602d6299ba4c3bc4cf5156c6"
+    },
+    "start_s": 11.5
+  },
+  {
+    "effective_caption": "Return the left hand to its resting position.",
+    "end_s": 25.9,
+    "episode_id": "fold_tea_towel/act/000005",
+    "failure": null,
+    "generated_caption": "Return the left hand to its resting position.",
+    "generation": {
+      "contract_sha256": "7b1eda9a87e60d87bfa1d6cbcb0da857e55c24f28142e8c9770ba528d240045b",
+      "payload_sha256": "039da16e6768f4bf59fb63fa2feda84ede4aac884c113bf4625b74fe2397f72e",
+      "precomputed": false
+    },
+    "inference_status": "complete",
+    "interval_index": 2,
+    "profile": "yam",
+    "record_id": "d46889ba2f8d068ece89671605444e75b8f4797d78aecda120a72a0261cd7984",
+    "request_id": "383748cc06d3a1b1ef6a5819fe7576e13556f70f8b9f524aec7ad13929600030",
+    "review": null,
+    "review_revision": 0,
+    "reviewed_caption": null,
+    "schema_version": "bir_label_v1",
+    "source_sha256": {
+      "left_wrist": "7473e914acf8fbef7c4d833eabceb930555e93dfedc11c2efc7e3c743963c4a9",
+      "main": "243b1c8146d5c8dd902dd1b1dbcd9d3f63e993bd731001ba2a45f41d6bf1002f",
+      "right_wrist": "a0b66dd3d3b3e6c52fec1f9eeb9518e79d5607ea602d6299ba4c3bc4cf5156c6"
+    },
+    "start_s": 21.5
+  },
+  {
+    "effective_caption": "Keep both hands clear while the person spreads the gray towel on the table.",
+    "end_s": 28.2,
+    "episode_id": "fold_tea_towel/act/000005",
+    "failure": null,
+    "generated_caption": "Keep both hands clear while the person spreads the gray towel on the table.",
+    "generation": {
+      "contract_sha256": "7b1eda9a87e60d87bfa1d6cbcb0da857e55c24f28142e8c9770ba528d240045b",
+      "payload_sha256": "039da16e6768f4bf59fb63fa2feda84ede4aac884c113bf4625b74fe2397f72e",
+      "precomputed": false
+    },
+    "inference_status": "complete",
+    "interval_index": 3,
+    "profile": "yam",
+    "record_id": "cb7f75a00416e413b22c38d2f2521dc6593817609d65bd2556903c6071c31b2e",
+    "request_id": "383748cc06d3a1b1ef6a5819fe7576e13556f70f8b9f524aec7ad13929600030",
+    "review": null,
+    "review_revision": 0,
+    "reviewed_caption": null,
+    "schema_version": "bir_label_v1",
+    "source_sha256": {
+      "left_wrist": "7473e914acf8fbef7c4d833eabceb930555e93dfedc11c2efc7e3c743963c4a9",
+      "main": "243b1c8146d5c8dd902dd1b1dbcd9d3f63e993bd731001ba2a45f41d6bf1002f",
+      "right_wrist": "a0b66dd3d3b3e6c52fec1f9eeb9518e79d5607ea602d6299ba4c3bc4cf5156c6"
+    },
+    "start_s": 25.9
+  },
+  {
+    "effective_caption": "Take hold of the towel's two near corners with both hands.",
+    "end_s": 33.5,
+    "episode_id": "fold_tea_towel/act/000005",
+    "failure": null,
+    "generated_caption": "Take hold of the towel's two near corners with both hands.",
+    "generation": {
+      "contract_sha256": "7b1eda9a87e60d87bfa1d6cbcb0da857e55c24f28142e8c9770ba528d240045b",
+      "payload_sha256": "039da16e6768f4bf59fb63fa2feda84ede4aac884c113bf4625b74fe2397f72e",
+      "precomputed": false
+    },
+    "inference_status": "complete",
+    "interval_index": 4,
+    "profile": "yam",
+    "record_id": "2848663665312c096fc01c35e5bf8a60d6663f5463fe27d129633d157d8ea957",
+    "request_id": "383748cc06d3a1b1ef6a5819fe7576e13556f70f8b9f524aec7ad13929600030",
+    "review": null,
+    "review_revision": 0,
+    "reviewed_caption": null,
+    "schema_version": "bir_label_v1",
+    "source_sha256": {
+      "left_wrist": "7473e914acf8fbef7c4d833eabceb930555e93dfedc11c2efc7e3c743963c4a9",
+      "main": "243b1c8146d5c8dd902dd1b1dbcd9d3f63e993bd731001ba2a45f41d6bf1002f",
+      "right_wrist": "a0b66dd3d3b3e6c52fec1f9eeb9518e79d5607ea602d6299ba4c3bc4cf5156c6"
+    },
+    "start_s": 28.2
+  },
+  {
+    "effective_caption": "Fold the near half of the beige towel over the far half with both hands.",
+    "end_s": 52.0,
+    "episode_id": "fold_tea_towel/act/000005",
+    "failure": null,
+    "generated_caption": "Fold the near half of the beige towel over the far half with both hands.",
+    "generation": {
+      "contract_sha256": "7b1eda9a87e60d87bfa1d6cbcb0da857e55c24f28142e8c9770ba528d240045b",
+      "payload_sha256": "039da16e6768f4bf59fb63fa2feda84ede4aac884c113bf4625b74fe2397f72e",
+      "precomputed": false
+    },
+    "inference_status": "complete",
+    "interval_index": 5,
+    "profile": "yam",
+    "record_id": "464c777e2beddeb295a60596dabf0031687e967dcc543226933f2d33f1495415",
+    "request_id": "383748cc06d3a1b1ef6a5819fe7576e13556f70f8b9f524aec7ad13929600030",
+    "review": null,
+    "review_revision": 0,
+    "reviewed_caption": null,
+    "schema_version": "bir_label_v1",
+    "source_sha256": {
+      "left_wrist": "7473e914acf8fbef7c4d833eabceb930555e93dfedc11c2efc7e3c743963c4a9",
+      "main": "243b1c8146d5c8dd902dd1b1dbcd9d3f63e993bd731001ba2a45f41d6bf1002f",
+      "right_wrist": "a0b66dd3d3b3e6c52fec1f9eeb9518e79d5607ea602d6299ba4c3bc4cf5156c6"
+    },
+    "start_s": 33.5
+  },
+  {
+    "effective_caption": "Fold the near edge of the beige towel over the far edge with both hands.",
+    "end_s": 52.6,
+    "episode_id": "fold_tea_towel/act/000004",
+    "failure": null,
+    "generated_caption": "Fold the near edge of the beige towel over the far edge with both hands.",
+    "generation": {
+      "contract_sha256": "7b1eda9a87e60d87bfa1d6cbcb0da857e55c24f28142e8c9770ba528d240045b",
+      "payload_sha256": "e3f3f86d8ff99eb29bc831193a25c6a51b9d945384d8059e6ab10f70dbb01e72",
+      "precomputed": false
+    },
+    "inference_status": "complete",
+    "interval_index": 0,
+    "profile": "yam",
+    "record_id": "d361b9e23035f87ed3f700cae09b78c328d5f64a01c3cb69675dc4a8d408dd86",
+    "request_id": "40c94e5fa263114d4af9032f37df4cbcffb00c2d23f65d7c76d6ce93e3ced50a",
+    "review": null,
+    "review_revision": 0,
+    "reviewed_caption": null,
+    "schema_version": "bir_label_v1",
+    "source_sha256": {
+      "left_wrist": "285cb7ce5f1db939e98f070c4d498a18d9fa3908c909e8cc5e71aeab767feff5",
+      "main": "c14646642223a7e6978e397f9309447d6d8896da08b61f17e178833161712011",
+      "right_wrist": "967a4190cb45879d7663a1c42825830b58e60da69fa90b55593a3408429e3891"
+    },
+    "start_s": 0.0
+  },
+  {
+    "effective_caption": "Pick up the white lamp cap from the table with the right hand.",
+    "end_s": 38.45,
+    "episode_id": "insert_candle/act/000005",
+    "failure": null,
+    "generated_caption": "Pick up the white lamp cap from the table with the right hand.",
+    "generation": {
+      "contract_sha256": "7b1eda9a87e60d87bfa1d6cbcb0da857e55c24f28142e8c9770ba528d240045b",
+      "payload_sha256": "c27288e3b146f5ab838a73c46829e73c98f3037c28562eca678bfc1082cf0f4f",
+      "precomputed": false
+    },
+    "inference_status": "complete",
+    "interval_index": 0,
+    "profile": "yam",
+    "record_id": "28ed86017e12983c0469620024ffdea4b83c6f6ee15950b6906a95325d96562a",
+    "request_id": "41181f454f8c798e758d680c9c1677e55ee1d0a7858b35daa9c9b1b4c7c9cdc9",
+    "review": null,
+    "review_revision": 0,
+    "reviewed_caption": null,
+    "schema_version": "bir_label_v1",
+    "source_sha256": {
+      "left_wrist": "6a7cf1049cc910fbcbd3cef7c9eecee28e32b18ac5d434b20280f46d1791556f",
+      "main": "ced8cca36c3bd5ff92fdff24fb187cb920a6e3e6311bee9b7e8b8aa59663cce1",
+      "right_wrist": "226167050a9abbd9b79f203ab67d2361cb6f2cb1c894d8ab5906bfddaf289ac4"
+    },
+    "start_s": 0.0
+  },
+  {
+    "effective_caption": "Raise both hands above the work surface.",
+    "end_s": 2.5,
+    "episode_id": "open_lamp_door/act/000004",
+    "failure": null,
+    "generated_caption": "Raise both hands above the work surface.",
+    "generation": {
+      "contract_sha256": "7b1eda9a87e60d87bfa1d6cbcb0da857e55c24f28142e8c9770ba528d240045b",
+      "payload_sha256": "422ad5c3cad8bc7b29b7c862a3f1aba4ffef5105d4c4f54d258393d658dcf12d",
+      "precomputed": false
+    },
+    "inference_status": "complete",
+    "interval_index": 0,
+    "profile": "yam",
+    "record_id": "c6fce94412a762743a1a0499d40af0d10732e3a54c9d5b779713ac9b2bc98617",
+    "request_id": "4db74542dfc0aa1e11566a7f98c3a11c5cbaa5268c416100477043f7adf7fc37",
+    "review": null,
+    "review_revision": 0,
+    "reviewed_caption": null,
+    "schema_version": "bir_label_v1",
+    "source_sha256": {
+      "left_wrist": "32deb059992e6aa4e6413198953e3ae672867a51e835e7b6ae8af48bc302de0b",
+      "main": "966588397dc2c43fe75d70972236a7650ad7d4bda2bc89e284d987b23bcb0691",
+      "right_wrist": "bf2848281ccd89d34db12a499608f242d6faa0863d7124c790801d0793100778"
+    },
+    "start_s": 0.0
+  },
+  {
+    "effective_caption": "Fit the glass frame into the lantern with the right hand while holding the lantern steady with the left hand.",
+    "end_s": 19.4,
+    "episode_id": "open_lamp_door/act/000004",
+    "failure": null,
+    "generated_caption": "Fit the glass frame into the lantern with the right hand while holding the lantern steady with the left hand.",
+    "generation": {
+      "contract_sha256": "7b1eda9a87e60d87bfa1d6cbcb0da857e55c24f28142e8c9770ba528d240045b",
+      "payload_sha256": "422ad5c3cad8bc7b29b7c862a3f1aba4ffef5105d4c4f54d258393d658dcf12d",
+      "precomputed": false
+    },
+    "inference_status": "complete",
+    "interval_index": 1,
+    "profile": "yam",
+    "record_id": "267b6d0ae7e9cbb4e6ac1ea0afebed5c9a15561c4bce65511d700846714f4931",
+    "request_id": "4db74542dfc0aa1e11566a7f98c3a11c5cbaa5268c416100477043f7adf7fc37",
+    "review": null,
+    "review_revision": 0,
+    "reviewed_caption": null,
+    "schema_version": "bir_label_v1",
+    "source_sha256": {
+      "left_wrist": "32deb059992e6aa4e6413198953e3ae672867a51e835e7b6ae8af48bc302de0b",
+      "main": "966588397dc2c43fe75d70972236a7650ad7d4bda2bc89e284d987b23bcb0691",
+      "right_wrist": "bf2848281ccd89d34db12a499608f242d6faa0863d7124c790801d0793100778"
+    },
+    "start_s": 2.5
+  },
+  {
+    "effective_caption": "Move the left hand toward the lamp's top knob.",
+    "end_s": 23.9,
+    "episode_id": "open_lamp_door/act/000004",
+    "failure": null,
+    "generated_caption": "Move the left hand toward the lamp's top knob.",
+    "generation": {
+      "contract_sha256": "7b1eda9a87e60d87bfa1d6cbcb0da857e55c24f28142e8c9770ba528d240045b",
+      "payload_sha256": "422ad5c3cad8bc7b29b7c862a3f1aba4ffef5105d4c4f54d258393d658dcf12d",
+      "precomputed": false
+    },
+    "inference_status": "complete",
+    "interval_index": 2,
+    "profile": "yam",
+    "record_id": "805d5fae8d83c817b99af3383419806e62750b0b5a100262dfaaf305867638f5",
+    "request_id": "4db74542dfc0aa1e11566a7f98c3a11c5cbaa5268c416100477043f7adf7fc37",
+    "review": null,
+    "review_revision": 0,
+    "reviewed_caption": null,
+    "schema_version": "bir_label_v1",
+    "source_sha256": {
+      "left_wrist": "32deb059992e6aa4e6413198953e3ae672867a51e835e7b6ae8af48bc302de0b",
+      "main": "966588397dc2c43fe75d70972236a7650ad7d4bda2bc89e284d987b23bcb0691",
+      "right_wrist": "bf2848281ccd89d34db12a499608f242d6faa0863d7124c790801d0793100778"
+    },
+    "start_s": 19.4
+  },
+  {
+    "effective_caption": "Hold the top of the security camera steady with the left hand.",
+    "end_s": 4.0,
+    "episode_id": "open_lamp_door/act/000005",
+    "failure": null,
+    "generated_caption": "Hold the top of the security camera steady with the left hand.",
+    "generation": {
+      "contract_sha256": "7b1eda9a87e60d87bfa1d6cbcb0da857e55c24f28142e8c9770ba528d240045b",
+      "payload_sha256": "e4d1ac5d3fb5f4e29a605df34578c639db729040dee5ce86d3537c7cff69c40b",
+      "precomputed": false
+    },
+    "inference_status": "complete",
+    "interval_index": 0,
+    "profile": "yam",
+    "record_id": "77d270448a77f07a75ccb230458da1a94e0c2153a4f53f0618c623c1adaed285",
+    "request_id": "835c7037dbce5f77643df60791f99f27a78ff694e3620dd13cb1d314f9ca62df",
+    "review": null,
+    "review_revision": 0,
+    "reviewed_caption": null,
+    "schema_version": "bir_label_v1",
+    "source_sha256": {
+      "left_wrist": "a34e120f8b8c8c846790ea66127e13fbc8d3d11c96cc298e304717196a52e573",
+      "main": "a810ac5785103c3b58d6d429c3fa2c741c2fbaa6cb57cc12483eb7c8439ce2fb",
+      "right_wrist": "e554298e6d79c5463ab05597f7c8f3a7da7eb1ee6e08fa3e3a1f7dfbf96a23df"
+    },
+    "start_s": 0.0
+  },
+  {
+    "effective_caption": "Rotate the lightbulb socket base with the right hand while holding the lightbulb socket with the left hand.",
+    "end_s": 23.8,
+    "episode_id": "open_lamp_door/act/000005",
+    "failure": null,
+    "generated_caption": "Rotate the lightbulb socket base with the right hand while holding the lightbulb socket with the left hand.",
+    "generation": {
+      "contract_sha256": "7b1eda9a87e60d87bfa1d6cbcb0da857e55c24f28142e8c9770ba528d240045b",
+      "payload_sha256": "e4d1ac5d3fb5f4e29a605df34578c639db729040dee5ce86d3537c7cff69c40b",
+      "precomputed": false
+    },
+    "inference_status": "complete",
+    "interval_index": 1,
+    "profile": "yam",
+    "record_id": "f3b44f9f764b3122c38799e56234ca51cebf5d83ca1c635ccbc3d923161688a5",
+    "request_id": "835c7037dbce5f77643df60791f99f27a78ff694e3620dd13cb1d314f9ca62df",
+    "review": null,
+    "review_revision": 0,
+    "reviewed_caption": null,
+    "schema_version": "bir_label_v1",
+    "source_sha256": {
+      "left_wrist": "a34e120f8b8c8c846790ea66127e13fbc8d3d11c96cc298e304717196a52e573",
+      "main": "a810ac5785103c3b58d6d429c3fa2c741c2fbaa6cb57cc12483eb7c8439ce2fb",
+      "right_wrist": "e554298e6d79c5463ab05597f7c8f3a7da7eb1ee6e08fa3e3a1f7dfbf96a23df"
+    },
+    "start_s": 4.0
+  },
+  {
+    "effective_caption": "Take hold of the towel's bottom-right corner with the right hand.",
+    "end_s": 5.3,
+    "episode_id": "fold_tea_towel/act/000003",
+    "failure": null,
+    "generated_caption": "Take hold of the towel's bottom-right corner with the right hand.",
+    "generation": {
+      "contract_sha256": "7b1eda9a87e60d87bfa1d6cbcb0da857e55c24f28142e8c9770ba528d240045b",
+      "payload_sha256": "025b616314ad42a98a50af59ca9bf1dc1e43b436d17cbfb942afbc3357cfbe47",
+      "precomputed": false
+    },
+    "inference_status": "complete",
+    "interval_index": 0,
+    "profile": "yam",
+    "record_id": "b22fea93e1937d96478c6fcc752fcaf93319bc2cc3994ad1bb2d1276a0235fc2",
+    "request_id": "8e5b0546a59600a92da79681c8e4eeceb0cebc896d3ac87b9de3e5bcb3adc597",
+    "review": null,
+    "review_revision": 0,
+    "reviewed_caption": null,
+    "schema_version": "bir_label_v1",
+    "source_sha256": {
+      "left_wrist": "d65e28ca3cd7efb76280d63de57aef5d20a12965851ed7915cdffc00c07737c8",
+      "main": "6401b153e60173a84efa770994dc4f5926c018c89efd61f13ace02e8523a755c",
+      "right_wrist": "58a415dd3bde379ee0c36081c51322f9658f1d7779ef81df2e1341ba2532f4cf"
+    },
+    "start_s": 0.0
+  },
+  {
+    "effective_caption": "wrap the towel around the cube with both hands.",
+    "end_s": 53.9,
+    "episode_id": "fold_tea_towel/act/000003",
+    "failure": null,
+    "generated_caption": "wrap the towel around the cube with both hands.",
+    "generation": {
+      "contract_sha256": "7b1eda9a87e60d87bfa1d6cbcb0da857e55c24f28142e8c9770ba528d240045b",
+      "payload_sha256": "025b616314ad42a98a50af59ca9bf1dc1e43b436d17cbfb942afbc3357cfbe47",
+      "precomputed": false
+    },
+    "inference_status": "complete",
+    "interval_index": 1,
+    "profile": "yam",
+    "record_id": "ab19cbefd33ce2ab52d994079e6ac12e4418a621d9f6204cafd21eed6a3a4a79",
+    "request_id": "8e5b0546a59600a92da79681c8e4eeceb0cebc896d3ac87b9de3e5bcb3adc597",
+    "review": null,
+    "review_revision": 0,
+    "reviewed_caption": null,
+    "schema_version": "bir_label_v1",
+    "source_sha256": {
+      "left_wrist": "d65e28ca3cd7efb76280d63de57aef5d20a12965851ed7915cdffc00c07737c8",
+      "main": "6401b153e60173a84efa770994dc4f5926c018c89efd61f13ace02e8523a755c",
+      "right_wrist": "58a415dd3bde379ee0c36081c51322f9658f1d7779ef81df2e1341ba2532f4cf"
+    },
+    "start_s": 5.3
+  },
+  {
+    "effective_caption": "Pick up the orange block from the table with the left hand.",
+    "end_s": 7.2,
+    "episode_id": "transfer_cube/act/000003",
+    "failure": null,
+    "generated_caption": "Pick up the orange block from the table with the left hand.",
+    "generation": {
+      "contract_sha256": "7b1eda9a87e60d87bfa1d6cbcb0da857e55c24f28142e8c9770ba528d240045b",
+      "payload_sha256": "9a618cf3a9b5ae8fced518e1b9608315260eea9788bbb0945f69020094616884",
+      "precomputed": false
+    },
+    "inference_status": "complete",
+    "interval_index": 0,
+    "profile": "yam",
+    "record_id": "1ff87b58a0cb69ffd491a0d1d849509c3089ba40b10805844b42071f5af273aa",
+    "request_id": "8e7d61f6d1bcfa7aab909b7082d9ec0c7130a4a54705afad3e0c9f4d746bb3df",
+    "review": null,
+    "review_revision": 0,
+    "reviewed_caption": null,
+    "schema_version": "bir_label_v1",
+    "source_sha256": {
+      "left_wrist": "ef408f8f353cb2654c587a1c3f3219b7b8f33de19dcdaca1000b29211fbd1ba7",
+      "main": "1aa13586dd104773d93506a741fd974b74e4e49cb16dac40cca9c9369aec2418",
+      "right_wrist": "d8cdd14ad557e8a34415d2cad9681470792256d7393dc12521ad6df01d77fe47"
+    },
+    "start_s": 0.0
+  },
+  {
+    "effective_caption": "Pick up the orange block from the table with the left hand.",
+    "end_s": 40.65,
+    "episode_id": "transfer_cube/act/000003",
+    "failure": null,
+    "generated_caption": "Pick up the orange block from the table with the left hand.",
+    "generation": {
+      "contract_sha256": "7b1eda9a87e60d87bfa1d6cbcb0da857e55c24f28142e8c9770ba528d240045b",
+      "payload_sha256": "9a618cf3a9b5ae8fced518e1b9608315260eea9788bbb0945f69020094616884",
+      "precomputed": false
+    },
+    "inference_status": "complete",
+    "interval_index": 1,
+    "profile": "yam",
+    "record_id": "8a21a3a97a63f239c5ac7633cf02b4d090520f4a5dff5ba9d0f01614a7a698ee",
+    "request_id": "8e7d61f6d1bcfa7aab909b7082d9ec0c7130a4a54705afad3e0c9f4d746bb3df",
+    "review": null,
+    "review_revision": 0,
+    "reviewed_caption": null,
+    "schema_version": "bir_label_v1",
+    "source_sha256": {
+      "left_wrist": "ef408f8f353cb2654c587a1c3f3219b7b8f33de19dcdaca1000b29211fbd1ba7",
+      "main": "1aa13586dd104773d93506a741fd974b74e4e49cb16dac40cca9c9369aec2418",
+      "right_wrist": "d8cdd14ad557e8a34415d2cad9681470792256d7393dc12521ad6df01d77fe47"
+    },
+    "start_s": 7.2
+  },
+  {
+    "effective_caption": "Hold the top of the gray clock housing steady with the left hand.",
+    "end_s": 4.0,
+    "episode_id": "open_lamp_door/act/000003",
+    "failure": null,
+    "generated_caption": "Hold the top of the gray clock housing steady with the left hand.",
+    "generation": {
+      "contract_sha256": "7b1eda9a87e60d87bfa1d6cbcb0da857e55c24f28142e8c9770ba528d240045b",
+      "payload_sha256": "89dd2ece6cc14c3735222439c0bd903f33a75f466c88a7e5746f47c1191aa508",
+      "precomputed": false
+    },
+    "inference_status": "complete",
+    "interval_index": 0,
+    "profile": "yam",
+    "record_id": "2775b536b8206388b260216072bea59d04b709fb0e0be51a127a2719c9470a9e",
+    "request_id": "ab3eed3bac89823350bb89e53ed203b28fe5a6fb4a19d520fd2f12115d4561af",
+    "review": null,
+    "review_revision": 0,
+    "reviewed_caption": null,
+    "schema_version": "bir_label_v1",
+    "source_sha256": {
+      "left_wrist": "3cd2d07f5fdab1961edfa84c56a2fa11c54fd1141ef6e93271404d05d7237ddc",
+      "main": "7592ae8d15ede8290bb0c552c169b44559eb071b2a16d257052e49e7aa3e2a32",
+      "right_wrist": "588488e5be781b01f75d2c0b9fa8d8490c44b2a40837c93a81e49dbd065c77b4"
+    },
+    "start_s": 0.0
+  },
+  {
+    "effective_caption": "rotate the knob on the bottom right side of the white object in a clockwise direction with the right hand while holding the white object with the left hand",
+    "end_s": 23.2,
+    "episode_id": "open_lamp_door/act/000003",
+    "failure": null,
+    "generated_caption": "rotate the knob on the bottom right side of the white object in a clockwise direction with the right hand while holding the white object with the left hand",
+    "generation": {
+      "contract_sha256": "7b1eda9a87e60d87bfa1d6cbcb0da857e55c24f28142e8c9770ba528d240045b",
+      "payload_sha256": "89dd2ece6cc14c3735222439c0bd903f33a75f466c88a7e5746f47c1191aa508",
+      "precomputed": false
+    },
+    "inference_status": "complete",
+    "interval_index": 1,
+    "profile": "yam",
+    "record_id": "1c35d843f47f7e330807100d54adab212394329d04287d3afdd9a330f4c8788d",
+    "request_id": "ab3eed3bac89823350bb89e53ed203b28fe5a6fb4a19d520fd2f12115d4561af",
+    "review": null,
+    "review_revision": 0,
+    "reviewed_caption": null,
+    "schema_version": "bir_label_v1",
+    "source_sha256": {
+      "left_wrist": "3cd2d07f5fdab1961edfa84c56a2fa11c54fd1141ef6e93271404d05d7237ddc",
+      "main": "7592ae8d15ede8290bb0c552c169b44559eb071b2a16d257052e49e7aa3e2a32",
+      "right_wrist": "588488e5be781b01f75d2c0b9fa8d8490c44b2a40837c93a81e49dbd065c77b4"
+    },
+    "start_s": 4.0
+  },
+  {
+    "effective_caption": "Move the orange block to the back of the table with the left hand, then repeatedly pinch the table seam with the left hand.",
+    "end_s": 40.2,
+    "episode_id": "transfer_cube/act/000004",
+    "failure": null,
+    "generated_caption": "Move the orange block to the back of the table with the left hand, then repeatedly pinch the table seam with the left hand.",
+    "generation": {
+      "contract_sha256": "7b1eda9a87e60d87bfa1d6cbcb0da857e55c24f28142e8c9770ba528d240045b",
+      "payload_sha256": "397129a45436029f3ed6f9269dd701ade27fa97f573ffd77e1cf74c9685e046c",
+      "precomputed": false
+    },
+    "inference_status": "complete",
+    "interval_index": 0,
+    "profile": "yam",
+    "record_id": "ad60f600c70192545dbc79796166fe4d315be6f409574be46be58b4d88832e38",
+    "request_id": "cba8edc349f3d3bebbaaf1f97e3cf3aa028cc14abb8ebb9cd180bbca5d49db90",
+    "review": null,
+    "review_revision": 0,
+    "reviewed_caption": null,
+    "schema_version": "bir_label_v1",
+    "source_sha256": {
+      "left_wrist": "79d44b324039148e5a2677191f630a4f407a1a158b3ebabcb3217f78e9dd0d98",
+      "main": "273f4b32add2a8a1f3d2b3310b271751449f4b62c686db52866037405eb5d9ba",
+      "right_wrist": "71e3f2a410dcd19d91e3bb4c58184edbf2819b4f3ab872030abd89f5ab920917"
+    },
+    "start_s": 0.0
+  },
+  {
+    "effective_caption": "Pick up the white lamp bulb from the table with the right hand.",
+    "end_s": 40.05,
+    "episode_id": "insert_candle/act/000003",
+    "failure": null,
+    "generated_caption": "Pick up the white lamp bulb from the table with the right hand.",
+    "generation": {
+      "contract_sha256": "7b1eda9a87e60d87bfa1d6cbcb0da857e55c24f28142e8c9770ba528d240045b",
+      "payload_sha256": "9bfdacf117d0209afaa9630a14433bf7918e116f451f5b38a1c0b005f91885ba",
+      "precomputed": false
+    },
+    "inference_status": "complete",
+    "interval_index": 0,
+    "profile": "yam",
+    "record_id": "c042a4894ce9789041f13bbd43f22d6280fc27b326a9e8ea011f09cc0f747c20",
+    "request_id": "cd5cab967e1beed36bd55e2db31d46947959c3be8f7cbecbdb56a7cbaf877e0a",
+    "review": null,
+    "review_revision": 0,
+    "reviewed_caption": null,
+    "schema_version": "bir_label_v1",
+    "source_sha256": {
+      "left_wrist": "973c6f570a8b3f7560b9cf284cbd399f606ce4869c1b74a0db398585d6760348",
+      "main": "3e22ccec7bc94d5c9db0bd5a85493424796f059826c406afd8b1d30dad2961c0",
+      "right_wrist": "a649bff41fbcb26ecdd60181abd4e5f633c4c657bf55ec6f1ef5d247139fe09d"
+    },
+    "start_s": 0.0
+  },
+  {
+    "effective_caption": "Raise both hands above the work surface.",
+    "end_s": 4.5,
+    "episode_id": "transfer_cube/act/000005",
+    "failure": null,
+    "generated_caption": "Raise both hands above the work surface.",
+    "generation": {
+      "contract_sha256": "7b1eda9a87e60d87bfa1d6cbcb0da857e55c24f28142e8c9770ba528d240045b",
+      "payload_sha256": "d62e5f6de416185a6b0565bdfe211cda9aeeef04ef91075bf20da7c55aa5024e",
+      "precomputed": false
+    },
+    "inference_status": "complete",
+    "interval_index": 0,
+    "profile": "yam",
+    "record_id": "6ef4ae3ab8a2b8959d58173c8e3803ccf648ce7fb97fabb092b42b93ed14ddda",
+    "request_id": "d86793ca030da01eb26cb96661b071a04390a9fc0f1404afc373ea7656981cfd",
+    "review": null,
+    "review_revision": 0,
+    "reviewed_caption": null,
+    "schema_version": "bir_label_v1",
+    "source_sha256": {
+      "left_wrist": "7e43e9444ae751960cca5b6c4631d2f6f5e83fbcd7cfce48556a75bdb5154834",
+      "main": "db97b2e43f7329bedf3439ed4a7ce5fee1b8b7c5b35d88e7c313cd6a11305e66",
+      "right_wrist": "00b4b44e5c2098bfbe9c2ab9f33b904e6a862957008d28b33b266b57ebe4945b"
+    },
+    "start_s": 0.0
+  },
+  {
+    "effective_caption": "Touch the printed letter O with the left hand.",
+    "end_s": 38.9,
+    "episode_id": "transfer_cube/act/000005",
+    "failure": null,
+    "generated_caption": "Touch the printed letter O with the left hand.",
+    "generation": {
+      "contract_sha256": "7b1eda9a87e60d87bfa1d6cbcb0da857e55c24f28142e8c9770ba528d240045b",
+      "payload_sha256": "d62e5f6de416185a6b0565bdfe211cda9aeeef04ef91075bf20da7c55aa5024e",
+      "precomputed": false
+    },
+    "inference_status": "complete",
+    "interval_index": 1,
+    "profile": "yam",
+    "record_id": "88b156ae23657a8c869488206c0c5cf21b12726c661531c51e9e8ddc040ac423",
+    "request_id": "d86793ca030da01eb26cb96661b071a04390a9fc0f1404afc373ea7656981cfd",
+    "review": null,
+    "review_revision": 0,
+    "reviewed_caption": null,
+    "schema_version": "bir_label_v1",
+    "source_sha256": {
+      "left_wrist": "7e43e9444ae751960cca5b6c4631d2f6f5e83fbcd7cfce48556a75bdb5154834",
+      "main": "db97b2e43f7329bedf3439ed4a7ce5fee1b8b7c5b35d88e7c313cd6a11305e66",
+      "right_wrist": "00b4b44e5c2098bfbe9c2ab9f33b904e6a862957008d28b33b266b57ebe4945b"
+    },
+    "start_s": 4.5
+  }
+]
